@@ -29,7 +29,7 @@
     </div></div></li>
     <li><a href="roleta.html">Roleta</a></li>
   </ul>
-  <a class="btn" style="padding:8px 16px;margin-left:auto" href="index.html#precos">Teste grátis</a>
+  <a class="btn" style="padding:8px 16px;margin-left:auto" href="index.html#precos">Comprar</a>
 </div></nav>
 
 <div class="wrap" id="app">
@@ -38,7 +38,7 @@
   <div class="promo">
     <h3>Farme e cace com a Interface Dona</h3>
     <p>Next Target, Res Kill, suporte automático, alerta de HP baixo e banners de kill.</p>
-    <div class="acoes"><a class="btn" href="index.html#funcoes">Ver funções</a><a class="btn btn-zap zap-link" data-msg="Olá! Vim pela DonaWiki (monstros) e quero testar a Dona." href="#">Teste grátis</a></div>
+    <div class="acoes"><a class="btn" href="index.html#funcoes">Ver funções</a><a class="btn btn-zap zap-link" data-msg="Olá! Vim pela DonaWiki (monstros) e quero a Interface Dona." href="#">Falar no WhatsApp</a></div>
   </div>
 </div>
 
@@ -71,7 +71,7 @@ function lista(){
     return true}).sort(function(a,b){return b[3]-a[3]||a[1].localeCompare(b[1])});
   var tot=Math.ceil(r.length/POR)||1; if(PAGE>=tot)PAGE=0;
   var h='<div class="head"><h1>'+t[1]+' do Interlude</h1><p>'+(t[2]===2?'Todos os NPCs do jogo (lojas, gatekeepers, quests...). Clique para ver onde fica, as quests e os status.':'Clique em qualquer um para ver o <b>mapa</b> de onde nasce, os <b>status</b>, <b>drops</b>, <b>spoil</b>, fraquezas e Soul Crystal.')+'</p></div>';
-  h+='<div class="ad"><b>Interface Dona</b><span>Next Target e Res Kill pra caçar mais rápido. Teste grátis de 1 dia.</span><a class="btn" href="index.html#precos">Quero testar</a></div>';
+  h+='<div class="ad"><b>Interface Dona</b><span>Next Target e Res Kill pra caçar mais rápido.</span><a class="btn" href="index.html#precos">Ver planos</a></div>';
   h+='<div class="tabs">'+TABS.map(function(x){return '<a href="#'+x[0]+'"'+(x[0]===TAB?' class="on"':'')+'>'+x[1]+' <small>('+L.filter(function(n){return n[4]===x[2]}).length+')</small></a>'}).join('')+'</div>';
   h+='<div class="filt"><b>NÍVEL</b>'+LV.map(function(x){return '<a data-f="lv" data-v="'+x[0]+'"'+(F.lv===x[0]?' class="on"':'')+'>'+x[1]+'</a>'}).join('');
   if(t[2]<2){h+='<b>TIPO</b>'+[['all','Todos'],['ag','Agressivo'],['pa','Passivo']].map(function(x){return '<a data-f="ag" data-v="'+x[0]+'"'+(F.ag===x[0]?' class="on"':'')+'>'+x[1]+'</a>'}).join('')+'<b>SA</b>'+[['all','Todos'],['sim','Sobe Soul Crystal']].map(function(x){return '<a data-f="sa" data-v="'+x[0]+'"'+(F.sa===x[0]?' class="on"':'')+'>'+x[1]+'</a>'}).join('')}

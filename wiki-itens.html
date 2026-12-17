@@ -42,11 +42,11 @@ table.lst td.n{font-variant-numeric:tabular-nums;text-align:center}
     </div></div></li>
     <li><a href="roleta.html">Roleta</a></li>
   </ul>
-  <a class="btn" style="padding:8px 16px;margin-left:auto" href="index.html#precos">Teste grátis</a>
+  <a class="btn" style="padding:8px 16px;margin-left:auto" href="index.html#precos">Comprar</a>
 </div></nav>
 <div class="wrap">
   <div id="view"><div class="vazio">Carregando...</div></div>
-  <div class="promo"><h3>Equipou? Agora jogue com a Interface Dona</h3><p>Shots sempre ligados, suporte automático, Next Target e banners de kill. Teste grátis de 1 dia.</p><div class="acoes"><a class="btn" href="index.html#funcoes">Ver funções</a><a class="btn btn-zap zap-link" data-msg="Olá! Vim pela DonaWiki (itens) e quero testar a Dona." href="#">Teste grátis</a></div></div>
+  <div class="promo"><h3>Equipou? Agora jogue com a Interface Dona</h3><p>Shots sempre ligados, suporte automático, Next Target e banners de kill.</p><div class="acoes"><a class="btn" href="index.html#funcoes">Ver funções</a><a class="btn btn-zap zap-link" data-msg="Olá! Vim pela DonaWiki (itens) e quero a Interface Dona." href="#">Falar no WhatsApp</a></div></div>
 </div>
 <footer><div class="wrap"><p><a href="wiki.html">DonaWiki</a> — feito pela <a href="index.html">Interface Dona</a>. Dados de jogo do Interlude. Servidores customizados podem ter mudanças. Projeto independente, sem ligação com a NCSoft.</p></div></footer>
 <
@@ -82,7 +82,7 @@ function filtros(){
 function lista(){
   document.title='Itens do Lineage 2 Interlude — '+TABS.filter(function(x){return x[0]===TAB})[0][1]+' (DonaWiki)';
   var L=D[TAB],h='<div class="crumb"><a href="wiki.html">DonaWiki</a> › Itens</div><div class="head"><h1>Itens do Interlude</h1><p>Clique em um item para ver os status completos e <b>onde conseguir</b>: monstros que dropam, spoil, receita de craft e quests.</p></div>';
-  h+='<div class="ad"><b>Interface Dona</b><span>Shots sempre ligados e troca rápida de equipamento pra caçar e upar sem perder tempo. Teste grátis de 1 dia.</span><a class="btn" href="index.html#precos">Quero testar</a></div>';
+  h+='<div class="ad"><b>Interface Dona</b><span>Shots sempre ligados e troca rápida de equipamento pra caçar e upar sem perder tempo.</span><a class="btn" href="index.html#precos">Ver planos</a></div>';
   h+='<div class="tabs">'+TABS.map(function(x){return '<a href="#'+x[0]+'"'+(x[0]===TAB?' class="on"':'')+'>'+x[1]+'</a>'}).join('')+'</div>';
   h+=filtros()+'<div class="busca"><input id="q" placeholder="Buscar pelo nome (em inglês, como no jogo)..." value="'+esc(F.q)+'"></div><div id="res"></div>';
   $('view').innerHTML=h;

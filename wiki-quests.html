@@ -29,7 +29,7 @@
     </div></div></li>
     <li><a href="roleta.html">Roleta</a></li>
   </ul>
-  <a class="btn" style="padding:8px 16px;margin-left:auto" href="index.html#precos">Teste grátis</a>
+  <a class="btn" style="padding:8px 16px;margin-left:auto" href="index.html#precos">Comprar</a>
 </div></nav>
 
 <div class="wrap">
@@ -38,7 +38,7 @@
   <div class="promo">
     <h3>Faça suas quests com a Interface Dona</h3>
     <p>Suporte automático, shots sempre ligados e painel da PT. Upe sem dor de cabeça.</p>
-    <div class="acoes"><a class="btn" href="index.html#funcoes">Ver funções</a><a class="btn btn-zap zap-link" data-msg="Olá! Vim pela DonaWiki (quests) e quero testar a Dona." href="#">Teste grátis</a></div>
+    <div class="acoes"><a class="btn" href="index.html#funcoes">Ver funções</a><a class="btn btn-zap zap-link" data-msg="Olá! Vim pela DonaWiki (quests) e quero a Interface Dona." href="#">Falar no WhatsApp</a></div>
   </div>
 </div>
 <footer><div class="wrap">
@@ -61,7 +61,7 @@ function lista(){
   $('crumb').textContent='Quests';document.title='Quests do Lineage 2 Interlude — passo a passo com mapa (DonaWiki)';
   var r=QL.filter(function(q){return q[2]===CAT}).sort(function(a,b){return a[3]-b[3]||a[1].localeCompare(b[1])});
   var h='<div class="head"><h1>Quests do Interlude</h1><p>Clique em qualquer quest para ver o <b>passo a passo</b>, o <b>mapa</b> do NPC, os monstros e a recompensa.</p></div>';
-  h+='<div class="ad"><b>Interface Dona</b><span>Suporte automático e shots sempre ligados pra fazer suas quests mais rápido. Teste grátis de 1 dia.</span><a class="btn" href="index.html#precos">Quero testar</a></div>';
+  h+='<div class="ad"><b>Interface Dona</b><span>Suporte automático e shots sempre ligados pra fazer suas quests mais rápido.</span><a class="btn" href="index.html#precos">Ver planos</a></div>';
   h+='<div class="tabs">'+CATS.map(function(c){return '<a href="#'+encodeURIComponent(c[0])+'"'+(c[0]===CAT?' class="on"':'')+'>'+c[1]+' <small>('+QL.filter(function(q){return q[2]===c[0]}).length+')</small></a>'}).join('')+'</div>';
   h+='<table class="lst"><thead><tr><th class="c">Nível</th><th>Nome e descrição</th><th class="hm">Raça</th><th>Local</th><th class="hm">NPC</th></tr></thead><tbody>';
   h+=r.map(function(q){return '<tr class="lk" data-q="'+q[0]+'"><td class="c" style="font-weight:700;font-size:1.05rem">'+(q[3]||'—')+'</td><td><div style="margin-bottom:3px">'+(q[4]?'<span class="badge b-rep">Repetível</span>':'<span class="badge b-one">Uma vez</span>')+(q[5]?'<span class="badge b-grp">Grupo</span>':'<span class="badge b-solo">Solo</span>')+'<b style="color:#fff">'+esc(q[1])+'</b></div><div style="color:#9aa3b8;font-size:.85rem">'+esc(q[8])+'</div></td><td class="hm">'+(q[9]?q[9].split(',').map(function(x){return RACAS[x]||x}).join(', '):'Todas')+'</td><td style="color:var(--ouro)">'+esc(q[7]||'—')+'</td><td class="hm" style="color:var(--ouro)">'+(q[6]?esc(nomeNpc(q[6])):'—')+'</td></tr>'}).join('');

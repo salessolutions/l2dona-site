@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DonaWiki — Guia Completo de Lineage 2 Interlude (classes, skills, quests, itens)</title>
+<meta name="description" content="DonaWiki: guia completo de Lineage 2 Interlude em português. Raças e classes, onde upar, quests, grades de itens, enchant, SA, augment, clã e siege, olympiad, hero, noblesse e epic bosses. Consulta rápida para o seu servidor.">
+<link rel="canonical" href="https://l2dona.com.br/wiki.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://l2dona.com.br/wiki.html">
+<meta property="og:site_name" content="Interface Dona">
+<meta property="og:title" content="DonaWiki — Guia Completo de Lineage 2 Interlude">
+<meta property="og:description" content="Classes, skills, quests, itens, enchant, clã, siege, olympiad, hero, noblesse e epic bosses do Lineage 2 Interlude. Em português, pra consultar na hora.">
+<meta property="og:image" content="https://l2dona.com.br/og2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cinzel+Decorative:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ouro:#e8c26a;--ouro2:#b8862f;--fundo:#07090f;--card:#0f1422;--borda:#3a2c12;--azul:#4aa3ff;--txt:#d9dbe4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,rgba(7,9,15,.9),rgba(7,9,15,.97)),url(fundo.jpg) center top/cover fixed,var(--fundo);color:var(--txt);font-family:Lato,sans-serif;line-height:1.65}
+a{color:var(--ouro);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,h4{font-family:Cinzel,serif;color:var(--ouro);letter-spacing:.03em}
+.wrap{max-width:1280px;margin:0 auto;padding:0 18px}
+/* topo */
+nav.topo{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,rgba(0,0,0,.92),rgba(0,0,0,.6));border-bottom:1px solid rgba(232,194,106,.25);backdrop-filter:blur(6px)}
+nav.topo .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.logo{font-family:'Cinzel Decorative',serif;font-size:1.35rem;color:var(--ouro);white-space:nowrap}
+.logo small{font-family:Cinzel;font-size:.62rem;color:#9aa3b8;margin-left:6px;letter-spacing:.2em}
+nav.topo ul{display:flex;gap:18px;list-style:none;font-family:Cinzel;font-size:.82rem;margin-left:auto}
+nav.topo ul a{color:#ccd}
+nav.topo ul a:hover{color:var(--ouro);text-decoration:none}
+.btn{display:inline-block;font-family:Cinzel;font-weight:800;letter-spacing:.05em;padding:10px 20px;border-radius:5px;border:1px solid #d4ab55;background:radial-gradient(ellipse 120% 100% at 50% 0%,#e2b459,#a06d22 30%,#5a3a10 66%,#1e1306);color:#fff7dc;text-shadow:0 1px 3px #000;box-shadow:0 0 14px rgba(232,194,106,.3);cursor:pointer;transition:.2s}
+.btn:hover{filter:drop-shadow(0 0 12px rgba(232,194,106,.6));text-decoration:none;transform:translateY(-1px)}
+.btn-zap{border-color:#3be37f;background:radial-gradient(ellipse 120% 100% at 50% 0%,#5df59b,#25d366 40%,#128c4a 80%);color:#fff}
+/* cabeçalho da wiki */
+.head{text-align:center;padding:48px 0 26px}
+.head h1{font-size:2.2rem;text-shadow:0 0 22px rgba(232,194,106,.35)}
+.head p{color:#aab2c5;max-width:720px;margin:12px auto 0}
+.busca{display:flex;max-width:560px;margin:22px auto 0;border:1px solid var(--borda);border-radius:8px;overflow:hidden;background:#0b0f1a}
+.busca input{flex:1;background:transparent;border:0;color:#fff;padding:13px 16px;font-size:1rem;outline:none}
+.busca span{display:flex;align-items:center;padding:0 16px;color:var(--ouro)}
+.achou{max-width:560px;margin:8px auto 0;text-align:center;color:#8a93a8;font-size:.85rem;min-height:18px}
+/* faixa de anúncio */
+.ad{max-width:1000px;margin:20px auto;border:1px solid #6b5426;border-radius:8px;background:linear-gradient(90deg,rgba(20,16,10,.95),rgba(32,22,12,.9));box-shadow:0 0 26px rgba(217,164,65,.18);padding:16px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ad b{font-family:Cinzel;color:var(--ouro);font-size:1.12rem}
+.ad span{color:#cdbb8a;font-size:.95rem;flex:1;min-width:200px}
+/* layout */
+.layout{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:start;padding:10px 0 60px}
+aside{position:sticky;top:74px;max-height:calc(100vh - 90px);overflow:auto;border:1px solid var(--borda);border-radius:10px;background:linear-gradient(180deg,rgba(12,18,34,.75),rgba(8,10,16,.85));padding:14px}
+aside h4{font-size:.78rem;letter-spacing:.18em;color:#9aa3b8;text-transform:uppercase;margin:12px 8px 6px}
+aside a{display:block;color:#cfd3de;font-family:Cinzel;font-size:.9rem;padding:7px 10px;border-radius:6px;border-left:2px solid transparent}
+aside a:hover{background:rgba(232,194,106,.08);text-decoration:none;color:#fff}
+aside a.on{background:rgba(232,194,106,.12);border-left-color:var(--ouro);color:var(--ouro)}
+main{min-width:0}
+section.sec{background:linear-gradient(180deg,rgba(16,22,38,.7),rgba(10,13,22,.8));border:1px solid var(--borda);border-radius:12px;padding:26px 28px;margin-bottom:22px;scroll-margin-top:74px}
+section.sec>h2{font-size:1.5rem;border-bottom:1px solid #3a2f1a;padding-bottom:10px;margin-bottom:14px}
+section.sec h3{font-size:1.12rem;color:#f0d79a;margin:18px 0 6px}
+section.sec h4{font-size:1rem;color:#e8c26a;margin:14px 0 4px}
+section.sec p{margin:8px 0;color:#c4ccda}
+section.sec ul,section.sec ol{margin:8px 0 8px 22px;color:#c4ccda}
+section.sec li{margin:4px 0}
+section.sec b{color:#efe2bd}
+.tag{display:inline-block;font-family:Cinzel;font-size:.7rem;color:#1a1206;background:linear-gradient(180deg,#f5d98c,var(--ouro2));border-radius:3px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+.tab{width:100%;border-collapse:collapse;margin:12px 0;font-size:.92rem}
+.tab th,.tab td{border:1px solid #2e2612;padding:7px 10px;text-align:left}
+.tab th{background:rgba(232,194,106,.1);color:var(--ouro);font-family:Cinzel;font-weight:600}
+.tab tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.nota{border-left:3px solid var(--ouro2);background:rgba(232,194,106,.06);padding:10px 14px;border-radius:0 6px 6px 0;margin:12px 0;color:#d6c9a6;font-size:.92rem}
+/* card de propaganda no meio do conteúdo */
+.promo{background:radial-gradient(ellipse at 50% 0%,rgba(232,194,106,.16),transparent 70%),linear-gradient(180deg,rgba(26,20,8,.9),rgba(8,8,10,.92));border:1px solid var(--ouro2);border-radius:12px;padding:22px 26px;margin:22px 0;text-align:center}
+.promo h3{color:var(--ouro);font-size:1.25rem;margin-bottom:6px}
+.promo p{color:#cdbb8a;margin-bottom:14px}
+.promo .acoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{border-top:1px solid var(--borda);padding:30px 0;text-align:center;color:#6f778a;font-size:.85rem;background:rgba(0,0,0,.4)}
+.zap{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.5);z-index:30}
+.zap svg{width:30px;height:30px;fill:#fff}
+.hidden{display:none!important}
+.menuBtn{display:none}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  aside{position:fixed;left:0;top:60px;bottom:0;width:260px;z-index:25;border-radius:0;transform:translateX(-105%);transition:.25s}
+  aside.aberto{transform:none}
+  .menuBtn{display:inline-block}
+  nav.topo ul{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="topo"><div class="wrap">
+  <button class="btn menuBtn" style="padding:7px 12px" onclick="document.getElementById('side').classList.toggle('aberto')">☰ Índice</button>
+  <a href="index.html" class="logo">Dona<small>WIKI</small></a>
+  <ul>
+    <li><a href="index.html#recursos">Recursos</a></li>
+    <li><a href="index.html#banners">Banners</a></li>
+    <li><a href="index.html#skins">Skins</a></li>
+    <li><a href="#top">Guia</a></li>
+    <li><a href="wiki-skills.html">Skills</a></li>
+    <li><a href="index.html#precos">Preços</a></li>
+  </ul>
+  <a class="btn" style="padding:8px 16px;margin-left:auto" href="index.html#precos">Teste grátis</a>
+</div></nav>
+
+<div id="top"></div>
+<header class="head"><div class="wrap">
+  <h1>DonaWiki — Guia de Lineage 2 Interlude</h1>
+  <p>Tudo que você precisa consultar no Interlude, em português e na hora: raças e classes, onde upar, quests, itens, enchant, clã, siege, olympiad, hero, noblesse e epic bosses.</p>
+  <div class="busca"><input id="q" type="text" placeholder="Buscar na wiki: classe, skill, quest, item, boss..." autocomplete="off"><span>🔍</span></div>
+  <div class="achou" id="achou"></div>
+</div></header>
+
+<div class="wrap">
+  <div class="ad">
+    <b>Interface Dona</b>
+    <span>Jogue Interlude com Res Kill, Next Target, Suporte automático, círculo de PT e os banners de kill. Teste grátis de 1 dia.</span>
+    <a class="btn" href="index.html#precos">Quero testar</a>
+  </div>
+</div>
+
+<div class="wrap layout">
+  <aside id="side">
+    <h4>Base de dados</h4>
+    <a href="wiki-skills.html" style="color:#f0d79a">⚔ Skills por classe</a>
+    <h4>Começando</h4>
+    <a href="#basico">O básico do Interlude</a>
+    <a href="#racas">Raças</a>
+    <a href="#classes">Classes (árvores)</a>
+    <h4>Evolução</h4>
+    <a href="#upar">Onde upar por nível</a>
+    <a href="#quests">Quests essenciais</a>
+    <a href="#subclasse">Subclasse e Noblesse</a>
+    <h4>Itens</h4>
+    <a href="#grades">Grades de itens</a>
+    <a href="#shots">Shots e consumíveis</a>
+    <a href="#enchant">Enchant</a>
+    <a href="#sa">Special Ability (SA)</a>
+    <a href="#augment">Augment (Life Stone)</a>
+    <a href="#craft">Spoil, Craft e Receitas</a>
+    <h4>Endgame</h4>
+    <a href="#buffs">Buffs essenciais</a>
+    <a href="#clan">Clã e aliança</a>
+    <a href="#siege">Siege e Fortress</a>
+    <a href="#olympiad">Olympiad e Hero</a>
+    <a href="#epic">Raid e Epic Bosses</a>
+    <a href="#jewels">Jóias épicas</a>
+    <h4>Mundo</h4>
+    <a href="#pvp">PvP, PK e Karma</a>
+    <a href="#economia">Economia e adena</a>
+    <a href="#comandos">Comandos úteis</a>
+  </aside>
+
+  <main>
+    <section class="sec" id="basico">
+      <h2>O básico do Interlude</h2>
+      <p>Interlude (Chronicle 6) é uma das versões mais jogadas de Lineage 2. O nível máximo é <b>80</b>, e o personagem evolui por <b>três mudanças de classe</b>: 1ª por volta do nível 20, 2ª no nível 40 e 3ª no nível 76.</p>
+      <p>Você escolhe uma das <b>5 raças</b> (Humano, Elfo, Elfo Negro, Orc e Anão) e segue o caminho de <b>Lutador (fighter)</b> ou <b>Místico (mystic)</b>. Cada escolha abre uma árvore de classes diferente.</p>
+      <div class="nota">A maioria dos servidores de Interlude é <b>privada e customizada</b> (rates de XP/drop, preços, níveis de quest e de grade podem mudar). Os valores aqui são a base do retail — confirme sempre as regras do seu servidor.</div>
+      <h3>Atributos do personagem</h3>
+      <ul>
+        <li><b>STR</b> — dano físico. <b>DEX</b> — velocidade de ataque, acerto, crítico e evasão.</li>
+        <li><b>INT</b> — dano mágico. <b>WIT</b> — velocidade de cast e crítico mágico. <b>MEN</b> — MP e resistência mágica.</li>
+        <li><b>CON</b> — HP, peso e fôlego.</li>
+      </ul>
+      <p>No Interlude os atributos são fixos por raça/classe — você não distribui pontos. A build vem do equipamento, dyes (tatuagens) e buffs.</p>
+    </section>
+
+    <section class="sec" id="racas">
+      <h2>Raças</h2>
+      <table class="tab">
+        <tr><th>Raça</th><th>Perfil</th><th>Destaques</th></tr>
+        <tr><td><b>Humano</b></td><td>Equilibrado</td><td>Maior variedade de classes: tanks, DD físico, archer, mago, invocador e healers (Bishop/Prophet).</td></tr>
+        <tr><td><b>Elfo</b></td><td>Ágil e de suporte</td><td>Boa evasão e velocidade. Tem o buffer Elven Elder e o dançarino Sword Muse.</td></tr>
+        <tr><td><b>Elfo Negro</b></td><td>Ofensivo</td><td>Alto dano, bom crítico e magos fortes. Tem o buffer Shillien Elder e a Spectral Dancer.</td></tr>
+        <tr><td><b>Orc</b></td><td>Tanque de dano e força bruta</td><td>Muito HP e resistência. Destroyer/Titan, Tyrant e os buffers Overlord e Warcryer.</td></tr>
+        <tr><td><b>Anão</b></td><td>Economia e craft</td><td>Spoil, craft de itens e as melhores classes para fazer adena (Bounty Hunter e Warsmith).</td></tr>
+      </table>
+    </section>
+
+    <section class="sec" id="classes">
+      <h2>Classes (árvores completas)</h2>
+      <p>Abaixo, 1ª → 2ª → <b>3ª classe</b> de cada caminho.</p>
+
+      <h3>Humano — Lutador</h3>
+      <ul>
+        <li>Warrior → <b>Gladiator</b> → Duelist · ou → <b>Warlord</b> → Dreadnought</li>
+        <li>Knight → <b>Paladin</b> → Phoenix Knight · ou → <b>Dark Avenger</b> → Hell Knight</li>
+        <li>Rogue → <b>Treasure Hunter</b> → Adventurer · ou → <b>Hawkeye</b> (archer) → Sagittarius</li>
+      </ul>
+      <h3>Humano — Místico</h3>
+      <ul>
+        <li>Wizard → <b>Sorcerer</b> → Archmage · ou → <b>Necromancer</b> → Soultaker · ou → <b>Warlock</b> (invocador) → Arcana Lord</li>
+        <li>Cleric → <b>Bishop</b> → Cardinal (healer) · ou → <b>Prophet</b> → Hierophant (buffer)</li>
+      </ul>
+
+      <h3>Elfo — Lutador</h3>
+      <ul>
+        <li>Elven Knight → <b>Temple Knight</b> → Eva's Templar · ou → <b>Swordsinger</b> → Sword Muse (dançarino/bardo)</li>
+        <li>Elven Scout → <b>Plains Walker</b> → Wind Rider · ou → <b>Silver Ranger</b> (archer) → Moonlight Sentinel</li>
+      </ul>
+      <h3>Elfo — Místico</h3>
+      <ul>
+        <li>Elven Wizard → <b>Spellsinger</b> → Mystic Muse · ou → <b>Elemental Summoner</b> → Elemental Master</li>
+        <li>Oracle → <b>Elven Elder</b> → Eva's Saint (buffer/healer)</li>
+      </ul>
+
+      <h3>Elfo Negro — Lutador</h3>
+      <ul>
+        <li>Palus Knight → <b>Shillien Knight</b> → Shillien Templar · ou → <b>Bladedancer</b> → Spectral Dancer</li>
+        <li>Assassin → <b>Abyss Walker</b> → Ghost Hunter · ou → <b>Phantom Ranger</b> (archer) → Ghost Sentinel</li>
+      </ul>
+      <h3>Elfo Negro — Místico</h3>
+      <ul>
+        <li>Dark Wizard → <b>Spellhowler</b> → Storm Screamer · ou → <b>Phantom Summoner</b> → Spectral Master</li>
+        <li>Shillien Oracle → <b>Shillien Elder</b> → Shillien Saint (buffer/healer)</li>
+      </ul>
+
+      <h3>Orc</h3>
+      <ul>
+        <li>Orc Raider → <b>Destroyer</b> → Titan (DD físico devastador)</li>
+        <li>Orc Monk → <b>Tyrant</b> → Grand Khavatari (lutador de punhos)</li>
+        <li>Orc Shaman → <b>Overlord</b> → Dominator · ou → <b>Warcryer</b> → Doomcryer (buffers de clã/PT)</li>
+      </ul>
+
+      <h3>Anão</h3>
+      <ul>
+        <li>Scavenger → <b>Bounty Hunter</b> → Fortune Seeker (spoil/farm)</li>
+        <li>Artisan → <b>Warsmith</b> → Maestro (craft e golem)</li>
+      </ul>
+
+      <div class="promo">
+        <h3>Seja qual for a sua classe, a Dona ajuda</h3>
+        <p>BP e healer com suporte automático, archer com Next Target, dagger com Old Target, mago com Anti-agressão. Tudo num painel só.</p>
+        <div class="acoes"><a class="btn" href="index.html#recursos">Ver recursos</a><a class="btn btn-zap zap-link" data-msg="Olá! Vim pela DonaWiki e quero testar a Interface Dona." href="#">Teste grátis</a></div>
+      </div>
+    </section>
+
+    <section class="sec" id="upar">
+      <h2>Onde upar por nível</h2>
+      <p>Guia geral de zonas por faixa de nível no Interlude. Em servidores com rate alto você pode pular etapas.</p>
+      <table class="tab">
+        <tr><th>Nível</th><th>Locais recomendados</th></tr>
+        <tr><td>1–20</td><td>Vila inicial da raça, Ruins of Despair/Agony, Elven Ruins, Windmill Hill. Faça as quests de 1ª classe.</td></tr>
+        <tr><td>20–40</td><td>Cruma Tower (1º andar), Execution Grounds, Death Pass, Abandoned Camp, Plains of Dion.</td></tr>
+        <tr><td>40–52</td><td>Cruma Tower (2º/3º andar), Sea of Spores, Dragon Valley (entrada), Enchanted Valley.</td></tr>
+        <tr><td>52–61</td><td>Blazing Swamp, Forsaken Plains, Antharas Lair (entrada), Tower of Insolence (andares baixos).</td></tr>
+        <tr><td>61–70</td><td>Tower of Insolence (andares altos), Imperial Tomb, Monastery of Silence, Forest of Mirrors.</td></tr>
+        <tr><td>70–80</td><td>Varka/Ketra Outpost, Hot Springs, Monastery of Silence, Pagan Temple, Stakato Nest, Primeval Isle.</td></tr>
+      </table>
+      <div class="nota">Party farm rende muito mais XP que solo graças aos buffs e ao bônus de grupo. Um <b>BP/Prophet</b> e um <b>SE/EE</b> (Warsmith não, healer/buffer) transformam o ganho.</div>
+    </section>
+
+    <section class="sec" id="quests">
+      <h2>Quests essenciais</h2>
+      <h3>Mudanças de classe</h3>
+      <ul>
+        <li><b>1ª classe (nível 20):</b> cada raça/caminho tem a sua quest nos mestres da vila. Dá para pagar com adena em alguns servidores.</li>
+        <li><b>2ª classe (nível 40):</b> normalmente exige marcas (Mark of...) obtidas em quests específicas, ou pagamento em adena/Shadow Items.</li>
+        <li><b>3ª classe (nível 76):</b> precisa dos <b>Book of Giants</b> e itens que caem em zonas de alto nível; costuma ser a mais trabalhosa.</li>
+      </ul>
+      <h3>Quests sempre úteis</h3>
+      <ul>
+        <li><b>Quests de 1ª/2ª classe</b> — liberam a evolução.</li>
+        <li><b>Path to a Beginner / low-level</b> — adena e equipamento inicial.</li>
+        <li><b>Supplier of Reagents, Collector of Jewels</b> — renda extra no meio do jogo.</li>
+        <li><b>Quests de Noblesse e Subclasse</b> — veja a seção abaixo.</li>
+      </ul>
+      <div class="nota">Em servidores custom muitas quests são substituídas por NPCs de "mudança de classe automática" ou por itens da loja. Confira o seu servidor antes de farmar itens de quest.</div>
+    </section>
+
+    <section class="sec" id="subclasse">
+      <h2>Subclasse e Noblesse</h2>
+      <h3>Subclasse</h3>
+      <p>A partir do nível <b>75</b> na classe principal você pode adicionar <b>subclasses</b> (classes extras no mesmo personagem). Cada subclasse começa no nível 40 e sobe separada. Serve para variar o estilo, pegar buffs de outra classe e é pré-requisito para Noblesse.</p>
+      <h3>Noblesse</h3>
+      <p>Ser <b>Noblesse</b> libera as skills de nobre (Noblesse Blessing, que mantém buffs após a morte), o uso da Olympiad e títulos/visual especiais. O caminho geral:</p>
+      <ol>
+        <li>Ter a classe principal e uma subclasse no nível <b>75</b>.</li>
+        <li>Completar a cadeia de quest de Noblesse, que inclui derrotar um <b>raid boss</b> específico (varia conforme a região escolhida).</li>
+        <li>Entregar os itens ao NPC e receber o status de nobre.</li>
+      </ol>
+      <div class="nota">Muitos servidores vendem Noblesse na loja ou dão por comando. Se o seu for assim, pule o farm da quest.</div>
+    </section>
+
+    <section class="sec" id="grades">
+      <h2>Grades de itens</h2>
+      <p>Equipamentos sobem de qualidade em "grades", liberadas por nível. Usar acima do seu nível aplica penalidade (grade penalty).</p>
+      <table class="tab">
+        <tr><th>Grade</th><th>Nível</th><th>Observação</th></tr>
+        <tr><td>No-Grade (NG)</td><td>1+</td><td>Equipamento inicial.</td></tr>
+        <tr><td>D</td><td>20+</td><td>Primeiro set "de verdade".</td></tr>
+        <tr><td>C</td><td>40+</td><td>Junto da 2ª classe.</td></tr>
+        <tr><td>B</td><td>52+</td><td>Set de meio de jogo.</td></tr>
+        <tr><td>A</td><td>61+</td><td>Set forte, bom custo-benefício.</td></tr>
+        <tr><td>S</td><td>76+</td><td>Top do Interlude (ex.: armas como Forgotten Blade, Draconic Bow, Arcana Mace; armaduras Imperial Crusader, Major Arcana, Draconic Leather).</td></tr>
+      </table>
+      <p><b>Shadow Items</b> são versões temporárias (NG a B) emprestadas pelos NPCs para você começar cada grade sem gastar — úteis enquanto farma o set definitivo.</p>
+    </section>
+
+    <section class="sec" id="shots">
+      <h2>Shots e consumíveis</h2>
+      <ul>
+        <li><b>Soulshot (SS):</b> aumenta o dano do próximo ataque físico. Use sempre; a grade do shot deve bater com a grade da arma.</li>
+        <li><b>Spiritshot (SpS) e Blessed Spiritshot (BSpS):</b> aumentam o dano mágico. O Blessed rende bem mais para magos.</li>
+        <li><b>Potions:</b> CP, HP e MP. Greater CP Potion é essencial no PvP.</li>
+        <li><b>Elixirs, Antídotos e Life Stone</b> entram no endgame.</li>
+      </ul>
+      <div class="promo">
+        <h3>Cansou de ficar ligando shot e potion na mão?</h3>
+        <p>A Interface Dona tem <b>auto potion de CP/HP/MP</b> e deixa os shots sempre ligados, pra você focar na luta.</p>
+        <div class="acoes"><a class="btn" href="index.html#funcoes">Ver funções</a></div>
+      </div>
+    </section>
+
+    <section class="sec" id="enchant">
+      <h2>Enchant (refinar itens)</h2>
+      <p>Pergaminhos de enchant (<b>Enchant Weapon/Armor</b>, Scroll of Enchant) aumentam o valor do item. Armas ganham muito dano; armaduras ganham defesa e, a partir de +4, bônus extra de HP.</p>
+      <ul>
+        <li>Até <b>+3</b> o sucesso é garantido (safe enchant) no retail.</li>
+        <li>Acima disso há chance de <b>falha</b>: a arma quebra (vira Crystals) e a armadura volta para +0.</li>
+        <li><b>Blessed Scrolls</b>: em caso de falha, o item volta para +0 em vez de quebrar — bem mais seguro.</li>
+      </ul>
+      <div class="nota">As chances e o "safe" mudam muito de servidor para servidor. Em muitos custom o safe vai até +4 ou mais, e existem scrolls especiais. Teste com itens baratos antes de arriscar o principal.</div>
+    </section>
+
+    <section class="sec" id="sa">
+      <h2>Special Ability (SA)</h2>
+      <p>Armas de grade C para cima podem receber uma <b>Special Ability</b> ao serem "foundationadas" e recristalizadas com <b>Soul Crystals</b>. A SA dá um efeito poderoso à arma, por exemplo:</p>
+      <ul>
+        <li><b>Acumen</b> — velocidade de cast (magos).</li>
+        <li><b>Haste / Rsk. Haste</b> — velocidade de ataque.</li>
+        <li><b>Focus</b> — chance de crítico.</li>
+        <li><b>Health / HP Drain</b> — rouba HP no ataque.</li>
+        <li><b>Critical Stun, Critical Bleed, Critical Poison</b> — efeitos em crítico.</li>
+        <li><b>Empower</b> — poder mágico.</li>
+      </ul>
+      <p>Cada arma aceita um conjunto específico de SAs; a escolha define o estilo da build.</p>
+    </section>
+
+    <section class="sec" id="augment">
+      <h2>Augment (Life Stone)</h2>
+      <p>Com uma <b>Life Stone</b> + gemstones, um Anão (ou NPC) faz o <b>augment</b> da arma, adicionando um bônus aleatório — pode ser uma <b>skill ativa</b>, uma <b>passiva</b> ou atributos. Quanto maior o grau da Life Stone (até <b>Top-Grade</b>), melhores as chances.</p>
+      <ul>
+        <li>Skills ativas famosas: <b>Heal, Cheer, Chant of Victory, Duel Might, Guidance</b>...</li>
+        <li>Passivas aumentam dano, HP/MP, velocidade, etc.</li>
+      </ul>
+      <p>Só é possível um augment por vez; para trocar, remova o atual (perde o antigo).</p>
+    </section>
+
+    <section class="sec" id="craft">
+      <h2>Spoil, Craft e Receitas</h2>
+      <p>O <b>Anão</b> é o coração da economia:</p>
+      <ul>
+        <li><b>Spoil (Scavenger/Bounty Hunter):</b> usa Spoil no monstro e depois Sweeper para colher materiais extras — base de renda e de craft.</li>
+        <li><b>Craft (Artisan/Warsmith):</b> aprende <b>receitas (recipes)</b> e fabrica itens, inclusive sets e armas de grade alta.</li>
+        <li><b>Craft points (MP):</b> fabricar consome MP; por isso Warsmith investe em MEN/MP.</li>
+      </ul>
+      <p>Receitas vêm de drop, loja ou quests. Itens craftados costumam sair mais barato que comprar prontos e são uma ótima fonte de adena.</p>
+    </section>
+
+    <section class="sec" id="buffs">
+      <h2>Buffs essenciais</h2>
+      <p>Buff é o que faz o L2 andar. Os principais provedores e seus clássicos:</p>
+      <table class="tab">
+        <tr><th>Classe</th><th>Buffs marcantes</th></tr>
+        <tr><td>Prophet / Hierophant</td><td>Might, Shield, Berserker, Wind Walk, Guidance, Death Whisper, Vampiric Rage, Chant of Victory.</td></tr>
+        <tr><td>Elven/Shillien Elder</td><td>Empower, Acumen, Wild Magic, Bless the Soul, Magic Barrier, Clarity, Recharge/Battle Heal.</td></tr>
+        <tr><td>Swordsinger (songs)</td><td>Song of Hunter, Warding, Earth, Water, Wind — buffs de party em área.</td></tr>
+        <tr><td>Bladedancer (dances)</td><td>Dance of Warrior, Fire, Fury, Concentration — aumentam dano e precisão.</td></tr>
+        <tr><td>Overlord / Warcryer</td><td>Buffs de clã e de batalha, bandeiras e gritos de guerra.</td></tr>
+      </table>
+      <div class="nota">A combinação <b>Prophet + EE/SE + SWS + BD</b> é a base de uma party forte: tanque/DD buffados, com dano e precisão lá em cima.</div>
+      <div class="promo">
+        <h3>É BP, EE/SE ou Overlord?</h3>
+        <p>A Dona tem <b>suporte mágico automático</b>: heal, ress, cleanse e a lista de skills que você escolher, na prioridade da sua PT.</p>
+        <div class="acoes"><a class="btn" href="index.html#amostras">Ver o painel</a><a class="btn btn-zap zap-link" data-msg="Olá! Vim pela DonaWiki, quero a Dona pro meu suporte." href="#">Falar no WhatsApp</a></div>
+      </div>
+    </section>
+
+    <section class="sec" id="clan">
+      <h2>Clã e aliança</h2>
+      <ul>
+        <li>O clã evolui por <b>níveis (1 a 8)</b> gastando reputação e itens; sobe o limite de membros e libera skills de clã.</li>
+        <li>No nível 3 o clã pode criar <b>aliança</b>; no nível 5 pode <b>declarar war</b> e participar de siege.</li>
+        <li><b>Clan Skills</b> dão bônus passivos a todos os membros (HP, resistências, etc.).</li>
+        <li><b>Clan reputation</b> vem de siege, raids e quests de clã.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="siege">
+      <h2>Siege, Castelos e Fortress</h2>
+      <p>O PvP em massa do L2 gira em torno de territórios:</p>
+      <ul>
+        <li><b>Castelos (Castle Siege):</b> acontecem em horários marcados. Clãs atacantes tentam destruir a cristalização (Holy Artifact) e tomar o castelo; o dono controla impostos (tax) e ganha vantagens.</li>
+        <li><b>Fortress:</b> fortalezas menores, tomadas com mais frequência, boa fonte de reputação e renda para clãs médios.</li>
+        <li><b>Clan Halls:</b> salas de clã, algumas disputadas em eventos (ex.: Wild Beast Reserve, Devastated Castle).</li>
+      </ul>
+      <div class="nota">Em siege, <b>organização de PT e suporte rápido</b> decidem. É onde o círculo de PT, o Next Target e os banners de kill da Dona brilham.</div>
+    </section>
+
+    <section class="sec" id="olympiad">
+      <h2>Olympiad e Hero</h2>
+      <ul>
+        <li>Só <b>Noblesse nível 76+</b> participam da Olympiad, em lutas 1v1 (e por classe) em horários específicos.</li>
+        <li>Vencer dá <b>pontos de Olympiad</b>, trocados por itens valiosos (ex.: Olympiad Tokens/enchant).</li>
+        <li>No fim do período, o melhor de cada classe vira <b>Hero</b>: ganha skills de herói, a aura dourada, item de herói e um visual único por um mês.</li>
+      </ul>
+      <div class="nota">Na Olympiad os buffs normais são bloqueados — conta a build do personagem, o equipamento e a habilidade. Hero também libera o chat global de herói.</div>
+    </section>
+
+    <section class="sec" id="epic">
+      <h2>Raid e Epic Bosses</h2>
+      <p><b>Raid Bosses (RB)</b> são chefes espalhados pelo mapa, com drops bons e necessários para algumas quests. <b>Epic Bosses</b> são os grandões, que dropam as <b>jóias épicas</b>:</p>
+      <table class="tab">
+        <tr><th>Epic Boss</th><th>Nível aprox.</th><th>Jóia</th></tr>
+        <tr><td>Queen Ant</td><td>~40</td><td>Ring of Queen Ant</td></tr>
+        <tr><td>Core</td><td>~50</td><td>Ring of Core</td></tr>
+        <tr><td>Orfen</td><td>~50</td><td>Earring of Orfen</td></tr>
+        <tr><td>Zaken</td><td>~60</td><td>Earring of Zaken</td></tr>
+        <tr><td>Baium</td><td>~75</td><td>Ring of Baium</td></tr>
+        <tr><td>Antharas</td><td>~79</td><td>Earring of Antharas</td></tr>
+        <tr><td>Valakas</td><td>~80</td><td>Necklace of Valakas</td></tr>
+        <tr><td>Frintezza</td><td>~80</td><td>Instância em grupo (CC), drops de alto nível</td></tr>
+      </table>
+      <p>Epics costumam ter <b>respawn com janela</b> (horas/dias ± aleatório) e exigem CC (command channel) organizado. Dominar os epics = controlar as melhores jóias do servidor.</p>
+    </section>
+
+    <section class="sec" id="jewels">
+      <h2>Jóias épicas (resumo prático)</h2>
+      <ul>
+        <li><b>Ring of Queen Ant / Core</b> — bônus de MP, resistências; entrada no endgame.</li>
+        <li><b>Earring of Orfen / Zaken</b> — ótimos atributos e resistências a debuff.</li>
+        <li><b>Ring of Baium</b> — forte para PvP (atributos + resistências).</li>
+        <li><b>Earring of Antharas</b> — uma das melhores jóias do Interlude.</li>
+        <li><b>Necklace of Valakas</b> — top de resistências/atributos.</li>
+      </ul>
+      <p>Jogadores de ponta correm atrás de <b>Antharas + Valakas + Baium</b> como base do set de jóias.</p>
+    </section>
+
+    <section class="sec" id="pvp">
+      <h2>PvP, PK e Karma</h2>
+      <ul>
+        <li><b>PvP flag:</b> ao atacar quem está "roxo"/flagado, você entra em modo PvP sem virar assassino.</li>
+        <li><b>PK (Player Kill):</b> matar quem não reagiu deixa seu nome <b>vermelho</b> e acumula <b>Karma</b>.</li>
+        <li>Com Karma você pode <b>dropar itens</b> ao morrer e não pode usar lojas/portais normalmente. Zere o Karma matando monstros.</li>
+        <li><b>War de clã:</b> membros de clãs em guerra se matam sem Karma e sem flag.</li>
+      </ul>
+      <div class="promo">
+        <h3>Leve vantagem no PvP</h3>
+        <p>Res Kill pega quem acabou de levantar, Next Target puxa o alvo mais perto, Anti-agressão mantém o foco — e os banners de kill coroam a sequência.</p>
+        <div class="acoes"><a class="btn" href="index.html#recursos">Ver recursos de PvP</a></div>
+      </div>
+    </section>
+
+    <section class="sec" id="economia">
+      <h2>Economia e adena</h2>
+      <ul>
+        <li><b>Spoil/craft com Anão</b> é a fonte mais estável de renda.</li>
+        <li><b>Farm de materiais</b> (Key Matters, Crystals de recristalização) e <b>drop de RB</b> vendem bem.</li>
+        <li><b>Lojas pessoais</b> (Private Store) nas cidades são o "mercado" do servidor — compare preços antes de vender.</li>
+        <li><b>Recristalizar</b> itens vira Crystals, usados em craft e SA.</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="comandos">
+      <h2>Comandos úteis</h2>
+      <table class="tab">
+        <tr><th>Comando</th><th>O que faz</th></tr>
+        <tr><td>/target Nome</td><td>Seleciona um jogador pelo nome.</td></tr>
+        <tr><td>/attack, /follow</td><td>Ataca ou segue o alvo.</td></tr>
+        <tr><td>/invite, /leave</td><td>Convida para party / sai da party.</td></tr>
+        <tr><td>/pledgeinfo, /clanwarlist</td><td>Informações de clã e wars.</td></tr>
+        <tr><td>/loc</td><td>Mostra suas coordenadas.</td></tr>
+        <tr><td>/unstuck</td><td>Teleporta se você travar (demora no retail).</td></tr>
+        <tr><td>/sit, /stand</td><td>Senta (regen mais rápido) / levanta.</td></tr>
+      </table>
+      <div class="nota">Servidores custom costumam ter comandos extras (<b>.menu, .online, .deposit, .offline</b> para loja offline, etc.). Veja a lista do seu servidor.</div>
+    </section>
+
+    <div class="promo">
+      <h3>Pronto pra jogar melhor?</h3>
+      <p>A Interface Dona junta tudo isso num painel só: PvP, suporte automático, skins, círculo de PT e os banners de kill. Teste grátis de 1 dia.</p>
+      <div class="acoes"><a class="btn" href="index.html#precos">Ver planos</a><a class="btn btn-zap zap-link" data-msg="Olá! Vim pela DonaWiki e quero testar a Interface Dona." href="#">Teste grátis no WhatsApp</a></div>
+    </div>
+  </main>
+</div>
+
+<footer><div class="wrap">
+  <p>DonaWiki — guia de Lineage 2 Interlude · feito pela <a href="index.html">Interface Dona</a>. Valores de referência do retail; servidores privados podem variar.</p>
+  <p style="margin-top:8px">Projeto independente, sem ligação com a NCSoft. Lineage é marca de seus respectivos donos.</p>
+</div></footer>
+
+<a class="zap zap-link" data-msg="Olá! Vim pela DonaWiki da Interface Dona." href="#" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.1 5.2 16 5.2s10.6 4.6 10.6 10.4S21.9 26 16 26zm5.8-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.4 3.3 2.4 3.6 5.7 5c.8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+<script>
+var ZAP='5545998149999';
+function link(m){return 'https://wa.me/'+ZAP+'?text='+encodeURIComponent(m)}
+document.querySelectorAll('.zap-link').forEach(function(a){a.href=link(a.dataset.msg);a.target='_blank';a.rel='noopener'});
+// busca: filtra seções
+var q=document.getElementById('q'),achou=document.getElementById('achou'),secs=[].slice.call(document.querySelectorAll('section.sec'));
+q.addEventListener('input',function(){
+  var t=q.value.trim().toLowerCase();var n=0;
+  secs.forEach(function(s){var ok=t===''||s.textContent.toLowerCase().indexOf(t)>=0;s.classList.toggle('hidden',!ok);if(ok)n++});
+  achou.textContent=t===''?'':(n+' seção(ões) com "'+q.value.trim()+'"');
+});
+// menu lateral: destacar seção visível
+var links=[].slice.call(document.querySelectorAll('aside a'));
+function marca(){var y=window.scrollY+90,atual=null;secs.forEach(function(s){if(!s.classList.contains('hidden')&&s.offsetTop<=y)atual=s.id});links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+atual)})}
+window.addEventListener('scroll',marca);marca();
+// fecha o menu no mobile ao clicar
+links.forEach(function(a){a.addEventListener('click',function(){document.getElementById('side').classList.remove('aberto')})});
+</script>
+</body>
+</html>

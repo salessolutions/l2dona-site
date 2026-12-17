@@ -276,6 +276,31 @@ details{border-radius:2px;margin-bottom:30px!important}.grid{row-gap:34px;paddin
     <div><b>No auge da luta</b><p>O banner estoura grande no meio da sua tela, bem na hora do abate.</p></div>
     <div><b>Pode desligar</b><p>Não curte? Desliga nas opções da Dona quando quiser.</p></div>
   </div>
+
+  <style>
+    .hpBox{max-width:760px;margin:40px auto 0;border-top:1px solid #3a2f1a;padding-top:34px}
+    .hpTitulo{text-align:center;font-family:Cinzel,serif;color:var(--ouro);font-size:1.25rem;margin-bottom:4px}
+    .hpTitulo small{display:block;font-family:Lato,sans-serif;color:#9aa3b8;font-size:.9rem;margin-top:4px;letter-spacing:0}
+    .hpDemo{display:flex;justify-content:center;margin:24px 0 10px}
+    .hpAlert{position:relative;width:360px;max-width:92%;aspect-ratio:256/64;background:url(hp_aviso.png) center/100% 100% no-repeat;display:flex;flex-direction:column;justify-content:center;padding-left:19%;padding-right:6%;filter:drop-shadow(0 4px 14px rgba(0,0,0,.6));animation:hpShake 2.4s ease-in-out infinite}
+    @keyframes hpShake{0%,92%,100%{transform:translateX(0)}94%{transform:translateX(-2px)}96%{transform:translateX(2px)}98%{transform:translateX(-1px)}}
+    .hpAlert b{font:800 clamp(12px,2.4vw,16px)/1.1 Tahoma,Arial,sans-serif;color:#ff4646;animation:hpBlink .8s steps(1) infinite;text-shadow:0 1px 1px rgba(0,0,0,.35)}
+    @keyframes hpBlink{50%{color:#fff}}
+    .hpAlert i{font-style:normal;font:clamp(9px,1.7vw,11px)/1.2 Tahoma,Arial,sans-serif;color:#7a1f1f;margin-top:2px}
+    .hpCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
+    .hpCards div{background:var(--card);border:1px solid var(--borda);border-radius:8px;padding:16px 18px;text-align:center}
+    .hpCards b{display:block;font-family:Cinzel,serif;color:var(--ouro);margin-bottom:4px}
+    .hpCards p{font-size:.9rem;color:#aab2c5}
+  </style>
+  <div class="hpBox">
+    <div class="hpTitulo">E ainda: Aviso de HP baixo na party<small>Nunca mais deixe um membro morrer sem ver</small></div>
+    <div class="hpDemo"><div class="hpAlert"><b>HP BAIXO: Healer 18%</b><i>clique para selecionar</i></div></div>
+    <div class="hpCards">
+      <div><b>Avisa na hora</b><p>Caiu abaixo de 30% de HP, o alerta pisca no topo da sua tela.</p></div>
+      <div><b>Clica e já pega</b><p>Um clique no aviso seleciona o membro na mira pra você curar.</p></div>
+      <div><b>Leve e opcional</b><p>Só roda quando o HP muda. Pode desligar nas opções da Dona.</p></div>
+    </div>
+  </div>
 </div></section>
 <section id="skins"><div class="wrap">
   <h2>Lojinha da Dona — Skins</h2><span class="orn"></span>

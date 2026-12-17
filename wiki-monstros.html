@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monstros, Raid Boss e NPCs — Lineage 2 Interlude (DonaWiki)</title>
+<meta name="description" content="Todos os monstros, Raid Boss e NPCs do Lineage 2 Interlude: nível, HP, ataque, defesa, EXP, SP, drops, spoil, Soul Crystal, fraquezas e mapa de onde nascem.">
+<link rel="canonical" href="https://l2dona.com.br/wiki-monstros.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Interface Dona">
+<meta property="og:title" content="Monstros, Raid Boss e NPCs do Interlude — DonaWiki">
+<meta property="og:description" content="Clique em qualquer monstro e veja mapa, status, drops e fraquezas.">
+<meta property="og:image" content="https://l2dona.com.br/og2.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cinzel+Decorative:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="wiki-base.css">
+</head>
+<body>
+<nav class="topo"><div class="wrap">
+  <a href="index.html" class="logo">Dona<small>WIKI</small></a>
+  <ul>
+    <li><a href="wiki.html">Guia</a></li>
+    <li><a href="wiki-quests.html">Quests</a></li>
+    <li class="dd"><a href="wiki-monstros.html">Base de dados</a><div class="menu"><div>
+      <a href="wiki-monstros.html#monstros">Monstros</a><a href="wiki-monstros.html#raids">Raid Boss</a><a href="wiki-monstros.html#npcs">NPCs</a>
+      <a href="wiki-skills.html">Skills por classe</a><a href="wiki-cla.html">Clan Skills</a><a href="wiki-augmentos.html">Augmentos</a>
+    </div></div></li>
+    <li class="dd"><a href="wiki-ferramentas.html">Ferramentas</a><div class="menu"><div>
+      <a href="wiki-ferramentas.html#stats">Calculadora de Stats</a><a href="wiki-ferramentas.html#shots">Calculadora de Shots</a><a href="wiki-ferramentas.html#exp">Calculadora de Experiência</a>
+    </div></div></li>
+    <li><a href="roleta.html">Roleta</a></li>
+  </ul>
+  <a class="btn" style="padding:8px 16px;margin-left:auto" href="index.html#precos">Teste grátis</a>
+</div></nav>
+
+<div class="wrap" id="app">
+  <div class="crumb"><a href="wiki.html">DonaWiki</a> › <span id="crumb">Monstros</span></div>
+  <div id="view"><div class="vazio">Carregando...</div></div>
+  <div class="promo">
+    <h3>Farme e cace com a Interface Dona</h3>
+    <p>Next Target, Res Kill, suporte automático, alerta de HP baixo e banners de kill.</p>
+    <div class="acoes"><a class="btn" href="index.html#funcoes">Ver funções</a><a class="btn btn-zap zap-link" data-msg="Olá! Vim pela DonaWiki (monstros) e quero testar a Dona." href="#">Teste grátis</a></div>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  <p><a href="wiki.html">DonaWiki</a> — base de dados do Lineage 2 Interlude · feito pela <a href="index.html">Interface Dona</a>.</p>
+  <p style="margin-top:6px">Dados de jogo do Interlude (base aberta da comunidade). Servidores customizados podem ter valores diferentes. Projeto independente, sem ligação com a NCSoft.</p>
+</div></footer>
+<a class="zap zap-link" data-msg="Olá! Vim pela DonaWiki da Interface Dona." href="#" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.1 5.2 16 5.2s10.6 4.6 10.6 10.4S21.9 26 16 26zm5.8-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.4 3.3 2.4 3.6 5.7 5c.8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<script src="wiki-mundo.js"></script>
+<script>
+var L=[], PAGE=0, F={lv:'all',ag:'all',sa:'all'}, TAB='monstros', POR=60;
+var LV=[['all','Todos'],['1-10','1-10'],['11-20','11-20'],['21-30','21-30'],['31-40','31-40'],['41-50','41-50'],['51-60','51-60'],['61-70','61-70'],['71-80','71-80'],['81-999','80+']];
+var TABS=[['monstros','Monstros',0],['raids','Raid Boss',1],['npcs','NPCs',2]];
+function rota(){
+  var h=decodeURIComponent(location.hash.slice(1));
+  if(/^npc-\d+$/.test(h)) return detalheNpc(+h.slice(4));
+  if(h.indexOf('local-')===0) return detalheLocal(h.slice(6));
+  if(['monstros','raids','npcs'].indexOf(h)>=0){TAB=h;PAGE=0}
+  lista();
+}
+function lista(){
+  var t=TABS.filter(function(x){return x[0]===TAB})[0];
+  $('crumb').textContent=t[1];
+  document.title=t[1]+' — Lineage 2 Interlude (DonaWiki)';
+  var r=L.filter(function(n){
+    if(n[4]!==t[2])return false;
+    if(F.lv!=='all'){var a=F.lv.split('-');if(n[3]<+a[0]||n[3]>+a[1])return false}
+    if(t[2]<2&&F.ag!=='all'&&(n[5]?'ag':'pa')!==F.ag)return false;
+    if(t[2]<2&&F.sa==='sim'&&!n[10])return false;
+    return true}).sort(function(a,b){return b[3]-a[3]||a[1].localeCompare(b[1])});
+  var tot=Math.ceil(r.length/POR)||1; if(PAGE>=tot)PAGE=0;
+  var h='<div class="head"><h1>'+t[1]+' do Interlude</h1><p>'+(t[2]===2?'Todos os NPCs do jogo (lojas, gatekeepers, quests...). Clique para ver onde fica, as quests e os status.':'Clique em qualquer um para ver o <b>mapa</b> de onde nasce, os <b>status</b>, <b>drops</b>, <b>spoil</b>, fraquezas e Soul Crystal.')+'</p></div>';
+  h+='<div class="ad"><b>Interface Dona</b><span>Next Target e Res Kill pra caçar mais rápido. Teste grátis de 1 dia.</span><a class="btn" href="index.html#precos">Quero testar</a></div>';
+  h+='<div class="tabs">'+TABS.map(function(x){return '<a href="#'+x[0]+'"'+(x[0]===TAB?' class="on"':'')+'>'+x[1]+' <small>('+L.filter(function(n){return n[4]===x[2]}).length+')</small></a>'}).join('')+'</div>';
+  h+='<div class="filt"><b>NÍVEL</b>'+LV.map(function(x){return '<a data-f="lv" data-v="'+x[0]+'"'+(F.lv===x[0]?' class="on"':'')+'>'+x[1]+'</a>'}).join('');
+  if(t[2]<2){h+='<b>TIPO</b>'+[['all','Todos'],['ag','Agressivo'],['pa','Passivo']].map(function(x){return '<a data-f="ag" data-v="'+x[0]+'"'+(F.ag===x[0]?' class="on"':'')+'>'+x[1]+'</a>'}).join('')+'<b>SA</b>'+[['all','Todos'],['sim','Sobe Soul Crystal']].map(function(x){return '<a data-f="sa" data-v="'+x[0]+'"'+(F.sa===x[0]?' class="on"':'')+'>'+x[1]+'</a>'}).join('')}
+  h+='</div><table class="lst"><thead><tr><th>Nome</th><th class="c">Nível</th>'+(t[2]<2?'<th class="c">Tipo</th><th class="c">EXP</th><th class="c hm">HP</th><th class="hm">Fortes contra</th><th class="hm">Fraquezas</th><th class="c">SA</th>':'<th class="hm">Função</th>')+'<th class="hm">Local</th></tr></thead><tbody>';
+  var pg=r.slice(PAGE*POR,PAGE*POR+POR);
+  h+=pg.map(function(n){
+    var nome='<div class="nm">'+ic(n[11])+'<div><b>'+esc(n[1])+'</b><small>'+esc(n[2]||tipoNome(n[13]))+'</small></div></div>';
+    var loc=n[12]?'<a href="#local-'+encodeURIComponent(n[12])+'" onclick="event.stopPropagation()">'+esc(n[12])+'</a>':'<span style="color:#6f778a">—</span>';
+    if(t[2]<2) return '<tr class="lk" data-id="'+n[0]+'"><td>'+nome+'</td><td class="c">'+n[3]+'</td><td class="c">'+(n[5]?'<span class="ag">Agressivo</span>':'<span class="pa">Passivo</span>')+'</td><td class="c">'+fmt(n[6])+'</td><td class="c hm">'+(n[7]&&n[7]!=='1x'?esc(n[7]):'—')+'</td><td class="hm"><div class="icons">'+n[8].filter(Boolean).map(function(i){return ic(i,'s')}).join('')+'</div></td><td class="hm"><div class="icons">'+n[9].filter(Boolean).map(function(i){return ic(i,'s')}).join('')+'</div></td><td class="c">'+(n[10]?'Nv '+n[10]:'Não')+'</td><td class="hm">'+loc+'</td></tr>';
+    return '<tr class="lk" data-id="'+n[0]+'"><td>'+nome+'</td><td class="c">'+n[3]+'</td><td class="hm">'+tipoNome(n[13])+'</td><td class="hm">'+loc+'</td></tr>';
+  }).join('')||'<tr><td colspan="9" class="vazio">Nada com esse filtro.</td></tr>';
+  h+='</tbody></table>';
+  if(tot>1){h+='<div class="pag">';for(var i=0;i<tot;i++)h+='<a data-p="'+i+'"'+(i===PAGE?' class="on"':'')+'>'+(i+1)+'</a>';h+='</div>'}
+  $('view').innerHTML=h;
+  $('view').querySelectorAll('[data-f]').forEach(function(a){a.onclick=function(){F[a.dataset.f]=a.dataset.v;PAGE=0;lista()}});
+  $('view').querySelectorAll('[data-p]').forEach(function(a){a.onclick=function(){PAGE=+a.dataset.p;lista();window.scrollTo(0,$('view').offsetTop-80)}});
+  $('view').querySelectorAll('tr.lk').forEach(function(tr){tr.onclick=function(){location.hash='npc-'+tr.dataset.id}});
+}
+function detalheNpc(id){
+  $('view').innerHTML='<div class="vazio">Carregando...</div>';
+  npcDet(id,function(n){
+    if(!n){$('view').innerHTML='<div class="vazio">Não encontrado.</div>';return}
+    var catN=['Monstro','Raid Boss','NPC'][n.cat]; $('crumb').innerHTML='<a href="#'+['monstros','raids','npcs'][n.cat]+'">'+catN+'</a> › '+esc(n.n);
+    document.title=n.n+(n.ti?' ('+n.ti+')':'')+' — '+catN+' Lv '+n.lv+' — Lineage 2 Interlude (DonaWiki)';
+    carregaSkills(function(SKD){
+      var pas=[],atv=[]; n.sk.forEach(function(s){var d=SKD[s[0]];var o=d&&d.t;(o==='A'?atv:pas).push(s)});
+      var h='<div class="head"><div class="sub">'+esc(n.ti||catN)+'</div><h1>'+esc(n.n)+'</h1></div>';
+      h+='<div class="det"><div>'+mapaHTML(n.pts)+'<div style="color:#8a93a8;font-size:.82rem;margin-top:6px">'+(n.pts.length?'Pontos vermelhos = onde '+(n.cat===2?'o NPC fica':'nasce')+'. Arraste o mapa e use + / −.':'')+'</div></div><div>';
+      h+='<div class="raca">'+ic(n.ric,'big')+'<div><b>'+esc(n.rpt||n.race)+'</b><p>'+esc(RACA_TXT[n.race]||'')+'</p></div></div>';
+      h+='<div class="abil">'+(pas.length?'<div><small>Habilidades passivas</small><div class="icons">'+pas.map(function(s){return ic(s[3],'',s[2]+' (Lv '+s[1]+')')}).join('')+'</div></div>':'')+(atv.length?'<div><small>Habilidades ativas</small><div class="icons">'+atv.map(function(s){return ic(s[3],'',s[2]+' (Lv '+s[1]+')')}).join('')+'</div></div>':'')+'</div>';
+      h+='<div class="box"><h3>Informações gerais</h3><div class="kv">'+
+        kv('NPC',esc(n.n)+' <span style="color:var(--ouro)">[id '+n.id+']</span>')+kv('Agressivo',n.ag?'<span class="ag">Sim</span>':'Não')+
+        kv('Nível',n.lv)+kv('Raça',esc(n.rpt||n.race))+
+        '<div class="hpb"><span>HP</span><b>'+fmt(n.hp)+' <span style="color:#9aa3b8;font-weight:400">· regen '+n.hpr+'</span></b></div>'+kv('Tipo',tipoNome(n.t))+
+        '<div class="mpb"><span>MP</span><b>'+fmt(n.mp)+' <span style="color:#9aa3b8;font-weight:400">· regen '+n.mpr+'</span></b></div>'+kv('Soul Crystal',n.sa&&n.sa[0]?'Sobe até nível '+n.sa[0]+' ('+n.sa[1]+'%'+(n.sa[2]?', '+({FULL_PARTY:'party inteira',LAST_HIT:'quem dá o último golpe',PARTY_ONE_RANDOM:'1 aleatório da party',PARTY_RANDOM:'party (aleatório)'}[n.sa[2]]||n.sa[2]):'')+')':'—')+
+        '<div class="xpb"><span>EXP / SP</span><b>'+fmt(n.exp)+' / '+fmt(n.sp)+'</b></div>'+kv('HP extra',n.hpRate||'1x')+
+        kv('Local',n.areas.length?n.areas.slice(0,4).map(function(a){return '<a href="#local-'+encodeURIComponent(a)+'">'+esc(a)+'</a>'}).join(', '):'—')+
+        '</div></div>';
+      h+='<div class="box"><h3>Status de combate</h3><div class="kv">'+kv('P. Atk.',fmt(n.pa))+kv('M. Atk.',fmt(n.ma))+kv('STR',n.STR)+kv('P. Def.',fmt(n.pd))+kv('M. Def.',fmt(n.md))+kv('DEX',n.DEX)+kv('Precisão',n.acc)+kv('Crítico',n.crit)+kv('CON',n.CON)+kv('Vel. ataque',n.aspd)+kv('Vel. cast',n.cspd)+kv('INT',n.INT)+kv('Andar / correr',n.walk+' / '+n.run)+kv('Alcance',n.rng)+kv('WIT',n.WIT)+kv('Tipo de ataque',ATK[n.at]||n.at)+kv('','')+kv('MEN',n.MEN)+'</div></div>';
+      if(n.fortes.length||n.fracos.length) h+='<div class="box"><h3>Fraquezas e resistências</h3>'+(n.fracos.length?'<p style="margin-bottom:6px"><b style="color:#7ee08a">Fraco contra:</b></p><div class="chips" style="margin-bottom:10px">'+n.fracos.map(function(s){return '<span class="chips"><a>'+ic(s[2],'s')+esc(s[1])+'</a></span>'}).join('')+'</div>':'')+(n.fortes.length?'<p style="margin-bottom:6px"><b class="ag">Resiste a:</b></p><div class="chips">'+n.fortes.map(function(s){return '<span class="chips"><a>'+ic(s[2],'s')+esc(s[1])+'</a></span>'}).join('')+'</div>':'')+'</div>';
+      h+='</div></div>';
+      if(n.dr.length){
+        h+='<div class="box"><h3>Drops e spoil</h3><table class="lst drop"><thead><tr><th>Item</th><th class="c">Quantidade</th><th class="c">Chance</th><th class="c">Tipo</th></tr></thead><tbody>';
+        n.dr.forEach(function(g){g[1].forEach(function(it){var I=IT[it[0]]||['Item '+it[0],''];h+='<tr><td><div class="nm">'+ic(I[1],'s')+'<span>'+esc(I[0])+(I[2]&&I[2]!=='NONE'?' <small style="display:inline;color:#8a93a8">('+I[2]+')</small>':'')+'</span></div></td><td class="c">'+(it[1]===it[2]?fmt(it[1]):fmt(it[1])+' – '+fmt(it[2]))+'</td><td class="c">'+pct(it[3])+'</td><td class="c">'+(g[0]==='spoil'?'<span class="badge b-cat">Spoil</span>':'Drop')+'</td></tr>'})});
+        h+='</tbody></table></div>';
+      }
+      if(n.q.length){ h+='<div class="box"><h3>Quests ligadas a ele</h3><div class="chips">'+n.q.map(function(q){return '<a href="wiki-quests.html#q-'+q+'">'+esc(QN[q]||('Quest '+q))+'</a>'}).join('')+'</div></div>'; }
+      $('view').innerHTML=h; ligaMapa(); window.scrollTo(0,0);
+    });
+  });
+}
+function detalheLocal(nome){
+  var A=LOC[nome]; if(!A){$('view').innerHTML='<div class="vazio">Local não encontrado.</div>';return}
+  $('crumb').innerHTML='Locais › '+esc(nome); document.title=nome+' — monstros, NPCs e quests — Lineage 2 Interlude (DonaWiki)';
+  var qs=QL.filter(function(q){return q[7]===nome});
+  var mons=A.mon.map(function(id){return BYID[id]}).filter(Boolean).sort(function(a,b){return a[3]-b[3]});
+  var npcs=A.npc.map(function(id){return BYID[id]}).filter(Boolean);
+  var tab=window._lt||'m';
+  var h='<div class="head"><h1>'+esc(nome)+'</h1><p>'+mons.length+' monstros, '+npcs.length+' NPCs e '+qs.length+' quests.</p></div><div class="det"><div>'+mapaHTML([[A.x,A.y]],true)+'</div><div>';
+  h+='<div class="tabs"><a data-lt="m"'+(tab==='m'?' class="on"':'')+'>Monstros ('+mons.length+')</a><a data-lt="n"'+(tab==='n'?' class="on"':'')+'>NPCs ('+npcs.length+')</a><a data-lt="q"'+(tab==='q'?' class="on"':'')+'>Quests ('+qs.length+')</a></div>';
+  if(tab==='q'){ h+='<table class="lst"><thead><tr><th class="c">Nível</th><th>Quest</th></tr></thead><tbody>'+(qs.map(function(q){return '<tr class="lk" data-q="'+q[0]+'"><td class="c">'+q[3]+'</td><td><b style="color:var(--ouro)">'+esc(q[1])+'</b></td></tr>'}).join('')||'<tr><td colspan="2" class="vazio">Nenhuma quest começa aqui.</td></tr>')+'</tbody></table>'; }
+  else { var arr=tab==='m'?mons:npcs; h+='<table class="lst"><thead><tr><th>Nome</th><th class="c">Nível</th>'+(tab==='m'?'<th class="c">Tipo</th><th class="c">EXP</th>':'')+'</tr></thead><tbody>'+(arr.map(function(n){return '<tr class="lk" data-id="'+n[0]+'"><td><div class="nm">'+ic(n[11])+'<div><b>'+esc(n[1])+'</b><small>'+esc(n[2]||tipoNome(n[13]))+'</small></div></div></td><td class="c">'+n[3]+'</td>'+(tab==='m'?'<td class="c">'+(n[5]?'<span class="ag">Agressivo</span>':'<span class="pa">Passivo</span>')+'</td><td class="c">'+fmt(n[6])+'</td>':'')+'</tr>'}).join('')||'<tr><td colspan="4" class="vazio">Nada aqui.</td></tr>')+'</tbody></table>'; }
+  h+='</div></div>';
+  $('view').innerHTML=h; ligaMapa(); window.scrollTo(0,0);
+  $('view').querySelectorAll('[data-lt]').forEach(function(a){a.onclick=function(){window._lt=a.dataset.lt;detalheLocal(nome)}});
+  $('view').querySelectorAll('tr[data-id]').forEach(function(tr){tr.onclick=function(){location.hash='npc-'+tr.dataset.id}});
+  $('view').querySelectorAll('tr[data-q]').forEach(function(tr){tr.onclick=function(){location.href='wiki-quests.html#q-'+tr.dataset.q}});
+}
+var BYID={};
+inicia(function(){ L=NPCS; L.forEach(function(n){BYID[n[0]]=n}); window.addEventListener('hashchange',rota); rota(); });
+</script>
+</body>
+</html>

@@ -94,8 +94,11 @@ nav.topo ul{align-items:center}.dd{position:relative}.dd>a::after{content:' ▾'
     <li><a href="wiki.html">Guia</a></li>
     <li><a href="wiki-skills.html">Skills</a></li>
     <li><a href="wiki-augmentos.html">Augmentos</a></li>
+    <li><a href="wiki-quests.html">Quests</a></li>
+    <li class="dd"><a href="wiki-monstros.html">Monstros</a><div class="menu"><div><a href="wiki-monstros.html#monstros">Monstros</a><a href="wiki-monstros.html#raids">Raid Boss</a><a href="wiki-monstros.html#npcs">NPCs</a><a href="wiki-cla.html">Clan Skills</a></div></div></li>
     <li class="dd"><a href="wiki-ferramentas.html">Ferramentas</a><div class="menu"><div><a href="wiki-ferramentas.html#stats">Calculadora de Stats</a><a href="wiki-ferramentas.html#shots">Calculadora de Shots</a><a href="wiki-ferramentas.html#exp">Calculadora de Experiência</a></div></div></li>
     <li><a href="index.html#precos">Preços</a></li>
+    <li><a href="roleta.html">Roleta</a></li>
   </ul>
   <a class="btn" style="padding:8px 16px;margin-left:auto" href="index.html#precos">Teste grátis</a>
 </div></nav>
@@ -151,7 +154,7 @@ function cadeia(c){var a=[],g=0;while(c&&g<6){a.unshift(c);c=(c.pai>=0&&c.pai!==
 function icone(s,big){var ok=s&&s.ic&&s.ic.indexOf('.')<0;return ok?'<img class="ic'+(big?' big':'')+'" src="icons/'+s.ic.toLowerCase()+'.png" alt="" loading="lazy">':'<span class="ic'+(big?' big':'')+'"></span>'}
 function lvTxt(e){if(!e[3])return '—';return e[3]===e[4]?'Nv '+e[3]:'Nv '+e[3]+'–'+e[4]}
 function desenhaRacas(){
-  elR.innerHTML=RACAS.map(function(r){return '<button data-r="'+r+'" class="'+(r===raca?'on':'')+'">'+esc(nomeRaca(r))+'</button>'}).join('');
+  elR.innerHTML=RACAS.map(function(r){return '<button data-r="'+r+'" class="'+(r===raca?'on':'')+'">'+esc(nomeRaca(r))+'</button>'}).join('')+'<button onclick="location.href=\'wiki-cla.html\'" style="border-color:var(--ouro2)">🛡 Clan Skills</button>';
 }
 function desenhaClasses(){
   var lista=CLS.filter(function(c){return c.raca===raca});

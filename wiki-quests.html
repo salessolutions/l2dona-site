@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quests do Lineage 2 Interlude — passo a passo com mapa (DonaWiki)</title>
+<meta name="description" content="Todas as quests do Lineage 2 Interlude com passo a passo: onde começar, NPCs, monstros, recompensas e mapa. Quests de profissão, subclasse, noblesse, clã e Varka/Ketra.">
+<link rel="canonical" href="https://l2dona.com.br/wiki-quests.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Interface Dona">
+<meta property="og:title" content="Quests do Interlude — passo a passo com mapa (DonaWiki)">
+<meta property="og:description" content="Profissão, subclasse, noblesse, clã, Varka/Ketra e todas as outras quests.">
+<meta property="og:image" content="https://l2dona.com.br/og2.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cinzel+Decorative:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="wiki-base.css">
+</head>
+<body>
+<nav class="topo"><div class="wrap">
+  <a href="index.html" class="logo">Dona<small>WIKI</small></a>
+  <ul>
+    <li><a href="wiki.html">Guia</a></li>
+    <li><a href="wiki-quests.html">Quests</a></li>
+    <li class="dd"><a href="wiki-monstros.html">Base de dados</a><div class="menu"><div>
+      <a href="wiki-monstros.html#monstros">Monstros</a><a href="wiki-monstros.html#raids">Raid Boss</a><a href="wiki-monstros.html#npcs">NPCs</a>
+      <a href="wiki-skills.html">Skills por classe</a><a href="wiki-cla.html">Clan Skills</a><a href="wiki-augmentos.html">Augmentos</a>
+    </div></div></li>
+    <li class="dd"><a href="wiki-ferramentas.html">Ferramentas</a><div class="menu"><div>
+      <a href="wiki-ferramentas.html#stats">Calculadora de Stats</a><a href="wiki-ferramentas.html#shots">Calculadora de Shots</a><a href="wiki-ferramentas.html#exp">Calculadora de Experiência</a>
+    </div></div></li>
+    <li><a href="roleta.html">Roleta</a></li>
+  </ul>
+  <a class="btn" style="padding:8px 16px;margin-left:auto" href="index.html#precos">Teste grátis</a>
+</div></nav>
+
+<div class="wrap">
+  <div class="crumb"><a href="wiki.html">DonaWiki</a> › <span id="crumb">Quests</span></div>
+  <div id="view"><div class="vazio">Carregando...</div></div>
+  <div class="promo">
+    <h3>Faça suas quests com a Interface Dona</h3>
+    <p>Suporte automático, shots sempre ligados e painel da PT. Upe sem dor de cabeça.</p>
+    <div class="acoes"><a class="btn" href="index.html#funcoes">Ver funções</a><a class="btn btn-zap zap-link" data-msg="Olá! Vim pela DonaWiki (quests) e quero testar a Dona." href="#">Teste grátis</a></div>
+  </div>
+</div>
+<footer><div class="wrap">
+  <p><a href="wiki.html">DonaWiki</a> — quests do Lineage 2 Interlude · feito pela <a href="index.html">Interface Dona</a>.</p>
+  <p style="margin-top:6px">Os textos dos diálogos ficam em inglês, como no jogo. Servidores customizados podem ter mudanças. Projeto independente, sem ligação com a NCSoft.</p>
+</div></footer>
+<a class="zap zap-link" data-msg="Olá! Vim pela DonaWiki da Interface Dona." href="#" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.1 5.2 16 5.2s10.6 4.6 10.6 10.4S21.9 26 16 26zm5.8-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.4 3.3 2.4 3.6 5.7 5c.8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<script src="wiki-mundo.js"></script>
+<script>
+var CATS=[['Principais','Subclasse / Noblesse / Épicos'],['Profissão','Profissão (1ª, 2ª e 3ª)'],['Comuns','Comuns'],['Clã','Clã'],['Varka/Ketra','Varka / Ketra']];
+var CAT='Principais', BYID={};
+var RACAS={HUMAN:'Humano',ELF:'Elfo',DARK_ELF:'Elfo Negro',ORC:'Orc',DWARF:'Anão'};
+function nomeNpc(id){var n=BYID[id];return n?n[1]:('NPC '+id)}
+function linkNpc(id){var n=BYID[id];if(!n)return esc(nomeNpc(id));return '<a href="wiki-monstros.html#npc-'+id+'">'+esc(n[1])+'</a>'+(n[12]?' <span style="color:#8a93a8">('+esc(n[12])+')</span>':'')}
+function chipNpc(id){var n=BYID[id];if(!n)return '';return '<a href="wiki-monstros.html#npc-'+id+'">'+ic(n[11],'s')+esc(n[1])+' <small style="color:#8a93a8">Lv '+n[3]+'</small></a>'}
+function itemNome(id){var I=IT[id];return I?I[0]:('Item '+id)}
+function chipItem(id,q){var I=IT[id]||['Item '+id,''];return '<a style="cursor:default">'+ic(I[1],'s')+esc(I[0])+(q&&q>1?' ×'+fmt(q):'')+'</a>'}
+function rota(){var h=decodeURIComponent(location.hash.slice(1));if(/^q-\d+$/.test(h))return detalhe(+h.slice(2));var c=CATS.filter(function(x){return x[0]===h})[0];if(c)CAT=c[0];lista()}
+function lista(){
+  $('crumb').textContent='Quests';document.title='Quests do Lineage 2 Interlude — passo a passo com mapa (DonaWiki)';
+  var r=QL.filter(function(q){return q[2]===CAT}).sort(function(a,b){return a[3]-b[3]||a[1].localeCompare(b[1])});
+  var h='<div class="head"><h1>Quests do Interlude</h1><p>Clique em qualquer quest para ver o <b>passo a passo</b>, o <b>mapa</b> do NPC, os monstros e a recompensa.</p></div>';
+  h+='<div class="ad"><b>Interface Dona</b><span>Suporte automático e shots sempre ligados pra fazer suas quests mais rápido. Teste grátis de 1 dia.</span><a class="btn" href="index.html#precos">Quero testar</a></div>';
+  h+='<div class="tabs">'+CATS.map(function(c){return '<a href="#'+encodeURIComponent(c[0])+'"'+(c[0]===CAT?' class="on"':'')+'>'+c[1]+' <small>('+QL.filter(function(q){return q[2]===c[0]}).length+')</small></a>'}).join('')+'</div>';
+  h+='<table class="lst"><thead><tr><th class="c">Nível</th><th>Nome e descrição</th><th class="hm">Raça</th><th>Local</th><th class="hm">NPC</th></tr></thead><tbody>';
+  h+=r.map(function(q){return '<tr class="lk" data-q="'+q[0]+'"><td class="c" style="font-weight:700;font-size:1.05rem">'+(q[3]||'—')+'</td><td><div style="margin-bottom:3px">'+(q[4]?'<span class="badge b-rep">Repetível</span>':'<span class="badge b-one">Uma vez</span>')+(q[5]?'<span class="badge b-grp">Grupo</span>':'<span class="badge b-solo">Solo</span>')+'<b style="color:#fff">'+esc(q[1])+'</b></div><div style="color:#9aa3b8;font-size:.85rem">'+esc(q[8])+'</div></td><td class="hm">'+(q[9]?q[9].split(',').map(function(x){return RACAS[x]||x}).join(', '):'Todas')+'</td><td style="color:var(--ouro)">'+esc(q[7]||'—')+'</td><td class="hm" style="color:var(--ouro)">'+(q[6]?esc(nomeNpc(q[6])):'—')+'</td></tr>'}).join('');
+  h+='</tbody></table>';
+  $('view').innerHTML=h;
+  $('view').querySelectorAll('tr[data-q]').forEach(function(tr){tr.onclick=function(){location.hash='q-'+tr.dataset.q}});
+}
+function detalhe(id){
+  $('view').innerHTML='<div class="vazio">Carregando...</div>';
+  getJ('dados/quest/'+id+'.json').then(function(q){
+    $('crumb').innerHTML='<a href="#'+encodeURIComponent(q.cat)+'">Quests</a> › '+esc(q.n);
+    document.title=q.n+' — Quest Lv '+(q.lv||1)+' — passo a passo — Lineage 2 Interlude (DonaWiki)';
+    var st=q.start[0];
+    var pts=function(cb){if(!st)return cb([]);npcDet(st,function(n){cb(n&&n.pts?n.pts:[])})};
+    pts(function(P){
+      var h='<div class="head"><div class="sub">Quest · '+esc((CATS.filter(function(c){return c[0]===q.cat})[0]||[0,q.cat])[1])+'</div><h1>'+esc(q.n)+'</h1><p>'+(q.rep?'<span class="badge b-rep">Repetível</span>':'<span class="badge b-one">Uma vez</span>')+(q.grp?'<span class="badge b-grp">Grupo</span>':'<span class="badge b-solo">Solo</span>')+'</p></div>';
+      h+='<div class="det"><div>'+mapaHTML(P)+'<div style="color:#8a93a8;font-size:.82rem;margin-top:6px">'+(P.length?'Ponto vermelho = onde está '+esc(nomeNpc(st))+', que começa a quest.':'')+'</div></div><div>';
+      h+='<div class="box"><h3>Informações</h3><div class="kv">'+kv('Nível mínimo',q.lv||'—')+kv('Nível máximo',q.lvMax||'—')+kv('Começa com',st?'<a href="wiki-monstros.html#npc-'+st+'">'+esc(nomeNpc(st))+'</a>':'—')+kv('Local',q.loc?'<a href="wiki-monstros.html#local-'+encodeURIComponent(q.loc)+'">'+esc(q.loc)+'</a>':'—')+kv('Raça',q.races.length?q.races.map(function(x){return RACAS[x]||x}).join(', '):'Todas')+kv('Tipo',(q.rep?'Repetível':'Uma vez')+' · '+(q.grp?'Grupo':'Solo'))+kv('Quest anterior',q.prev.length?q.prev.map(function(p){return '<a href="#q-'+p+'">'+esc(QN[p]||('Quest '+p))+'</a>'}).join(', '):'—')+kv('ID da quest',q.id)+'</div></div>';
+      var rw=[]; if(q.exp)rw.push(kv('EXP',fmt(q.exp))); if(q.sp)rw.push(kv('SP',fmt(q.sp))); if(q.aden)rw.push(kv('Adena',fmt(q.aden)));
+      h+='<div class="box"><h3>Recompensa</h3>'+(rw.length?'<div class="kv">'+rw.join('')+'</div>':'')+(q.rew.length?'<div class="chips" style="margin-top:10px">'+q.rew.map(function(r){return chipItem(r[0],r[1])}).join('')+'</div>':'')+(!rw.length&&!q.rew.length?'<p style="color:#8a93a8">Itens trocados com o NPC (veja os diálogos).</p>':'')+'</div>';
+      h+='</div></div>';
+      /* passo a passo */
+      var s=[];
+      s.push('Fale com '+(st?linkNpc(st):'o NPC')+' para pegar a quest'+(q.lv?' (nível '+q.lv+(q.lvMax?' a '+q.lvMax:'')+' ou mais)':'')+'.'+(q.prev.length?' Antes, termine: '+q.prev.map(function(p){return '<a href="#q-'+p+'">'+esc(QN[p]||p)+'</a>'}).join(', ')+'.':''));
+      q.steps.forEach(function(x){var gi=x[3]&&x[3].length?' Você recebe: <b>'+x[3].map(itemNome).map(esc).join(', ')+'</b>.':'';
+        if(x[1]==='k'){s.push('Cace '+(q.kill.length?q.kill.slice(0,6).map(function(k){return '<a href="wiki-monstros.html#npc-'+k+'">'+esc(nomeNpc(k))+'</a>'}).join(', '):'os monstros da quest')+' até completar os itens da quest.'+gi)}
+        else s.push('Fale com '+linkNpc(x[2])+'.'+gi)});
+      if(!q.steps.length&&q.kill.length) s.push('Cace '+q.kill.slice(0,8).map(function(k){return '<a href="wiki-monstros.html#npc-'+k+'">'+esc(nomeNpc(k))+'</a>'}).join(', ')+' e junte '+(q.qitems.length?'<b>'+q.qitems.map(itemNome).map(esc).join(', ')+'</b>':'os itens da quest')+'.');
+      s.push((q.end?'Volte em '+linkNpc(q.end):'Volte ao NPC')+(q.rep?' para trocar os itens e receber a recompensa. Pode repetir a quest.':' para terminar e receber a recompensa.'));
+      h+='<div class="box"><h3>Passo a passo</h3><ol class="steps">'+s.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol></div>';
+      if(q.mons.length) h+='<div class="box"><h3>Monstros da quest</h3><div class="chips">'+q.mons.map(chipNpc).join('')+'</div></div>';
+      var npcs=q.npcs.filter(function(i){return BYID[i]});
+      if(npcs.length) h+='<div class="box"><h3>NPCs da quest</h3><div class="chips">'+npcs.map(chipNpc).join('')+'</div></div>';
+      if(q.qitems.length) h+='<div class="box"><h3>Itens da quest</h3><div class="chips">'+q.qitems.map(function(i){return chipItem(i)}).join('')+'</div></div>';
+      if(q.dl.length) h+='<div class="box"><details><summary>Diálogos do jogo ('+q.dl.length+') — em inglês, como aparecem no jogo</summary>'+q.dl.map(function(d){return '<div class="dlg"><b>'+esc(d[0]?nomeNpc(d[0]):'Sistema')+'</b>'+esc(d[2])+'</div>'}).join('')+'</details></div>';
+      $('view').innerHTML=h; ligaMapa(); window.scrollTo(0,0);
+    });
+  }).catch(function(){$('view').innerHTML='<div class="vazio">Quest não encontrada.</div>'});
+}
+inicia(function(){NPCS.forEach(function(n){BYID[n[0]]=n});window.addEventListener('hashchange',rota);rota()});
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clan Skills — Lineage 2 Interlude (DonaWiki)</title>
+<meta name="description" content="Todas as Clan Skills do Lineage 2 Interlude: nível do clã, custo de reputação, livro/item necessário, quem recebe e o que cada skill faz.">
+<link rel="canonical" href="https://l2dona.com.br/wiki-cla.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Interface Dona">
+<meta property="og:title" content="Clan Skills do Interlude — DonaWiki">
+<meta property="og:image" content="https://l2dona.com.br/og2.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cinzel+Decorative:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="wiki-base.css">
+</head>
+<body>
+<nav class="topo"><div class="wrap">
+  <a href="index.html" class="logo">Dona<small>WIKI</small></a>
+  <ul>
+    <li><a href="wiki.html">Guia</a></li>
+    <li><a href="wiki-quests.html">Quests</a></li>
+    <li class="dd"><a href="wiki-monstros.html">Base de dados</a><div class="menu"><div>
+      <a href="wiki-monstros.html#monstros">Monstros</a><a href="wiki-monstros.html#raids">Raid Boss</a><a href="wiki-monstros.html#npcs">NPCs</a>
+      <a href="wiki-skills.html">Skills por classe</a><a href="wiki-cla.html">Clan Skills</a><a href="wiki-augmentos.html">Augmentos</a>
+    </div></div></li>
+    <li class="dd"><a href="wiki-ferramentas.html">Ferramentas</a><div class="menu"><div>
+      <a href="wiki-ferramentas.html#stats">Calculadora de Stats</a><a href="wiki-ferramentas.html#shots">Calculadora de Shots</a><a href="wiki-ferramentas.html#exp">Calculadora de Experiência</a>
+    </div></div></li>
+    <li><a href="roleta.html">Roleta</a></li>
+  </ul>
+  <a class="btn" style="padding:8px 16px;margin-left:auto" href="index.html#precos">Teste grátis</a>
+</div></nav>
+<div class="wrap">
+  <div class="crumb"><a href="wiki.html">DonaWiki</a> › <a href="wiki-skills.html">Skills</a> › Clan Skills</div>
+  <div class="head"><h1>Clan Skills</h1><p>Skills que o líder aprende para o clã inteiro. Cada uma pede um <b>nível de clã</b>, <b>pontos de reputação</b> e um <b>item</b>. Só membros com a patente indicada (ou maior) recebem o efeito.</p></div>
+  <div class="ad"><b>Interface Dona</b><span>Painel de clã e PT, círculo de PT e alertas de kill. Ideal pra clã que joga junto.</span><a class="btn btn-zap zap-link" data-msg="Olá! Quero a Interface Dona para o meu clã." href="#">Falar no WhatsApp</a></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="view"><div class="vazio">Carregando...</div></div>
+  <div class="promo"><h3>Interface personalizada para o seu clã</h3><p>Com o nome e as cores do clã. Fale com a gente.</p><div class="acoes"><a class="btn zap-link" data-msg="Olá! Quero uma Interface Dona personalizada para o meu clã." href="#">Entre em contato</a></div></div>
+</div>
+<footer><div class="wrap"><p><a href="wiki.html">DonaWiki</a> — feito pela <a href="index.html">Interface Dona</a>. Dados de jogo do Interlude. Projeto independente, sem ligação com a NCSoft.</p></div></footer>
+<a class="zap zap-link" data-msg="Olá! Vim pela DonaWiki da Interface Dona." href="#" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.1 5.2 16 5.2s10.6 4.6 10.6 10.4S21.9 26 16 26zm5.8-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.4 3.3 2.4 3.6 5.7 5c.8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<script src="wiki-mundo.js"></script>
+<script>
+var C=[], NV='all';
+function desenha(){
+  var lvs=[]; C.forEach(function(r){if(lvs.indexOf(r[3])<0)lvs.push(r[3])}); lvs.sort(function(a,b){return a-b});
+  $('tabs').innerHTML='<a data-n="all"'+(NV==='all'?' class="on"':'')+'>Todos os níveis</a>'+lvs.map(function(l){return '<a data-n="'+l+'"'+(String(NV)===String(l)?' class="on"':'')+'>Clã nível '+l+'</a>'}).join('');
+  $('tabs').querySelectorAll('a').forEach(function(a){a.onclick=function(){NV=a.dataset.n;desenha()}});
+  var h=''; lvs.filter(function(l){return NV==='all'||String(l)===String(NV)}).forEach(function(l){
+    h+='<div class="box" style="padding:0;overflow:hidden"><div style="padding:12px 16px;font-family:Cinzel;color:var(--ouro)">Clã nível '+l+'</div><table class="lst" style="border:none"><thead><tr><th>Skill e o que faz</th><th class="c hm">Patente mínima</th><th class="c">Reputação</th><th class="c">Item necessário</th></tr></thead><tbody>';
+    C.filter(function(r){return r[3]===l}).forEach(function(r){
+      h+='<tr><td><div class="nm">'+ic(r[11])+'<div><b>'+esc(r[1])+'</b> <span style="color:var(--ouro);font-weight:700">Lv '+r[2]+'</span><small style="font-size:.85rem;color:#9aa3b8">'+esc(r[10]||'')+'</small></div></div></td><td class="c hm">'+esc(r[9]||'—')+'</td><td class="c" style="font-weight:700">'+fmt(r[4])+'</td><td class="c"><div class="nm" style="justify-content:center">'+ic(r[7],'s')+'<span>'+(r[8]>1?r[8]+'× ':'')+esc(r[6]||'—')+'</span></div></td></tr>';
+    });
+    h+='</tbody></table></div>';
+  });
+  $('view').innerHTML=h;
+}
+getJ('dados/clan.json').then(function(d){C=d;desenha()}).catch(function(){$('view').innerHTML='<div class="vazio">Não consegui carregar.</div>'});
+</script>
+</body>
+</html>

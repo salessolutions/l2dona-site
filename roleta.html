@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roleta de Drop — sorteio de itens do clã (Lineage 2) | Interface Dona</title>
+<meta name="description" content="Roleta grátis para sortear o drop do boss entre os membros da party ou do clã. Cadastre os itens e os participantes e gire. Lineage 2.">
+<link rel="canonical" href="https://l2dona.com.br/roleta.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Interface Dona">
+<meta property="og:title" content="Roleta de Drop do Clã — Interface Dona">
+<meta property="og:description" content="Sorteie o drop do boss entre a party de forma justa.">
+<meta property="og:image" content="https://l2dona.com.br/og2.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cinzel+Decorative:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="wiki-base.css">
+<style>
+.rol{display:grid;grid-template-columns:330px 1fr 330px;gap:18px;align-items:start;margin-top:16px}
+.pn{background:var(--card);border:1px solid var(--borda);border-radius:12px;padding:16px}
+.pn h2{font-size:1.05rem;margin-bottom:10px}
+.add{display:flex;gap:6px;margin-bottom:10px}
+.add input,.pn textarea{flex:1;width:100%;background:#0b0f1a;border:1px solid #3a3320;color:#fff;padding:9px 11px;border-radius:6px;font-family:Lato;font-size:.95rem;outline:none}
+.add input:focus,.pn textarea:focus{border-color:var(--ouro)}
+.add button,.mini{background:linear-gradient(180deg,#e2b459,#8a5a1a);border:1px solid #d4ab55;color:#1a1006;font-weight:800;border-radius:6px;padding:0 14px;cursor:pointer;font-size:1rem}
+.mini{padding:5px 10px;font-size:.8rem;background:rgba(232,194,106,.12);color:var(--ouro);border-color:var(--ouro2)}
+.lista{list-style:none;max-height:330px;overflow:auto}
+.lista li{display:flex;align-items:center;gap:8px;padding:7px 8px;border-bottom:1px solid rgba(58,44,18,.5);font-size:.95rem}
+.lista li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lista li.fora span{color:#6f778a;text-decoration:line-through}
+.lista li.sel{background:rgba(232,194,106,.12);border-radius:6px}
+.lista li .x{background:none;border:none;color:#ff7b7b;cursor:pointer;font-size:1rem}
+.lista li .n{width:22px;height:22px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.4)}
+.lista li input[type=radio]{accent-color:#e8c26a}
+.cnt{font-family:Cinzel;font-size:.75rem;color:#8a93a8;margin-left:6px}
+.centro{display:flex;flex-direction:column;align-items:center}
+.wheelbox{position:relative;width:min(560px,100%);aspect-ratio:1/1}
+.wheelbox canvas{width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 6px #2a1d08,0 0 0 9px #b8862f,0 0 40px rgba(232,194,106,.35)}
+.ponteiro{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-top:40px solid #e8c26a;filter:drop-shadow(0 3px 4px rgba(0,0,0,.7));z-index:2}
+.miolo{position:absolute;left:50%;top:50%;width:18%;height:18%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffe9a8,#c8902f 55%,#5a3a10);border:3px solid #2a1d08;display:flex;align-items:center;justify-content:center;font-family:'Cinzel Decorative';color:#2a1d08;font-size:clamp(.7rem,2.2vw,1.2rem);box-shadow:0 0 18px rgba(0,0,0,.6)}
+.girar{margin-top:22px;font-size:1.3rem;padding:14px 46px}
+.girar[disabled]{filter:grayscale(1);opacity:.6;cursor:not-allowed}
+.opc{display:flex;align-items:center;gap:8px;margin:14px 0 0;color:#cfd3de;font-size:.95rem;cursor:pointer}
+.opc input{width:18px;height:18px;accent-color:#e8c26a}
+.hist li{flex-direction:column;align-items:flex-start;gap:2px}
+.hist b{color:var(--ouro)}.hist small{color:#8a93a8}
+.aviso{color:#ffb3b3;font-size:.88rem;min-height:1.2em;margin-top:10px;text-align:center}
+#win{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:60}
+#win.on{display:flex}
+#win .card{text-align:center;padding:30px 44px;border-radius:16px;border:2px solid var(--ouro);background:radial-gradient(ellipse at 50% 0%,rgba(232,194,106,.25),transparent 70%),#120d06;box-shadow:0 0 60px rgba(232,194,106,.5);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+#win .t{font-family:Cinzel;color:#cdbb8a;letter-spacing:.2em;font-size:.9rem}
+#win .nome{font-family:'Cinzel Decorative';font-size:clamp(2rem,6vw,3.6rem);color:#ffe08a;text-shadow:0 0 30px rgba(255,200,90,.9);margin:8px 0}
+#win .item{font-size:1.25rem;color:#fff}
+#win .btn{margin-top:20px}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:70}
+@media(max-width:1100px){.rol{grid-template-columns:1fr}.centro{order:-1}}
+</style>
+</head>
+<body>
+<nav class="topo"><div class="wrap">
+  <a href="index.html" class="logo">Dona<small>ROLETA</small></a>
+  <ul>
+    <li><a href="index.html">Início</a></li>
+    <li><a href="wiki.html">DonaWiki</a></li>
+    <li><a href="roleta.html" style="color:var(--ouro)">Roleta</a></li>
+    <li><a href="index.html#precos">Preços</a></li>
+  </ul>
+  <a class="btn" style="padding:8px 16px;margin-left:auto" href="index.html#precos">Teste grátis</a>
+</div></nav>
+
+<div class="wrap">
+  <div class="head" style="margin-top:20px"><h1>Roleta de Drop do Clã</h1><p>Matou o boss e caiu item raro ou jóia? Cadastre os <b>itens</b> e quem estava na <b>party</b>, e gire. Tudo fica salvo neste navegador.</p></div>
+
+  <div class="rol">
+    <div class="pn">
+      <h2>Itens para sortear <span class="cnt" id="cItens"></span></h2>
+      <div class="add"><input id="inItem" placeholder="Ex.: Ring of Queen Ant" maxlength="60"><button id="addItem" title="Adicionar">+</button></div>
+      <ul class="lista" id="lItens"></ul>
+      <div style="color:#8a93a8;font-size:.82rem;margin-top:8px">Marque o item que vai ser sorteado agora. Depois do sorteio ele sai da lista sozinho.</div>
+    </div>
+
+    <div class="centro">
+      <div class="wheelbox"><div class="ponteiro"></div><canvas id="cv" width="1000" height="1000"></canvas><div class="miolo">DONA</div></div>
+      <button class="btn girar" id="girar">GIRAR</button>
+      <div class="aviso" id="aviso"></div>
+      <label class="opc"><input type="checkbox" id="remover" checked> Remover quem ganhou dos próximos sorteios</label>
+    </div>
+
+    <div class="pn">
+      <h2>Participantes <span class="cnt" id="cPart"></span></h2>
+      <div class="add"><input id="inPart" placeholder="Nome do personagem" maxlength="30"><button id="addPart" title="Adicionar">+</button></div>
+      <details style="margin-bottom:8px"><summary style="font-size:.85rem">Colar vários de uma vez</summary><textarea id="cola" rows="4" placeholder="Um nome por linha (ou separados por vírgula)"></textarea><button class="mini" id="addCola" style="margin-top:6px">Adicionar todos</button></details>
+      <ul class="lista" id="lPart"></ul>
+      <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap"><button class="mini" id="voltar">Voltar todos pra roleta</button><button class="mini" id="limparP">Apagar participantes</button></div>
+    </div>
+  </div>
+
+  <div class="pn" style="margin-top:18px">
+    <h2>Resultado dos sorteios <span class="cnt" id="cHist"></span></h2>
+    <ul class="lista hist" id="lHist"></ul>
+    <div style="display:flex;gap:6px;margin-top:10px"><button class="mini" id="copiar">Copiar resultado (pra colar no chat/Discord)</button><button class="mini" id="limparH">Limpar resultados</button></div>
+  </div>
+
+  <div class="promo">
+    <h3>Seu clã merece uma interface própria</h3>
+    <p>A Interface Dona pode ser personalizada com o nome e as cores do seu clã.</p>
+    <div class="acoes"><a class="btn zap-link" data-msg="Olá! Vim pela Roleta e quero uma Interface Dona personalizada para o meu clã." href="#">Crie sua Interface Personalizada</a><a class="btn btn-zap zap-link" data-msg="Olá! Vim pela Roleta e quero testar a Dona." href="#">Teste grátis</a></div>
+  </div>
+</div>
+
+<div id="win"><div class="card"><div class="t">🏆 GANHADOR 🏆</div><div class="nome" id="wNome"></div><div class="item" id="wItem"></div><button class="btn" id="wOk">Fechar</button></div></div>
+<canvas id="fx"></canvas>
+<footer><div class="wrap"><p>Roleta de Drop · feita pela <a href="index.html">Interface Dona</a>. Sorteio aleatório feito no seu navegador.</p></div></footer>
+<a class="zap zap-link" data-msg="Olá! Vim pela Roleta da Interface Dona." href="#" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.1 5.2 16 5.2s10.6 4.6 10.6 10.4S21.9 26 16 26zm5.8-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.4 3.3 2.4 3.6 5.7 5c.8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<script>
+var ZAP='5545998149999';
+document.querySelectorAll('.zap-link').forEach(function(a){a.href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(a.dataset.msg);a.target='_blank';a.rel='noopener'});
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var CORES=['#8a1f1f','#b8862f','#1f3f73','#2f6b3a','#5a2f73','#a0521d','#1d6b6b','#73203f','#3d4a8a','#6b5a1d','#2a2a2a','#8a3a8a'];
+var S={itens:[],part:[],hist:[],sel:0,remover:true};
+try{var sv=JSON.parse(localStorage.getItem('dona_roleta')||'null');if(sv)S=Object.assign(S,sv)}catch(e){}
+function salva(){try{localStorage.setItem('dona_roleta',JSON.stringify(S))}catch(e){}}
+function ativos(){return S.part.filter(function(p){return !p.fora})}
+var rot=0, girando=false, cv=$('cv'), cx=cv.getContext('2d');
+function desenhaRoda(){
+  var a=ativos(), n=a.length, R=490; cx.clearRect(0,0,1000,1000); cx.save(); cx.translate(500,500); cx.rotate(rot);
+  if(!n){cx.beginPath();cx.arc(0,0,R,0,Math.PI*2);cx.fillStyle='#1a1712';cx.fill();cx.fillStyle='#8a93a8';cx.font='600 40px Cinzel';cx.textAlign='center';cx.fillText('Adicione participantes',0,-120);cx.restore();return}
+  var ang=Math.PI*2/n;
+  for(var i=0;i<n;i++){
+    cx.beginPath();cx.moveTo(0,0);cx.arc(0,0,R,i*ang,(i+1)*ang);cx.closePath();cx.fillStyle=CORES[i%CORES.length];if(n>1&&i===n-1&&n%CORES.length===1)cx.fillStyle=CORES[5];cx.fill();
+    cx.strokeStyle='rgba(255,220,150,.55)';cx.lineWidth=3;cx.stroke();
+    cx.save();cx.rotate(i*ang+ang/2);cx.textAlign='right';cx.textBaseline='middle';cx.fillStyle='#fff6dc';
+    var fs=Math.max(18,Math.min(46,Math.floor(ang*R*0.45)));cx.font='700 '+fs+'px Lato';cx.shadowColor='rgba(0,0,0,.8)';cx.shadowBlur=6;
+    var t=a[i].n; if(t.length>18)t=t.slice(0,17)+'…'; cx.fillText(t,R-30,0);cx.restore();
+  }
+  cx.restore();
+}
+function desenha(){
+  $('cItens').textContent='('+S.itens.length+')';$('cPart').textContent='('+ativos().length+' na roleta / '+S.part.length+')';$('cHist').textContent='('+S.hist.length+')';
+  if(S.sel>=S.itens.length)S.sel=0;
+  $('lItens').innerHTML=S.itens.map(function(it,i){return '<li class="'+(i===S.sel?'sel':'')+'"><input type="radio" name="it" data-s="'+i+'"'+(i===S.sel?' checked':'')+'><span>'+esc(it)+'</span><button class="x" data-di="'+i+'" title="Remover">✕</button></li>'}).join('')||'<li style="color:#8a93a8">Nenhum item. Ex.: Ring of Baium, Earring of Zaken...</li>';
+  var a=ativos();
+  $('lPart').innerHTML=S.part.map(function(p,i){var k=a.indexOf(p);return '<li class="'+(p.fora?'fora':'')+'"><span class="n" style="background:'+(p.fora?'#333':CORES[k%CORES.length])+'"></span><span>'+esc(p.n)+(p.fora?' <small>(já ganhou)</small>':'')+'</span>'+(p.fora?'<button class="mini" data-vp="'+i+'">voltar</button>':'')+'<button class="x" data-dp="'+i+'" title="Remover">✕</button></li>'}).join('')||'<li style="color:#8a93a8">Ninguém ainda.</li>';
+  $('lHist').innerHTML=S.hist.slice().reverse().map(function(h){return '<li><div><b>'+esc(h.p)+'</b> ganhou <b style="color:#fff">'+esc(h.i)+'</b></div><small>'+esc(h.d)+'</small></li>'}).join('')||'<li style="color:#8a93a8">Nenhum sorteio ainda.</li>';
+  $('remover').checked=S.remover;
+  $('girar').disabled=girando||!a.length;
+  desenhaRoda(); salva();
+}
+function addItem(){var v=$('inItem').value.trim();if(!v)return;S.itens.push(v);if(S.itens.length===1)S.sel=0;$('inItem').value='';desenha();$('inItem').focus()}
+function addPart(nome){nome=nome.trim();if(!nome)return false;if(S.part.some(function(p){return p.n.toLowerCase()===nome.toLowerCase()}))return false;S.part.push({n:nome,fora:false});return true}
+$('addItem').onclick=addItem;$('inItem').onkeydown=function(e){if(e.key==='Enter')addItem()};
+$('addPart').onclick=function(){if(!addPart($('inPart').value))aviso('Nome vazio ou repetido.');$('inPart').value='';desenha();$('inPart').focus()};
+$('inPart').onkeydown=function(e){if(e.key==='Enter')$('addPart').onclick()};
+$('addCola').onclick=function(){$('cola').value.split(/[\n,;]+/).forEach(addPart);$('cola').value='';desenha()};
+$('voltar').onclick=function(){S.part.forEach(function(p){p.fora=false});desenha()};
+$('limparP').onclick=function(){if(confirm('Apagar todos os participantes?')){S.part=[];desenha()}};
+$('limparH').onclick=function(){if(confirm('Apagar o resultado dos sorteios?')){S.hist=[];desenha()}};
+$('remover').onchange=function(){S.remover=this.checked;salva()};
+document.addEventListener('click',function(e){var t=e.target;
+  if(t.dataset.s!=null){S.sel=+t.dataset.s;desenha()}
+  if(t.dataset.di!=null){S.itens.splice(+t.dataset.di,1);desenha()}
+  if(t.dataset.dp!=null){S.part.splice(+t.dataset.dp,1);desenha()}
+  if(t.dataset.vp!=null){S.part[+t.dataset.vp].fora=false;desenha()}
+});
+$('copiar').onclick=function(){var txt='🏆 Sorteio de drop — Roleta Dona\n'+S.hist.map(function(h){return '• '+h.i+' → '+h.p}).join('\n');(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){aviso('Copiado! Cole no chat do clã.')},function(){prompt('Copie:',txt)})};
+function aviso(t){$('aviso').textContent=t;clearTimeout(aviso._t);aviso._t=setTimeout(function(){$('aviso').textContent=''},3500)}
+function rnd(){var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296}
+$('girar').onclick=function(){
+  var a=ativos(); if(girando||!a.length)return;
+  if(!S.itens.length){aviso('Cadastre pelo menos um item.');return}
+  var item=S.itens[S.sel]; var w=Math.floor(rnd()*a.length); var n=a.length, ang=Math.PI*2/n;
+  /* ponteiro no topo (-90°): fatia w precisa parar em -PI/2 */
+  var alvo=-Math.PI/2-(w*ang+ang*(0.15+0.7*rnd()));
+  var base=rot%(Math.PI*2); var fim=rot-base+alvo+Math.PI*2*(6+Math.floor(rnd()*3)); if(fim<rot)fim+=Math.PI*2;
+  var ini=rot, t0=performance.now(), dur=5200+rnd()*1200; girando=true; desenha(); tic(0);
+  function ease(x){return 1-Math.pow(1-x,4)}
+  var ultimo=-1;
+  function tic(){var x=Math.min(1,(performance.now()-t0)/dur);rot=ini+(fim-ini)*ease(x);desenhaRoda();
+    var seg=Math.floor(((-Math.PI/2-rot)%(Math.PI*2)+Math.PI*4)%(Math.PI*2)/ang); if(seg!==ultimo){ultimo=seg;click()}
+    if(x<1)requestAnimationFrame(tic);else fimGiro(a[w],item)}
+};
+function fimGiro(p,item){
+  girando=false;
+  S.hist.push({p:p.n,i:item,d:new Date().toLocaleString('pt-BR')});
+  S.itens.splice(S.sel,1); if(S.sel>=S.itens.length)S.sel=0;
+  if(S.remover)p.fora=true;
+  $('wNome').textContent=p.n;$('wItem').textContent='ganhou '+item;$('win').classList.add('on');
+  festa(); fanfarra(); desenha();
+}
+$('wOk').onclick=function(){$('win').classList.remove('on')};
+/* confete + fogos */
+var fx=$('fx'),fc=fx.getContext('2d'),P=[];
+function tam(){fx.width=innerWidth;fx.height=innerHeight}tam();addEventListener('resize',tam);
+function festa(){
+  var cores=['#ffe08a','#e8c26a','#ff5a5a','#5df59b','#6ab8ff','#ffffff','#ff9a3c','#c77dff'];
+  for(var i=0;i<260;i++)P.push({x:innerWidth/2,y:innerHeight/2,vx:(rnd()-.5)*22,vy:-rnd()*22-4,g:.45,r:4+rnd()*6,c:cores[i%cores.length],a:rnd()*6,va:(rnd()-.5)*.4,l:150+rnd()*80,q:1});
+  for(var k=0;k<5;k++)setTimeout(function(){var x=innerWidth*(.15+rnd()*.7),y=innerHeight*(.15+rnd()*.35),c=cores[Math.floor(rnd()*cores.length)];for(var j=0;j<90;j++){var an=rnd()*Math.PI*2,v=3+rnd()*7;P.push({x:x,y:y,vx:Math.cos(an)*v,vy:Math.sin(an)*v,g:.08,r:2.5,c:c,a:0,va:0,l:70+rnd()*30,q:0})}},k*320);
+  if(!festa.rodando){festa.rodando=true;requestAnimationFrame(passo)}
+}
+function passo(){fc.clearRect(0,0,fx.width,fx.height);P=P.filter(function(p){return p.l>0});
+  P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.985;p.a+=p.va;p.l--;fc.globalAlpha=Math.min(1,p.l/40);fc.fillStyle=p.c;
+    if(p.q){fc.save();fc.translate(p.x,p.y);fc.rotate(p.a);fc.fillRect(-p.r,-p.r/2,p.r*2,p.r);fc.restore()}else{fc.beginPath();fc.arc(p.x,p.y,p.r,0,Math.PI*2);fc.fill()}});
+  fc.globalAlpha=1; if(P.length)requestAnimationFrame(passo);else festa.rodando=false}
+/* sons (sem arquivos) */
+var AC=null;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}return AC}
+function click(){var c=ac();if(!c)return;var o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=900;g.gain.value=.03;o.connect(g);g.connect(c.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.04);o.stop(c.currentTime+.05)}
+function fanfarra(){var c=ac();if(!c)return;[523,659,784,1047,784,1047].forEach(function(f,i){var o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;var t=c.currentTime+i*.13;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+(i===5?.7:.2));o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.8)})}
+desenha();
+</script>
+</body>
+</html>

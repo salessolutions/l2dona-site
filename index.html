@@ -278,6 +278,18 @@ details{border-radius:2px;margin-bottom:30px!important}.grid{row-gap:34px;paddin
   </div>
 
   <style>
+    .showPar{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:920px;margin:36px auto 0}
+    .showPar figure{margin:0;text-align:center}
+    .showPar img{width:100%;border:2px solid var(--ouro2);border-radius:8px;box-shadow:0 0 30px rgba(0,0,0,.7),0 0 18px rgba(232,194,106,.15);cursor:zoom-in;display:block}
+    .showPar figcaption{font-family:Cinzel,serif;color:var(--ouro);margin-top:8px;font-size:.95rem}
+    @media(max-width:700px){.showPar{grid-template-columns:1fr}}
+  </style>
+  <div class="showPar">
+    <figure><img src="show_sefudeu.jpg" alt="Se Fudeu dentro do jogo"><figcaption>1 abate — Se Fudeu</figcaption></figure>
+    <figure><img src="show_ultra.jpg" alt="Ultrakill dentro do jogo"><figcaption>Sequência — Ultrakill</figcaption></figure>
+  </div>
+
+  <style>
     .hpBox{max-width:760px;margin:40px auto 0;border-top:1px solid #3a2f1a;padding-top:34px}
     .hpTitulo{text-align:center;font-family:Cinzel,serif;color:var(--ouro);font-size:1.25rem;margin-bottom:4px}
     .hpTitulo small{display:block;font-family:Lato,sans-serif;color:#9aa3b8;font-size:.9rem;margin-top:4px;letter-spacing:0}
@@ -361,7 +373,7 @@ details{border-radius:2px;margin-bottom:30px!important}.grid{row-gap:34px;paddin
 
 <a class="zap zap-link" data-msg="Olá! Vim pelo site da Interface Dona." href="#" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.1 5.2 16 5.2s10.6 4.6 10.6 10.4S21.9 26 16 26zm5.8-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.4 3.3 2.4 3.6 5.7 5c.8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a>
 
-<div id="zoom" onclick="this.style.display='none'"><img alt=""></div><script>document.querySelectorAll('.slot').forEach(function(s){s.onclick=function(){document.querySelectorAll('.slot').forEach(function(o){o.classList.remove('sel')});s.classList.add('sel');vestir(s)}});function arq(n){return 'provador/'+n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_')+'.jpg'}function vestir(s){var n=s.querySelector('span').textContent,p=document.getElementById('palco'),im=document.getElementById('palco-img'),sv=document.getElementById('palco-svg');document.querySelector('.loja-pe b').textContent=n;document.getElementById('palco-nome').textContent=n;var c=s.querySelector('stop:nth-child(2)');if(c)document.getElementById('pgc').setAttribute('stop-color',c.getAttribute('stop-color'));var t=new Image();t.onload=function(){im.src=t.src;im.hidden=false;sv.style.display='none'};t.onerror=function(){im.hidden=true;sv.style.display=''};t.src=arq(n);p.classList.remove('troca');void p.offsetWidth;p.classList.add('troca')}vestir(document.querySelector('.slot.sel'));document.querySelectorAll('.mock .abas span').forEach(function(s){s.onclick=function(){document.querySelectorAll('.mock .abas span').forEach(function(o){o.classList.remove('on')});s.classList.add('on');document.querySelectorAll('.mock .conteudo').forEach(function(c){c.hidden=c.id!=='aba-'+s.dataset.a})}});document.querySelectorAll('.galeria img,.print').forEach(function(i){i.onclick=function(){var z=document.getElementById('zoom');z.firstChild.src=i.src;z.style.display='flex'}});
+<div id="zoom" onclick="this.style.display='none'"><img alt=""></div><script>document.querySelectorAll('.slot').forEach(function(s){s.onclick=function(){document.querySelectorAll('.slot').forEach(function(o){o.classList.remove('sel')});s.classList.add('sel');vestir(s)}});function arq(n){return 'provador/'+n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_')+'.jpg'}function vestir(s){var n=s.querySelector('span').textContent,p=document.getElementById('palco'),im=document.getElementById('palco-img'),sv=document.getElementById('palco-svg');document.querySelector('.loja-pe b').textContent=n;document.getElementById('palco-nome').textContent=n;var c=s.querySelector('stop:nth-child(2)');if(c)document.getElementById('pgc').setAttribute('stop-color',c.getAttribute('stop-color'));var t=new Image();t.onload=function(){im.src=t.src;im.hidden=false;sv.style.display='none'};t.onerror=function(){im.hidden=true;sv.style.display=''};t.src=arq(n);p.classList.remove('troca');void p.offsetWidth;p.classList.add('troca')}vestir(document.querySelector('.slot.sel'));document.querySelectorAll('.mock .abas span').forEach(function(s){s.onclick=function(){document.querySelectorAll('.mock .abas span').forEach(function(o){o.classList.remove('on')});s.classList.add('on');document.querySelectorAll('.mock .conteudo').forEach(function(c){c.hidden=c.id!=='aba-'+s.dataset.a})}});document.querySelectorAll('.galeria img,.print,.showPar img').forEach(function(i){i.onclick=function(){var z=document.getElementById('zoom');z.firstChild.src=i.src;z.style.display='flex'}});
 var ZAP='5545998149999';
 function link(m){return 'https://wa.me/'+ZAP+'?text='+encodeURIComponent(m)}
 document.querySelectorAll('.zap-link').forEach(function(a){a.href=link(a.dataset.msg);a.target='_blank';a.rel='noopener'});

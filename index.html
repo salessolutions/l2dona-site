@@ -101,7 +101,7 @@ details{border-radius:2px;margin-bottom:30px!important}.grid{row-gap:34px;paddin
 
 <nav><div class="wrap">
   <div class="logo">Dona<small>INTERFACE</small></div>
-  <ul><li><a href="#recursos">PvP</a></li><li><a href="#amostras">Painel</a></li><li><a href="#skins">Skins</a></li><li><a href="#funcoes">Funções</a></li><li><a href="#como">Como funciona</a></li><li><a href="#precos">Preços</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
+  <ul><li><a href="#recursos">PvP</a></li><li><a href="#amostras">Painel</a></li><li><a href="#banners">Kill</a></li><li><a href="#skins">Skins</a></li><li><a href="#funcoes">Funções</a></li><li><a href="#como">Como funciona</a></li><li><a href="#precos">Preços</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
   <a class="btn btn-ouro" style="padding:9px 18px" href="#precos">Teste grátis</a>
 </div></nav>
 
@@ -242,6 +242,41 @@ details{border-radius:2px;margin-bottom:30px!important}.grid{row-gap:34px;paddin
     </div>
   </div>
 </div></section>
+<section id="banners" style="padding:70px 0"><div class="wrap">
+  <style>
+    .bnShow{position:relative;max-width:760px;margin:0 auto 10px;min-height:300px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #6b5426;border-radius:8px;background:radial-gradient(ellipse at 50% 40%,rgba(232,194,106,.14),transparent 62%),linear-gradient(180deg,#0c0a06,#030302);box-shadow:inset 0 0 40px rgba(0,0,0,.9)}
+    .bnShow img{max-width:90%;max-height:260px;object-fit:contain;filter:drop-shadow(0 6px 26px rgba(0,0,0,.8));animation:bnIn .5s ease-out}
+    @keyframes bnIn{0%{opacity:0;transform:scale(.8);filter:brightness(2.6) drop-shadow(0 0 30px #fff)}60%{opacity:1}100%{transform:scale(1)}}
+    .bnShow .bnStreak{position:absolute;top:14px;left:18px;font-family:Cinzel,serif;font-size:.8rem;letter-spacing:.2em;color:var(--ouro);border:1px solid var(--ouro2);background:rgba(0,0,0,.55);padding:5px 12px;border-radius:3px}
+    .bnGrade{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:22px}
+    .bnGrade figure{position:relative;text-align:center;padding:16px 10px 12px;cursor:pointer;background:linear-gradient(180deg,rgba(18,26,44,.6),rgba(10,10,14,.75));border:1px solid var(--borda);border-radius:8px;transition:.22s}
+    .bnGrade figure:hover,.bnGrade figure.on{border-color:var(--ouro);transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.6),0 0 16px rgba(232,194,106,.25)}
+    .bnGrade img{width:100%;height:78px;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(0,0,0,.7))}
+    .bnGrade .bnN{position:absolute;top:6px;right:8px;font-family:Cinzel,serif;font-size:.72rem;color:#1a1206;background:linear-gradient(180deg,#f5d98c,var(--ouro2));border-radius:3px;padding:2px 7px;font-weight:800}
+    .bnGrade figcaption{font-family:Cinzel,serif;color:var(--ouro);font-size:.9rem;margin-top:6px}
+    .bnComo{max-width:760px;margin:26px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+    .bnComo div{background:var(--card);border:1px solid var(--borda);border-radius:8px;padding:16px 18px;text-align:center}
+    .bnComo b{display:block;font-family:Cinzel,serif;color:var(--ouro);margin-bottom:4px}
+    .bnComo p{font-size:.9rem;color:#aab2c5}
+  </style>
+  <h2>Mata e o jogo faz o show</h2><span class="orn"></span>
+  <p class="sub">A cada abate, um banner estoura no meio da <b>sua</b> tela. Emendou as mortes, ele sobe de nível — de “Se Fudeu” até o Ultrakill.</p>
+  <div class="bnShow"><span class="bnStreak" id="bnStreak">1 abate</span><img id="bnBig" src="se_fudeu.png" alt="Banner de kill"></div>
+  <div class="bnGrade" id="bnGrade">
+    <figure data-s="1 abate" class="on"><span class="bnN">1</span><img src="se_fudeu.png" alt="Se Fudeu"><figcaption>Se Fudeu</figcaption></figure>
+    <figure data-s="2 seguidos"><span class="bnN">2</span><img src="mk_double.png" alt="Double Kill"><figcaption>Double Kill</figcaption></figure>
+    <figure data-s="3 seguidos"><span class="bnN">3</span><img src="mk_triple.png" alt="Triple Kill"><figcaption>Triple Kill</figcaption></figure>
+    <figure data-s="4 seguidos"><span class="bnN">4</span><img src="mk_quadra.png" alt="Quadra Kill"><figcaption>Quadra Kill</figcaption></figure>
+    <figure data-s="5 seguidos"><span class="bnN">5</span><img src="mk_penta.png" alt="Pentakill"><figcaption>Pentakill</figcaption></figure>
+    <figure data-s="6 seguidos"><span class="bnN">6</span><img src="mk_master.png" alt="Masterkill"><figcaption>Masterkill</figcaption></figure>
+    <figure data-s="7+ seguidos"><span class="bnN">7+</span><img src="mk_ultra.png" alt="Ultrakill"><figcaption>Ultrakill</figcaption></figure>
+  </div>
+  <div class="bnComo">
+    <div><b>Emende as mortes</b><p>Cada abate em até 15 segundos sobe um nível no banner.</p></div>
+    <div><b>No auge da luta</b><p>O banner estoura grande no meio da sua tela, bem na hora do abate.</p></div>
+    <div><b>Pode desligar</b><p>Não curte? Desliga nas opções da Dona quando quiser.</p></div>
+  </div>
+</div></section>
 <section id="skins"><div class="wrap">
   <h2>Lojinha da Dona — Skins</h2><span class="orn"></span>
   <p class="sub">Mais de 150 visuais entre trajes e armas. Digite /skin, escolha e vista. Seu cabelo continua o mesmo.</p>
@@ -309,5 +344,13 @@ var t=document.getElementById('zap-teste');t.href=link('Olá! Quero o teste grá
 (function(){var c=document.getElementById('brasas'),x=c.getContext('2d'),p=[];function rs(){c.width=c.offsetWidth;c.height=c.offsetHeight}rs();addEventListener('resize',rs);
 for(var i=0;i<70;i++)p.push({x:Math.random(),y:Math.random(),r:Math.random()*2+.6,v:Math.random()*.0016+.0006,d:Math.random()*.001-.0005,a:Math.random()});
 (function f(){x.clearRect(0,0,c.width,c.height);p.forEach(function(q){q.y-=q.v;q.x+=q.d;if(q.y<-.02){q.y=1.02;q.x=Math.random()}var al=.35+.45*Math.sin((q.a+=.03));x.beginPath();x.arc(q.x*c.width,q.y*c.height,q.r,0,7);x.fillStyle='rgba(255,190,90,'+al+')';x.shadowBlur=8;x.shadowColor='#ffb347';x.fill()});requestAnimationFrame(f)})()})();</script>
+<script>(function(){var g=document.getElementById('bnGrade');if(!g)return;var figs=[].slice.call(g.querySelectorAll('figure')),big=document.getElementById('bnBig'),st=document.getElementById('bnStreak'),i=0,timer;
+function sel(n){i=n;figs.forEach(function(f){f.classList.remove('on')});var f=figs[i];f.classList.add('on');var im=f.querySelector('img');big.src='';void big.offsetWidth;big.src=im.src;st.textContent=f.dataset.s}
+figs.forEach(function(f,n){f.onclick=function(){sel(n);reset()}});
+function passo(){sel((i+1)%figs.length)}
+function reset(){clearInterval(timer);timer=setInterval(passo,2200)}
+var sec=document.getElementById('banners'),ligado=false;
+function liga(){if(ligado)return;var r=sec.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){ligado=true;reset()}}
+addEventListener('scroll',liga);liga();})();</script>
 </body>
 </html>

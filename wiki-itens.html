@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itens do Lineage 2 Interlude — armas, armaduras, sets e jóias (DonaWiki)</title>
+<meta name="description" content="Todos os itens do Lineage 2 Interlude: armas, armaduras, sets, jóias e outros, com status, preço, cristais e onde conseguir (drop, spoil, craft e quest).">
+<link rel="canonical" href="https://l2dona.com.br/wiki-itens.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Interface Dona">
+<meta property="og:title" content="Itens do Interlude — DonaWiki">
+<meta property="og:image" content="https://l2dona.com.br/og2.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cinzel+Decorative:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="wiki-base.css">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"><link rel="apple-touch-icon" href="favicon-180.png">
+<style>
+.org{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}
+.org i{font-style:normal;font-size:.68rem;font-weight:700;padding:1px 6px;border-radius:4px;color:#1a1206;background:#e8a93a}
+.org i.s{background:#c9a15a}.org i.c{background:#f0d58a}.org i.q{background:#7fc7ff}
+.gr{display:inline-block;font-size:.68rem;font-weight:700;border:1px solid #6d86c9;color:#cfe0ff;border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:2px}
+.busca{display:flex;gap:10px;margin:0 0 12px}.busca input{flex:1;background:#0f131c;border:1px solid #3a3222;color:#eee;border-radius:8px;padding:10px 14px;font-size:1rem}
+table.lst td.n{font-variant-numeric:tabular-nums;text-align:center}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.sets .box{margin:0}.sets .pc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.sets .pc a{display:flex;align-items:center;gap:6px;background:#0f131c;border:1px solid #2c2618;border-radius:6px;padding:3px 8px 3px 3px;font-size:.82rem;color:#ddd}
+.ihead{display:flex;gap:16px;align-items:center}.ihead .ic.big{width:64px;height:64px}
+</style>
+</head>
+<body>
+<nav class="topo"><div class="wrap">
+  <a href="index.html" class="logo">Dona<small>WIKI</small></a>
+  <ul>
+    <li><a href="wiki.html">Guia</a></li>
+    <li><a href="wiki-quests.html">Quests</a></li>
+    <li><a href="wiki-itens.html">Itens</a></li>
+    <li class="dd"><a href="wiki-monstros.html">Base de dados</a><div class="menu"><div>
+      <a href="wiki-monstros.html#monstros">Monstros</a><a href="wiki-monstros.html#raids">Raid Boss</a><a href="wiki-monstros.html#npcs">NPCs</a>
+      <a href="wiki-itens.html">Itens</a><a href="wiki-locais.html">Localizações</a>
+      <a href="wiki-skills.html">Skills por classe</a><a href="wiki-cla.html">Clan Skills</a><a href="wiki-augmentos.html">Augmentos</a>
+    </div></div></li>
+    <li class="dd"><a href="wiki-ferramentas.html">Ferramentas</a><div class="menu"><div>
+      <a href="wiki-ferramentas.html#stats">Calculadora de Stats</a><a href="wiki-ferramentas.html#shots">Calculadora de Shots</a><a href="wiki-ferramentas.html#exp">Calculadora de Experiência</a>
+    </div></div></li>
+    <li><a href="roleta.html">Roleta</a></li>
+  </ul>
+  <a class="btn" style="padding:8px 16px;margin-left:auto" href="index.html#precos">Teste grátis</a>
+</div></nav>
+<div class="wrap">
+  <div id="view"><div class="vazio">Carregando...</div></div>
+  <div class="promo"><h3>Equipou? Agora jogue com a Interface Dona</h3><p>Shots sempre ligados, suporte automático, Next Target e banners de kill. Teste grátis de 1 dia.</p><div class="acoes"><a class="btn" href="index.html#funcoes">Ver funções</a><a class="btn btn-zap zap-link" data-msg="Olá! Vim pela DonaWiki (itens) e quero testar a Dona." href="#">Teste grátis</a></div></div>
+</div>
+<footer><div class="wrap"><p><a href="wiki.html">DonaWiki</a> — feito pela <a href="index.html">Interface Dona</a>. Dados de jogo do Interlude. Servidores customizados podem ter mudanças. Projeto independente, sem ligação com a NCSoft.</p></div></footer>
+<
+<script src="wiki-mundo.js"></script>
+<script>
+var TABS=[['armas','Armas','it_armas'],['armaduras','Armaduras','it_armaduras'],['sets','Sets','it_sets'],['joias','Jóias','it_joias'],['outros','Outros','it_outros']];
+var SUB={
+ armas:[['sword','Espadas'],['sword2','Espadas 2 mãos'],['blunt','Rombas'],['blunt2','Rombas 2 mãos'],['dagger','Adagas'],['bow','Arcos'],['pole','Lanças'],['fist','Punhos'],['dual','Duais'],['magic','Mágicas'],['esp','Especiais']],
+ armaduras:[['peito','Peito'],['calca','Calça'],['unica','Peça única'],['cabeca','Capacete'],['luvas','Luvas'],['botas','Botas'],['escudo','Escudos']],
+ joias:[['brinco','Brincos'],['anel','Anéis'],['colar','Colares']],
+ outros:[['shot','Shots'],['flecha','Flechas'],['enchant','Enchant'],['pocao','Poções'],['pergaminho','Pergaminhos'],['receita','Receitas'],['material','Materiais'],['cristal','Cristais'],['lifestone','Life Stones'],['sa','Soul Crystals'],['livro','Livros de skill'],['semente','Sementes'],['pesca','Pesca'],['pet','Pets'],['cabelo','Acessórios'],['moeda','Moedas'],['outro','Outros']]
+};
+var TIPOA={pesada:'Pesada',leve:'Leve',robe:'Robe'};
+var GR=[['all','Todas'],['','Sem grade'],['D','D'],['C','C'],['B','B'],['A','A'],['S','S']];
+var D={},TAB='armas',F={g:'all',s:'all',t:'all',q:'',p:0},NPCI={},_itBk={};
+function gr(g){return g?'<span class="gr">'+g+'</span>':'<span class="gr" style="opacity:.6">SG</span>'}
+function org(f){f=f||'';return '<div class="org">'+(f.indexOf('D')>=0?'<i>Drop</i>':'')+(f.indexOf('S')>=0?'<i class="s">Spoil</i>':'')+(f.indexOf('C')>=0?'<i class="c">Craft</i>':'')+(f.indexOf('Q')>=0?'<i class="q">Quest</i>':'')+(f?'':'<span style="color:#667">—</span>')+'</div>'}
+function nomeIt(r){return '<div class="nm">'+ic(r[2])+'<div><a href="#i-'+r[0]+'"><b>'+esc(r[1])+'</b></a>'+gr(r[3])+(r[5]?'<small>'+esc(r[5])+'</small>':'')+'</div></div>'}
+function itemDet(id,cb){var k=Math.floor(id/100);if(_itBk[k])return cb(_itBk[k][id]);getJ('dados/item/'+k+'.json').then(function(d){_itBk[k]=d;cb(d[id])}).catch(function(){cb(null)})}
+function carrega(t,cb){if(D[t])return cb();var u=TABS.filter(function(x){return x[0]===t})[0][2];getJ('dados/'+u+'.json').then(function(d){D[t]=d;cb()})}
+function rota(){
+  var h=decodeURIComponent(location.hash.slice(1));
+  if(/^i-\d+$/.test(h))return detalhe(+h.slice(2));
+  if(h&&TABS.some(function(x){return x[0]===h})){if(h!==TAB){TAB=h;F={g:'all',s:'all',t:'all',q:'',p:0}}}
+  carrega(TAB,lista);
+}
+function filtros(){
+  var h='<div class="filt"><b>GRADE</b>'+GR.map(function(x){return '<a data-f="g" data-v="'+x[0]+'"'+(F.g===x[0]?' class="on"':'')+'>'+x[1]+'</a>'}).join('')+'</div>';
+  if(SUB[TAB])h+='<div class="filt"><b>TIPO</b><a data-f="s" data-v="all"'+(F.s==='all'?' class="on"':'')+'>Todos</a>'+SUB[TAB].map(function(x){return '<a data-f="s" data-v="'+x[0]+'"'+(F.s===x[0]?' class="on"':'')+'>'+x[1]+'</a>'}).join('')+'</div>';
+  if(TAB==='armaduras'||TAB==='sets')h+='<div class="filt"><b>ARMADURA</b>'+[['all','Todas'],['pesada','Pesada'],['leve','Leve'],['robe','Robe']].map(function(x){return '<a data-f="t" data-v="'+x[0]+'"'+(F.t===x[0]?' class="on"':'')+'>'+x[1]+'</a>'}).join('')+'</div>';
+  return h;
+}
+function lista(){
+  document.title='Itens do Lineage 2 Interlude — '+TABS.filter(function(x){return x[0]===TAB})[0][1]+' (DonaWiki)';
+  var L=D[TAB],h='<div class="crumb"><a href="wiki.html">DonaWiki</a> › Itens</div><div class="head"><h1>Itens do Interlude</h1><p>Clique em um item para ver os status completos e <b>onde conseguir</b>: monstros que dropam, spoil, receita de craft e quests.</p></div>';
+  h+='<div class="ad"><b>Interface Dona</b><span>Shots sempre ligados e troca rápida de equipamento pra caçar e upar sem perder tempo. Teste grátis de 1 dia.</span><a class="btn" href="index.html#precos">Quero testar</a></div>';
+  h+='<div class="tabs">'+TABS.map(function(x){return '<a href="#'+x[0]+'"'+(x[0]===TAB?' class="on"':'')+'>'+x[1]+'</a>'}).join('')+'</div>';
+  h+=filtros()+'<div class="busca"><input id="q" placeholder="Buscar pelo nome (em inglês, como no jogo)..." value="'+esc(F.q)+'"></div><div id="res"></div>';
+  $('view').innerHTML=h;
+  $('view').querySelectorAll('.filt a').forEach(function(a){a.onclick=function(){F[a.dataset.f]=a.dataset.v;F.p=0;lista()}});
+  var q=$('q');q.oninput=function(){F.q=q.value;F.p=0;tabela()};
+  tabela();
+}
+function passa(r){
+  if(TAB==='sets'){if(F.g!=='all'&&r[3]!==F.g)return false;if(F.t!=='all'&&({HEAVY:'pesada',LIGHT:'leve',MAGIC:'robe'}[r[4]])!==F.t)return false;return !F.q||r[1].toLowerCase().indexOf(F.q.toLowerCase())>=0}
+  if(F.g!=='all'&&r[3]!==F.g)return false;
+  if(F.s!=='all'&&r[4]!==F.s)return false;
+  if(TAB==='armaduras'&&F.t!=='all'&&r[5]!==F.t)return false;
+  return !F.q||r[1].toLowerCase().indexOf(F.q.toLowerCase())>=0;
+}
+function tabela(){
+  var L=D[TAB].filter(passa),N=60,pg=Math.ceil(L.length/N),h='';
+  if(TAB==='sets'){
+    h='<div class="sets">'+L.map(function(s){
+      var pc=['chest','legs','head','gloves','feet','shield'].filter(function(k){return s[5][k]}).map(function(k){var it=IT[s[5][k]]||['#'+s[5][k],''];return '<a href="#i-'+s[5][k]+'">'+ic(it[1],'s')+esc(it[0])+'</a>'}).join('');
+      var bon=Object.keys(s[7]||{}).map(function(k){return k+' '+(s[7][k]>0?'+':'')+s[7][k]}).join(', ');
+      var sk=(s[6]||[]).filter(function(x){return x[2]}).map(function(x){return '<li>'+(x[0]==='shield_skill'?'Com escudo: ':x[0]==='enchant6skill'?'Tudo +6: ':'')+esc(x[2])+'</li>'}).join('');
+      return '<div class="box"><div class="nm">'+ic(s[2])+'<div><b style="color:var(--ouro)">'+esc(s[1])+'</b>'+gr(s[3])+'<small>'+(({HEAVY:'Armadura pesada',LIGHT:'Armadura leve',MAGIC:'Robe'})[s[4]]||'')+'</small></div></div><div class="pc">'+pc+'</div>'+(bon?'<div style="color:#8fd18f;font-weight:700">Bônus: '+bon+'</div>':'')+(sk?'<ul style="margin:6px 0 0;padding-left:18px;color:#b9c0cf;font-size:.88rem">'+sk+'</ul>':'')+'</div>';
+    }).join('')+'</div>';
+    if(!L.length)h='<div class="vazio">Nada encontrado.</div>';
+    $('res').innerHTML=h;return;
+  }
+  var R=L.slice(F.p*N,F.p*N+N);
+  if(TAB==='armas'){h='<table class="lst"><thead><tr><th>Nome e descrição</th><th class="c hm">Cryst.</th><th class="c hm">Preço</th><th class="c">P.Atk</th><th class="c">M.Atk</th><th class="c hm">SS/SPS/MP</th><th class="c hm">Rand.</th><th class="c hm">Crít.</th><th class="c hm">Precisão</th><th class="c hm">Veloc.</th><th class="c">Origem</th></tr></thead><tbody>'+R.map(function(r){return '<tr><td>'+nomeIt(r)+'</td><td class="n hm">'+fmt(r[6])+'</td><td class="n hm">'+fmt(r[7])+'</td><td class="n"><b>'+r[8]+'</b></td><td class="n">'+r[9]+'</td><td class="n hm">'+r[10]+'</td><td class="n hm">'+r[11]+'</td><td class="n hm">'+r[12]+'</td><td class="n hm">'+Math.round(r[13])+'</td><td class="n hm">'+r[14]+'</td><td>'+org(r[15])+'</td></tr>'}).join('')}
+  else if(TAB==='armaduras'){h='<table class="lst"><thead><tr><th>Nome e descrição</th><th class="c hm">Tipo</th><th class="c hm">Cryst.</th><th class="c hm">Preço</th><th class="c">P.Def</th><th class="c">M.Def</th><th class="c hm">Peso</th><th class="c">Origem</th></tr></thead><tbody>'+R.map(function(r){var x=r.slice();x[5]=r[6]+(r[12]?' ('+r[12]+')':'');return '<tr><td>'+nomeIt(x)+'</td><td class="c hm">'+(TIPOA[r[5]]||'—')+'</td><td class="n hm">'+fmt(r[7])+'</td><td class="n hm">'+fmt(r[8])+'</td><td class="n"><b>'+(r[9]||'—')+'</b></td><td class="n">'+(r[10]||'—')+'</td><td class="n hm">'+fmt(r[11])+'</td><td>'+org(r[13])+'</td></tr>'}).join('')}
+  else if(TAB==='joias'){h='<table class="lst"><thead><tr><th>Nome e descrição</th><th class="c hm">Cryst.</th><th class="c hm">Preço</th><th class="c">M.Def</th><th class="c hm">Peso</th><th class="c">Origem</th></tr></thead><tbody>'+R.map(function(r){return '<tr><td>'+nomeIt(r)+'</td><td class="n hm">'+fmt(r[6])+'</td><td class="n hm">'+fmt(r[7])+'</td><td class="n"><b>'+r[8]+'</b></td><td class="n hm">'+fmt(r[9])+'</td><td>'+org(r[10])+'</td></tr>'}).join('')}
+  else {h='<table class="lst"><thead><tr><th>Nome e descrição</th><th class="c hm">Preço</th><th class="c">Origem</th></tr></thead><tbody>'+R.map(function(r){return '<tr><td>'+nomeIt(r)+'</td><td class="n hm">'+fmt(r[6])+'</td><td>'+org(r[7])+'</td></tr>'}).join('')}
+  h+='</tbody></table>';
+  if(!L.length)h='<div class="vazio">Nada encontrado.</div>';
+  if(pg>1){h+='<div class="pag">';for(var i=0;i<pg;i++)h+='<a data-p="'+i+'"'+(i===F.p?' class="on"':'')+'>'+(i+1)+'</a>';h+='</div>'}
+  h='<p style="color:#9aa3b8;margin:0 0 8px">'+fmt(L.length)+' itens</p>'+h;
+  $('res').innerHTML=h;
+  $('res').querySelectorAll('.pag a').forEach(function(a){a.onclick=function(){F.p=+a.dataset.p;tabela();window.scrollTo(0,$('res').offsetTop-90)}});
+}
+var STN={pAtk:'P.Atk',mAtk:'M.Atk',critRate:'Crítico',accCombat:'Precisão',pAtkSpd:'Velocidade de ataque',pDef:'P.Def',mDef:'M.Def',maxMp:'MP máximo',maxHp:'HP máximo',rEvas:'Evasão',MAtkSpd:'Velocidade de cast',runSpd:'Velocidade',rShld:'Chance de bloqueio',sDef:'Defesa do escudo',pAtkRange:'Alcance'};
+var INF={weight:'Peso',material:'Material',bodypart:'Slot',weapon_type:'Tipo de arma',armor_type:'Tipo de armadura',etcitem_type:'Tipo',attack_range:'Alcance',reuse_delay:'Recarga',is_stackable:'Empilhável',is_tradable:'Pode trocar',is_dropable:'Pode dropar',is_sellable:'Pode vender',is_depositable:'Pode guardar no WH',duration:'Duração (min)',enchant_enabled:'Aceita enchant'};
+function vInf(k,v){if(v==='true')return 'Sim';if(v==='false')return 'Não';if(k==='weapon_type')return ATK[v]||v;if(k==='armor_type')return TIPOA[{HEAVY:'pesada',LIGHT:'leve',MAGIC:'robe'}[v]]||v;if(k==='weight')return fmt(v);return esc(v)}
+function npcLink(id){var n=NPCI[id];return n?'<a href="wiki-monstros.html#npc-'+id+'">'+esc(n[1])+'</a> <small style="color:#9aa3b8">Lv '+n[3]+(n[4]===1?' · Raid':'')+'</small>':'NPC '+id}
+function itLink(id,c){var it=IT[id]||['Item '+id,'',''];return '<a class="chip" href="#i-'+id+'" style="display:inline-flex;align-items:center;gap:6px">'+ic(it[1],'s')+(c>1?fmt(c)+'× ':'')+esc(it[0])+'</a>'}
+function detalhe(id){
+  var it=IT[id];
+  if(!it){$('view').innerHTML='<div class="vazio">Item não encontrado.</div>';return}
+  itemDet(id,function(d){
+    d=d||{st:{},info:{}};
+    if(d.sets&&!D.sets){return carrega('sets',function(){detalhe(id)})}
+    document.title=it[0]+' — Lineage 2 Interlude (DonaWiki)';
+    var h='<div class="crumb"><a href="wiki.html">DonaWiki</a> › <a href="#'+TAB+'">Itens</a> › '+esc(it[0])+'</div>';
+    h+='<div class="box"><div class="ihead">'+ic(it[1],'big')+'<div><h1 style="margin:0">'+esc(it[0])+gr(it[2])+'</h1>'+(d.desc?'<p style="margin:6px 0 0;color:#c8cdd8">'+esc(d.desc)+'</p>':'')+'</div></div></div>';
+    h+='<div class="det"><div>';
+    var st=Object.keys(d.st||{});
+    if(st.length)h+='<div class="box"><h3>Status</h3><div class="kv">'+st.map(function(k){var v=d.st[k];return kv(STN[k]||k,(typeof v==='number'?Math.round(v*100)/100:v))}).join('')+'</div></div>';
+    var inf=Object.keys(d.info||{});
+    h+='<div class="box"><h3>Informações</h3><div class="kv">'+kv('ID',id)+kv('Grade',it[2]||'Sem grade')+inf.map(function(k){return kv(INF[k]||k,vInf(k,d.info[k]))}).join('')+(d.races?kv('Raças',esc(d.races.toLowerCase().replace(/_/g,' '))):'')+'</div></div>';
+    if(d.sets){h+='<div class="box"><h3>Faz parte do set</h3>'+d.sets.map(function(sid){var s=(D.sets||[]).filter(function(x){return x[0]===sid})[0];return '<a href="#sets">'+esc(s?s[1]:'Set '+sid)+'</a>'}).join(', ')+'</div>'}
+    h+='</div><div>';
+    function tab(t,L){return '<div class="box" style="padding:0;overflow:hidden"><div style="padding:12px 16px;font-family:Cinzel;color:var(--ouro)">'+t+' ('+L.length+')</div><table class="lst" style="border:none"><thead><tr><th>Monstro</th><th class="c">Qtd.</th><th class="c">Chance</th></tr></thead><tbody>'+L.map(function(r){return '<tr><td>'+npcLink(r[0])+'</td><td class="c">'+(r[1]===r[2]?fmt(r[1]):fmt(r[1])+'–'+fmt(r[2]))+'</td><td class="c">'+pct(r[3])+'</td></tr>'}).join('')+'</tbody></table></div>'}
+    var nada=true;
+    if(d.d&&d.d.length){h+=tab('Drop',d.d);nada=false}
+    if(d.s&&d.s.length){h+=tab('Spoil',d.s);nada=false}
+    if(d.c){nada=false;var c=d.c;h+='<div class="box"><h3>Craft</h3><p style="margin:0 0 8px">Receita: '+itLink(c.rec,1)+'<br><small style="color:#9aa3b8">'+(c.tp==='dwarven'?'Craft de Anão':'Craft comum')+' · nível '+c.lv+' · sucesso '+c.rate+'% · faz '+fmt(c.qt)+'</small></p><div class="chips">'+c.ing.map(function(g){return itLink(g[0],g[1])}).join('')+'</div></div>'}
+    if(d.q&&d.q.length){nada=false;h+='<div class="box"><h3>Recompensa de quest</h3><div class="chips">'+d.q.map(function(q){return '<a class="chip" href="wiki-quests.html#q-'+q+'">'+esc(QN[q]||('Quest '+q))+'</a>'}).join('')+'</div></div>'}
+    if(nada)h+='<div class="box"><h3>Onde conseguir</h3><p style="margin:0;color:#9aa3b8">Não cai de monstro, não tem craft e não é recompensa de quest no datapack. Normalmente é vendido em loja/NPC, trocado (multisell) ou vem de evento.</p></div>';
+    if(d.u&&d.u.length)h+='<div class="box"><h3>Usado para fazer</h3><div class="chips">'+d.u.map(function(x){return itLink(x,1)}).join('')+'</div></div>';
+    h+='</div></div>';
+    $('view').innerHTML=h;window.scrollTo(0,0);
+  });
+}
+inicia(function(){NPCS.forEach(function(n){NPCI[n[0]]=n});rota()});
+window.addEventListener('hashchange',rota);
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Localizações do Lineage 2 Interlude — teleportes e níveis (DonaWiki)</title>
+<meta name="description" content="Todas as localizações do Lineage 2 Interlude por cidade: destinos do Gatekeeper, preço do teleporte, faixa de nível dos monstros e mapa.">
+<link rel="canonical" href="https://l2dona.com.br/wiki-locais.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Interface Dona">
+<meta property="og:title" content="Localizações do Interlude — DonaWiki">
+<meta property="og:image" content="https://l2dona.com.br/og2.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cinzel+Decorative:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="wiki-base.css">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"><link rel="apple-touch-icon" href="favicon-180.png">
+<style>
+.lv{color:var(--ouro);font-weight:700;margin-left:6px}
+table.lst tr.sel td{background:rgba(232,194,106,.12)}
+table.lst tbody tr{cursor:pointer}
+#det{scroll-margin-top:90px}
+</style>
+</head>
+<body>
+<nav class="topo"><div class="wrap">
+  <a href="index.html" class="logo">Dona<small>WIKI</small></a>
+  <ul>
+    <li><a href="wiki.html">Guia</a></li>
+    <li><a href="wiki-quests.html">Quests</a></li>
+    <li><a href="wiki-itens.html">Itens</a></li>
+    <li class="dd"><a href="wiki-monstros.html">Base de dados</a><div class="menu"><div>
+      <a href="wiki-monstros.html#monstros">Monstros</a><a href="wiki-monstros.html#raids">Raid Boss</a><a href="wiki-monstros.html#npcs">NPCs</a>
+      <a href="wiki-itens.html">Itens</a><a href="wiki-locais.html">Localizações</a>
+      <a href="wiki-skills.html">Skills por classe</a><a href="wiki-cla.html">Clan Skills</a><a href="wiki-augmentos.html">Augmentos</a>
+    </div></div></li>
+    <li class="dd"><a href="wiki-ferramentas.html">Ferramentas</a><div class="menu"><div>
+      <a href="wiki-ferramentas.html#stats">Calculadora de Stats</a><a href="wiki-ferramentas.html#shots">Calculadora de Shots</a><a href="wiki-ferramentas.html#exp">Calculadora de Experiência</a>
+    </div></div></li>
+    <li><a href="roleta.html">Roleta</a></li>
+  </ul>
+  <a class="btn" style="padding:8px 16px;margin-left:auto" href="index.html#precos">Teste grátis</a>
+</div></nav>
+<div class="wrap">
+  <div class="crumb"><a href="wiki.html">DonaWiki</a> › Localizações</div>
+  <div class="head"><h1>Localizações do Interlude</h1><p>Escolha a cidade e veja para onde o <b>Gatekeeper</b> leva, quanto custa e o <b>nível dos monstros</b> de cada área. Clique numa área para ver no mapa e quais monstros tem lá.</p></div>
+  <div class="ad"><b>Interface Dona</b><span>Chegou na área? Next Target puxa o próximo monstro e o suporte automático segura a PT. Teste grátis de 1 dia.</span><a class="btn" href="index.html#precos">Quero testar</a></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="filt" id="cid"></div>
+  <div id="det"></div>
+  <div id="view"><div class="vazio">Carregando...</div></div>
+  <p style="color:#8890a0;font-size:.85rem">O nível mostrado é aproximado: considera os monstros que nascem perto do ponto de chegada do teleporte.</p>
+  <div class="promo"><h3>Upe mais rápido com a Interface Dona</h3><p>Next Target, Res Kill, suporte automático e shots sempre ligados. Tudo num painel só.</p><div class="acoes"><a class="btn" href="index.html#funcoes">Ver funções</a><a class="btn btn-zap zap-link" data-msg="Olá! Vim pela DonaWiki (localizações) e quero testar a Dona." href="#">Teste grátis</a></div></div>
+</div>
+<footer><div class="wrap"><p><a href="wiki.html">DonaWiki</a> — feito pela <a href="index.html">Interface Dona</a>. Dados de jogo do Interlude. Servidores customizados podem ter mudanças. Projeto independente, sem ligação com a NCSoft.</p></div></footer>
+<
+<script src="wiki-mundo.js"></script>
+<script>
+var L=[],G=0,C=0,SEL=-1,NPCI={};
+var GN={'Iniciais':'Vilas iniciais','Cidades':'Cidades','Norte':'Norte (Goddard, Rune, Schuttgart)','Noblesse':'Noblesse'};
+function desenha(){
+  $('tabs').innerHTML=L.map(function(g,i){return '<a data-g="'+i+'"'+(i===G?' class="on"':'')+'>'+(GN[g[0]]||g[0])+'</a>'}).join('');
+  $('tabs').querySelectorAll('a').forEach(function(a){a.onclick=function(){G=+a.dataset.g;C=0;SEL=-1;$('det').innerHTML='';desenha()}});
+  var cs=L[G][1];
+  $('cid').innerHTML=cs.length>1?cs.map(function(c,i){return '<a data-c="'+i+'"'+(i===C?' class="on"':'')+'>'+esc(c[0])+'</a>'}).join(''):'';
+  $('cid').querySelectorAll('a').forEach(function(a){a.onclick=function(){C=+a.dataset.c;SEL=-1;$('det').innerHTML='';desenha()}});
+  var D=cs[C][1];
+  $('view').innerHTML='<table class="lst"><thead><tr><th>Destino</th><th class="c">Preço</th><th class="c hm">Monstros</th></tr></thead><tbody>'+D.map(function(d,i){
+    return '<tr data-i="'+i+'"'+(i===SEL?' class="sel"':'')+'><td><b>'+esc(d[0])+'</b>'+(d[6]?'<span class="lv">'+(d[4]===d[5]?d[4]:d[4]+' - '+d[5])+'</span>':'')+'</td><td class="c">'+(d[3]?fmt(d[3])+' adena':'Grátis')+'</td><td class="c hm">'+(d[6]||'—')+'</td></tr>'}).join('')+'</tbody></table>';
+  $('view').querySelectorAll('tbody tr').forEach(function(tr){tr.onclick=function(){SEL=+tr.dataset.i;desenha();mostra(D[SEL])}});
+}
+function mostra(d){
+  var mons=(d[7]||[]).map(function(id){return NPCI[id]}).filter(Boolean).sort(function(a,b){return a[3]-b[3]});
+  var h='<div class="det"><div>'+mapaHTML([[d[1],d[2]]],true)+'</div><div><div class="box"><h3>'+esc(d[0])+'</h3><div class="kv">'+kv('Sai de',esc(L[G][1][C][0]))+kv('Preço',d[3]?fmt(d[3])+' adena':'Grátis')+kv('Nível aprox.',d[6]?(d[4]===d[5]?d[4]:d[4]+' - '+d[5]):'Cidade / sem monstros')+'</div></div>';
+  if(mons.length)h+='<div class="box"><h3>Monstros perto daqui</h3><div class="chips">'+mons.map(function(n){return '<a class="chip" href="wiki-monstros.html#npc-'+n[0]+'">'+esc(n[1])+' <small style="color:var(--ouro)">Lv '+n[3]+'</small></a>'}).join('')+'</div></div>';
+  h+='</div></div>';
+  $('det').innerHTML=h;ligaMapa();$('det').scrollIntoView({behavior:'smooth'});
+}
+Promise.all([getJ('dados/locais_tp.json'),getJ('dados/npcs.json')]).then(function(r){L=r[0];r[1].forEach(function(n){NPCI[n[0]]=n});desenha()}).catch(function(){$('view').innerHTML='<div class="vazio">Não consegui carregar.</div>'});
+</script>
+</body>
+</html>

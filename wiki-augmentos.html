@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Augmentos (Life Stone) — Lineage 2 Interlude (DonaWiki)</title>
+<meta name="description" content="Todos os augmentos do Lineage 2 Interlude: skills ativas, passivas e de chance com código e nível, e os bônus de atributo por Life Stone. Clique e veja pra que serve cada um.">
+<link rel="canonical" href="https://l2dona.com.br/wiki-augmentos.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://l2dona.com.br/wiki-augmentos.html">
+<meta property="og:site_name" content="Interface Dona">
+<meta property="og:title" content="Augmentos do Interlude — pra que serve cada um (DonaWiki)">
+<meta property="og:description" content="Skills de augmento com código e nível, e bônus de atributo por Life Stone.">
+<meta property="og:image" content="https://l2dona.com.br/og2.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cinzel+Decorative:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ouro:#e8c26a;--ouro2:#b8862f;--fundo:#07090f;--borda:#3a2c12;--txt:#d9dbe4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(180deg,rgba(7,9,15,.9),rgba(7,9,15,.97)),url(fundo.jpg) center top/cover fixed,var(--fundo);color:var(--txt);font-family:Lato,sans-serif;line-height:1.6}
+a{color:var(--ouro);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3{font-family:Cinzel,serif;color:var(--ouro);letter-spacing:.03em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 18px}
+nav.topo{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,rgba(0,0,0,.92),rgba(0,0,0,.6));border-bottom:1px solid rgba(232,194,106,.25);backdrop-filter:blur(6px)}
+nav.topo .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.logo{font-family:'Cinzel Decorative',serif;font-size:1.35rem;color:var(--ouro);white-space:nowrap}
+.logo small{font-family:Cinzel;font-size:.62rem;color:#9aa3b8;margin-left:6px;letter-spacing:.2em}
+nav.topo ul{display:flex;gap:18px;list-style:none;font-family:Cinzel;font-size:.82rem;margin-left:auto}
+nav.topo ul a{color:#ccd}nav.topo ul a:hover{color:var(--ouro);text-decoration:none}
+.btn{display:inline-block;font-family:Cinzel;font-weight:800;letter-spacing:.05em;padding:10px 20px;border-radius:5px;border:1px solid #d4ab55;background:radial-gradient(ellipse 120% 100% at 50% 0%,#e2b459,#a06d22 30%,#5a3a10 66%,#1e1306);color:#fff7dc;text-shadow:0 1px 3px #000;box-shadow:0 0 14px rgba(232,194,106,.3);cursor:pointer;transition:.2s}
+.btn:hover{filter:drop-shadow(0 0 12px rgba(232,194,106,.6));text-decoration:none;transform:translateY(-1px)}
+.btn-zap{border-color:#3be37f;background:radial-gradient(ellipse 120% 100% at 50% 0%,#5df59b,#25d366 40%,#128c4a 80%);color:#fff}
+.head{text-align:center;padding:34px 0 12px}
+.head h1{font-size:1.9rem;text-shadow:0 0 22px rgba(232,194,106,.35)}
+.head p{color:#aab2c5;max-width:780px;margin:10px auto 0}
+.crumb{font-family:Cinzel;font-size:.8rem;color:#8a93a8;margin-bottom:6px}
+.ad{border:1px solid #6b5426;border-radius:8px;background:linear-gradient(90deg,rgba(20,16,10,.95),rgba(32,22,12,.9));box-shadow:0 0 26px rgba(217,164,65,.18);padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:12px 0}
+.ad b{font-family:Cinzel;color:var(--ouro);font-size:1.05rem}
+.ad span{color:#cdbb8a;font-size:.92rem;flex:1;min-width:200px}
+.como{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.como div{border:1px solid var(--borda);border-radius:10px;background:rgba(12,18,34,.6);padding:12px 14px;font-size:.92rem;color:#c4ccda}
+.como b{display:block;font-family:Cinzel;color:var(--ouro);margin-bottom:4px}
+.abas{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.abas button{font-family:Cinzel;font-weight:600;font-size:.95rem;padding:11px 18px;border-radius:8px;border:1px solid var(--borda);background:linear-gradient(180deg,#121829,#0b0f1a);color:#cfd3de;cursor:pointer}
+.abas button.on{border-color:var(--ouro);color:var(--ouro);background:linear-gradient(180deg,rgba(232,194,106,.18),rgba(232,194,106,.05));box-shadow:0 0 14px rgba(232,194,106,.18)}
+.abas small{font-family:Lato;color:#8a93a8;margin-left:4px}
+.dica{color:#8a93a8;font-size:.88rem;margin:10px 0 6px}
+.db{display:grid;grid-template-columns:1fr 1.1fr;gap:18px;align-items:start;margin-bottom:30px}
+.lista{border:1px solid var(--borda);border-radius:10px;background:linear-gradient(180deg,rgba(12,18,34,.6),rgba(8,10,16,.8));max-height:72vh;overflow:auto}
+.row{display:flex;gap:10px;align-items:center;padding:9px 14px;border-bottom:1px solid rgba(58,44,18,.45);cursor:pointer}
+.row:hover{background:rgba(232,194,106,.07)}
+.row.sel{background:rgba(232,194,106,.14)}
+.row .rn{color:#eef;font-weight:700;flex:1}
+.row .rq{font-size:.78rem;color:#8a93a8;white-space:nowrap}
+.ic{width:32px;height:32px;border:1px solid #4a3a18;border-radius:4px;background:#0a0c12;flex:none}
+.ic.big{width:52px;height:52px;border-color:var(--ouro2)}
+.stat{width:32px;height:32px;border-radius:4px;flex:none;display:flex;align-items:center;justify-content:center;font-family:Cinzel;font-size:.7rem;color:#1a1206;background:linear-gradient(180deg,#f5d98c,var(--ouro2))}
+.det{position:sticky;top:74px;border:1px solid var(--borda);border-radius:10px;background:linear-gradient(180deg,rgba(16,22,38,.78),rgba(10,13,22,.88));padding:20px 22px;min-height:220px}
+.vazio{color:#7d8699;text-align:center;padding:40px 10px}
+.dtop{display:flex;align-items:center;gap:14px}
+.det h2{font-size:1.35rem}
+.det .meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
+.det .meta span{font-family:Cinzel;font-size:.74rem;padding:3px 10px;border-radius:4px;border:1px solid var(--borda);color:#cfd3de}
+.det .desc{color:#d6ddea;background:rgba(0,0,0,.25);border-left:3px solid var(--ouro2);padding:12px 14px;border-radius:0 6px 6px 0;margin:10px 0}
+.tbl{max-height:46vh;overflow:auto;margin-top:8px}
+.det table{width:100%;border-collapse:collapse;font-size:.9rem}
+.det th{position:sticky;top:0;background:#1a1d27;color:var(--ouro);font-family:Cinzel;font-weight:600;text-align:left;padding:7px 10px;border:1px solid #2e2612}
+.det td{border:1px solid #2e2612;padding:6px 10px}
+.cor{display:inline-block;padding:1px 8px;border-radius:3px;font-size:.75rem;font-family:Cinzel;color:#fff}
+.cor.blue{background:#2f6fd0}.cor.purple{background:#8a3fc8}.cor.red{background:#c23a3a}.cor.yellow{background:#c9a227;color:#1a1206}
+.promo{background:radial-gradient(ellipse at 50% 0%,rgba(232,194,106,.16),transparent 70%),linear-gradient(180deg,rgba(26,20,8,.9),rgba(8,8,10,.92));border:1px solid var(--ouro2);border-radius:12px;padding:20px 24px;text-align:center;margin:10px 0 40px}
+.promo h3{color:var(--ouro);font-size:1.2rem;margin-bottom:6px}.promo p{color:#cdbb8a;margin-bottom:12px}
+.promo .acoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{border-top:1px solid var(--borda);padding:26px 0;text-align:center;color:#6f778a;font-size:.83rem;background:rgba(0,0,0,.4)}
+.zap{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.5);z-index:30}
+.zap svg{width:30px;height:30px;fill:#fff}
+@media(max-width:860px){.db{grid-template-columns:1fr}.det{position:static}nav.topo ul{display:none}}
+nav.topo ul{align-items:center}.dd{position:relative}.dd>a::after{content:' ▾';font-size:.7rem}.dd .menu{display:none;position:absolute;top:100%;left:-12px;padding-top:10px;min-width:230px;z-index:40}.dd .menu div{background:#1b1612;border:1px solid #4a3a18;border-radius:8px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.6)}.dd .menu a{display:block;font-family:Lato,sans-serif;font-size:.95rem;color:#e6e0d4;padding:9px 12px;border-radius:6px;text-transform:none;letter-spacing:0}.dd .menu a:hover{background:rgba(232,194,106,.12);color:#e8c26a;text-decoration:none}.dd:hover .menu,.dd:focus-within .menu{display:block}
+</style>
+</head>
+<body>
+<nav class="topo"><div class="wrap">
+  <a href="index.html" class="logo">Dona<small>WIKI</small></a>
+  <ul>
+    <li><a href="wiki.html">Guia</a></li>
+    <li><a href="wiki-skills.html">Skills</a></li>
+    <li><a href="wiki-augmentos.html">Augmentos</a></li>
+    <li class="dd"><a href="wiki-ferramentas.html">Ferramentas</a><div class="menu"><div><a href="wiki-ferramentas.html#stats">Calculadora de Stats</a><a href="wiki-ferramentas.html#shots">Calculadora de Shots</a><a href="wiki-ferramentas.html#exp">Calculadora de Experiência</a></div></div></li>
+    <li><a href="index.html#precos">Preços</a></li>
+  </ul>
+  <a class="btn" style="padding:8px 16px;margin-left:auto" href="index.html#precos">Teste grátis</a>
+</div></nav>
+
+<div class="wrap">
+<header class="head">
+  <div class="crumb"><a href="wiki.html">DonaWiki</a> › Augmentos</div>
+  <h1>Augmentos (Life Stone) — Interlude</h1>
+  <p>Todos os augmentos estão listados. <b>Clique</b> em qualquer um pra ver pra que serve, os níveis e o <b>código</b> de cada nível.</p>
+</header>
+
+<div class="como">
+  <div><b>Como faz</b>Leve a arma, uma Life Stone e as gemstones ao Blacksmith. O resultado é aleatório.</div>
+  <div><b>Skill de augmento</b>Às vezes a arma ganha uma skill: <b>Ativa</b> (você usa), <b>Passiva</b> (sempre ligada) ou <b>Chance</b> (ativa sozinha ao bater/apanhar).</div>
+  <div><b>Bônus de atributo</b>Sempre vem bônus de status (P. Atk, HP, Crítico...). Quanto maior o nível da Life Stone, maior o bônus.</div>
+  <div><b>Código</b>Cada resultado tem um código (ID do augmento). É ele que o servidor usa e que o pessoal troca no chat.</div>
+</div>
+
+<div class="ad">
+  <b>Interface Dona</b>
+  <span>Pegou augmento de skill ativa? A Dona solta ela sozinha na hora certa, junto do seu suporte. Teste grátis de 1 dia.</span>
+  <a class="btn" href="index.html#precos">Quero testar</a>
+</div>
+
+<div class="abas" id="abas"></div>
+<div class="dica" id="dica"></div>
+<div class="db">
+  <div class="lista" id="lista"></div>
+  <div class="det" id="det"><div class="vazio">Clique num augmento da lista para ver os detalhes.</div></div>
+</div>
+
+<div class="promo">
+  <h3>Augmento bom pede interface boa</h3>
+  <p>Suporte automático, Res Kill, Next Target e os banners de kill. Tudo num painel só.</p>
+  <div class="acoes"><a class="btn" href="index.html#recursos">Ver recursos</a><a class="btn btn-zap zap-link" data-msg="Olá! Vim pelos augmentos da DonaWiki e quero testar a Dona." href="#">Teste grátis</a></div>
+</div>
+</div>
+
+<footer><div class="wrap">
+  <p><a href="wiki.html">DonaWiki</a> — augmentos do Lineage 2 Interlude · feito pela <a href="index.html">Interface Dona</a>.</p>
+  <p style="margin-top:6px">Dados de jogo do Interlude (base aberta da comunidade). Descrições como aparecem no jogo. Valores podem mudar em servidores customizados. Projeto independente, sem ligação com a NCSoft.</p>
+</div></footer>
+
+<a class="zap zap-link" data-msg="Olá! Vim pela DonaWiki da Interface Dona." href="#" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.1 5.2 16 5.2s10.6 4.6 10.6 10.4S21.9 26 16 26zm5.8-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.4 3.3 2.4 3.6 5.7 5c.8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+<script>
+var ZAP='5545998149999';
+document.querySelectorAll('.zap-link').forEach(function(a){a.href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(a.dataset.msg);a.target='_blank';a.rel='noopener'});
+var AUG={s:[],o:[]}, SK={}, aba='Ativa';
+var ABAS=[['Ativa','Skills ativas'],['Passiva','Skills passivas'],['Chance','Skills de chance'],['Bonus','Bônus de atributo']];
+var DICA={Ativa:'Skills que você ativa quando quiser (aparecem na sua barra de skills).',Passiva:'Ficam sempre ligadas enquanto a arma estiver equipada.',Chance:'Disparam sozinhas, com chance, ao atacar, dar crítico ou levar dano.',Bonus:'Bônus de status que todo augmento dá. Valores mínimo e máximo por nível da Life Stone.'};
+var STAT={pAtk:['P. Atk.','PA'],mAtk:['M. Atk.','MA'],pDef:['P. Def.','PD'],mDef:['M. Def.','MD'],maxHp:['HP máximo','HP'],maxMp:['MP máximo','MP'],maxCp:['CP máximo','CP'],regHp:['Regeneração de HP','RH'],regMp:['Regeneração de MP','RM'],regCp:['Regeneração de CP','RC'],accCombat:['Precisão (Accuracy)','AC'],rEvas:['Evasão','EV'],critRate:['Crítico','CR']};
+var COR={blue:'Azul',purple:'Roxo',red:'Vermelho',yellow:'Amarelo'};
+var elA=document.getElementById('abas'), elL=document.getElementById('lista'), elD=document.getElementById('det'), elDica=document.getElementById('dica');
+function esc(s){return (s==null?'':''+s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function nome(n){return (n||'').replace(/^Item Skill:\s*/,'')}
+function icone(sid,big){var s=SK[sid];var ok=s&&s.ic&&s.ic.indexOf('.')<0;return ok?'<img class="ic'+(big?' big':'')+'" src="icons/'+s.ic.toLowerCase()+'.png" alt="" loading="lazy">':'<span class="ic'+(big?' big':'')+'"></span>'}
+function cores(a){var m={};a.lv.forEach(function(l){m[l[2]]=1});return Object.keys(m)}
+function desenhaAbas(){
+  elA.innerHTML=ABAS.map(function(x){var n=x[0]==='Bonus'?AUG.o.length:AUG.s.filter(function(a){return a.cat===x[0]}).length;return '<button data-a="'+x[0]+'" class="'+(x[0]===aba?'on':'')+'">'+x[1]+'<small>('+n+')</small></button>'}).join('');
+  elDica.textContent=DICA[aba];
+}
+function desenhaLista(){
+  var html='';
+  if(aba==='Bonus'){
+    AUG.o.forEach(function(o,i){var st=STAT[o.stat]||[o.stat,'?'];html+='<div class="row" data-o="'+i+'"><span class="stat">'+st[1]+'</span><span class="rn">'+esc(st[0])+'</span><span class="rq">Life Stone '+o.ls[0][0]+' a '+o.ls[o.ls.length-1][0]+'</span></div>'});
+  } else {
+    AUG.s.filter(function(a){return a.cat===aba}).sort(function(a,b){return nome(a.n).localeCompare(nome(b.n))}).forEach(function(a){
+      html+='<div class="row" data-s="'+a.sid+'">'+icone(a.sid)+'<span class="rn">'+esc(nome(a.n))+'</span><span class="rq">'+a.lv.length+' nív. · '+cores(a).map(function(c){return '<span class="cor '+c+'">'+(COR[c]||c)+'</span>'}).join(' ')+'</span></div>';
+    });
+  }
+  elL.innerHTML=html; elL.scrollTop=0;
+  elD.innerHTML='<div class="vazio">Clique num item da lista para ver os detalhes.</div>';
+}
+function marca(attr,val){document.querySelectorAll('.row').forEach(function(r){r.classList.toggle('sel',r.dataset[attr]==''+val)})}
+function mostrarSkill(sid){
+  var a=AUG.s.filter(function(x){return x.sid==sid})[0]; if(!a) return; marca('s',sid);
+  var rows=a.lv.map(function(l){return '<tr><td>'+l[0]+'</td><td><b>'+l[1]+'</b></td><td><span class="cor '+l[2]+'">'+(COR[l[2]]||l[2])+'</span></td></tr>'}).join('');
+  var catTxt={Ativa:'Skill ativa',Passiva:'Skill passiva',Chance:'Skill de chance'}[a.cat]||a.cat;
+  elD.innerHTML='<div class="dtop">'+icone(a.sid,true)+'<h2>'+esc(nome(a.n))+'</h2></div>'+
+    '<div class="meta"><span>'+catTxt+'</span><span>Skill ID '+a.sid+'</span><span>'+a.lv.length+' níveis</span></div>'+
+    '<div class="desc">'+esc(a.d)+'</div>'+
+    '<div class="tbl"><table><tr><th>Nível</th><th>Código do augmento</th><th>Cor</th></tr>'+rows+'</table></div>';
+  if(window.innerWidth<=860) elD.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function mostrarBonus(i){
+  var o=AUG.o[i]; if(!o) return; marca('o',i); var st=STAT[o.stat]||[o.stat,'?'];
+  var rows=o.ls.map(function(l){return '<tr><td>Life Stone '+l[0]+'</td><td>+'+l[1]+'</td><td>+'+l[2]+'</td></tr>'}).join('');
+  elD.innerHTML='<div class="dtop"><span class="stat" style="width:52px;height:52px;font-size:1rem">'+st[1]+'</span><h2>'+esc(st[0])+'</h2></div>'+
+    '<div class="desc">Exemplo no jogo: '+esc(o.ex)+'</div>'+
+    '<div class="tbl"><table><tr><th>Nível da Life Stone</th><th>Mínimo</th><th>Máximo</th></tr>'+rows+'</table></div>';
+  if(window.innerWidth<=860) elD.scrollIntoView({behavior:'smooth',block:'start'});
+}
+elA.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;aba=b.dataset.a;desenhaAbas();desenhaLista()});
+elL.addEventListener('click',function(e){var r=e.target.closest('.row');if(!r)return;if(r.dataset.o!=null)mostrarBonus(+r.dataset.o);else mostrarSkill(+r.dataset.s)});
+Promise.all([fetch('augmentos.json').then(function(r){return r.json()}),fetch('skills.json').then(function(r){return r.json()})]).then(function(res){
+  AUG=res[0]; res[1].forEach(function(s){SK[s.id]=s});
+  desenhaAbas(); desenhaLista();
+}).catch(function(){elL.innerHTML='<div class="vazio">Não consegui carregar os dados.</div>'});
+</script>
+</body>
+</html>

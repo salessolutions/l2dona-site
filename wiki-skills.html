@@ -62,6 +62,9 @@ nav.topo ul a{color:#ccd}nav.topo ul a:hover{color:var(--ouro);text-decoration:n
 .row:hover{background:rgba(232,194,106,.07)}
 .row.sel{background:rgba(232,194,106,.14)}
 .row .lvl{font-family:Cinzel;font-size:.74rem;color:#9aa3b8;min-width:66px}
+.ic{width:32px;height:32px;border:1px solid #4a3a18;border-radius:4px;background:#0a0c12;flex:none;box-shadow:0 0 6px rgba(0,0,0,.6)}
+.ic.big{width:52px;height:52px;border-color:var(--ouro2);box-shadow:0 0 12px rgba(232,194,106,.25)}
+.dtop{display:flex;align-items:center;gap:14px}
 .row .rn{color:#eef;font-weight:700;flex:1}
 .rt{font-size:.7rem;color:#1a1206;background:linear-gradient(180deg,#f5d98c,var(--ouro2));border-radius:3px;padding:1px 7px;font-family:Cinzel;white-space:nowrap}
 .rt.p{background:linear-gradient(180deg,#9ec5ff,#4a79c9)}
@@ -81,6 +84,7 @@ footer{border-top:1px solid var(--borda);padding:26px 0;text-align:center;color:
 .zap{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.5);z-index:30}
 .zap svg{width:30px;height:30px;fill:#fff}
 @media(max-width:860px){.db{grid-template-columns:1fr}.det{position:static}nav.topo ul{display:none}.tierrow{flex-direction:column;gap:4px}.tierrow .tl{padding-top:0}}
+nav.topo ul{align-items:center}.dd{position:relative}.dd>a::after{content:' ▾';font-size:.7rem}.dd .menu{display:none;position:absolute;top:100%;left:-12px;padding-top:10px;min-width:230px;z-index:40}.dd .menu div{background:#1b1612;border:1px solid #4a3a18;border-radius:8px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.6)}.dd .menu a{display:block;font-family:Lato,sans-serif;font-size:.95rem;color:#e6e0d4;padding:9px 12px;border-radius:6px;text-transform:none;letter-spacing:0}.dd .menu a:hover{background:rgba(232,194,106,.12);color:#e8c26a;text-decoration:none}.dd:hover .menu,.dd:focus-within .menu{display:block}
 </style>
 </head>
 <body>
@@ -89,7 +93,8 @@ footer{border-top:1px solid var(--borda);padding:26px 0;text-align:center;color:
   <ul>
     <li><a href="wiki.html">Guia</a></li>
     <li><a href="wiki-skills.html">Skills</a></li>
-    <li><a href="index.html#banners">Banners</a></li>
+    <li><a href="wiki-augmentos.html">Augmentos</a></li>
+    <li class="dd"><a href="wiki-ferramentas.html">Ferramentas</a><div class="menu"><div><a href="wiki-ferramentas.html#stats">Calculadora de Stats</a><a href="wiki-ferramentas.html#shots">Calculadora de Shots</a><a href="wiki-ferramentas.html#exp">Calculadora de Experiência</a></div></div></li>
     <li><a href="index.html#precos">Preços</a></li>
   </ul>
   <a class="btn" style="padding:8px 16px;margin-left:auto" href="index.html#precos">Teste grátis</a>
@@ -143,6 +148,7 @@ var elR=document.getElementById('racas'), elC=document.getElementById('classes')
 function esc(s){return (s==null?'':''+s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function nomeRaca(r){return RNOME[r]||r}
 function cadeia(c){var a=[],g=0;while(c&&g<6){a.unshift(c);c=(c.pai>=0&&c.pai!==c.id)?CL[c.pai]:null;g++}return a}
+function icone(s,big){var ok=s&&s.ic&&s.ic.indexOf('.')<0;return ok?'<img class="ic'+(big?' big':'')+'" src="icons/'+s.ic.toLowerCase()+'.png" alt="" loading="lazy">':'<span class="ic'+(big?' big':'')+'"></span>'}
 function lvTxt(e){if(!e[3])return '—';return e[3]===e[4]?'Nv '+e[3]:'Nv '+e[3]+'–'+e[4]}
 function desenhaRacas(){
   elR.innerHTML=RACAS.map(function(r){return '<button data-r="'+r+'" class="'+(r===raca?'on':'')+'">'+esc(nomeRaca(r))+'</button>'}).join('');
@@ -166,7 +172,7 @@ function desenhaSkills(){
     c.sk.forEach(function(e){
       var s=SK[e[0]]||{n:'Skill '+e[0],t:'Ativa'};
       total++;
-      html+='<div class="row" data-s="'+e[0]+'" data-c="'+c.id+'"><span class="lvl">'+lvTxt(e)+'</span><span class="rn">'+esc(s.n)+'</span><span class="rt '+(tipoCls[s.t]||'')+'">'+esc(s.t)+'</span></div>';
+      html+='<div class="row" data-s="'+e[0]+'" data-c="'+c.id+'">'+icone(SK[e[0]])+'<span class="lvl">'+lvTxt(e)+'</span><span class="rn">'+esc(s.n)+'</span><span class="rt '+(tipoCls[s.t]||'')+'">'+esc(s.t)+'</span></div>';
     });
   });
   elL.innerHTML=html||'<div class="vazio">Sem skills nesta classe.</div>';
@@ -188,7 +194,7 @@ function mostrarSkill(id,cid){
   rows+='<tr><td>Níveis no total</td><td>'+s.lv+'</td></tr>';
   if(s.ab) rows+='<tr><td>Efeito (buff/debuff)</td><td>'+esc(s.ab)+'</td></tr>';
   if(s.e) rows+='<tr><td>Mecânica</td><td>'+esc(s.e)+'</td></tr>';
-  elD.innerHTML='<h2>'+esc(s.n)+'</h2><div class="meta"><span>ID '+s.id+'</span><span>'+esc(s.t)+'</span><span>'+esc(s.al)+'</span></div>'+
+  elD.innerHTML='<div class="dtop">'+icone(s,true)+'<h2>'+esc(s.n)+'</h2></div><div class="meta"><span>ID '+s.id+'</span><span>'+esc(s.t)+'</span><span>'+esc(s.al)+'</span></div>'+
     (s.d?'<div class="desc">'+esc(s.d)+'</div>':'<div class="desc" style="color:#8a93a8">Sem descrição nesta base.</div>')+'<table>'+rows+'</table>';
   if(window.innerWidth<=860) elD.scrollIntoView({behavior:'smooth',block:'start'});
 }

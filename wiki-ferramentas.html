@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadoras Lineage 2 Interlude — Stats, Shots e Experiência (DonaWiki)</title>
+<meta name="description" content="Calculadoras do Lineage 2 Interlude: Stats (HP, MP, CP, P.Atk, M.Atk, velocidade por classe, nível e dye), Shots (quantos soulshots e spiritshots você gasta por hora) e Experiência (quanto XP falta para o próximo nível).">
+<link rel="canonical" href="https://l2dona.com.br/wiki-ferramentas.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://l2dona.com.br/wiki-ferramentas.html">
+<meta property="og:site_name" content="Interface Dona">
+<meta property="og:title" content="Calculadoras do Interlude — Stats, Shots e Experiência (DonaWiki)">
+<meta property="og:description" content="Calcule status da sua classe, gasto de shots e experiência que falta.">
+<meta property="og:image" content="https://l2dona.com.br/og2.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cinzel+Decorative:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ouro:#e8c26a;--ouro2:#b8862f;--fundo:#07090f;--borda:#3a2c12;--txt:#d9dbe4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(180deg,rgba(7,9,15,.9),rgba(7,9,15,.97)),url(fundo.jpg) center top/cover fixed,var(--fundo);color:var(--txt);font-family:Lato,sans-serif;line-height:1.6}
+a{color:var(--ouro);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3{font-family:Cinzel,serif;color:var(--ouro);letter-spacing:.03em}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+nav.topo{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,rgba(0,0,0,.92),rgba(0,0,0,.6));border-bottom:1px solid rgba(232,194,106,.25);backdrop-filter:blur(6px)}
+nav.topo .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.logo{font-family:'Cinzel Decorative',serif;font-size:1.35rem;color:var(--ouro);white-space:nowrap}
+.logo small{font-family:Cinzel;font-size:.62rem;color:#9aa3b8;margin-left:6px;letter-spacing:.2em}
+nav.topo ul{display:flex;gap:18px;list-style:none;font-family:Cinzel;font-size:.82rem;margin-left:auto;align-items:center}
+nav.topo ul a{color:#ccd}nav.topo ul a:hover{color:var(--ouro);text-decoration:none}
+.dd{position:relative}
+.dd>a::after{content:' ▾';font-size:.7rem}
+.dd .menu{display:none;position:absolute;top:100%;left:-12px;padding-top:10px;min-width:230px}
+.dd .menu div{background:#1b1612;border:1px solid #4a3a18;border-radius:8px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.dd .menu a{display:block;font-family:Lato;font-size:.95rem;color:#e6e0d4;padding:9px 12px;border-radius:6px}
+.dd .menu a:hover{background:rgba(232,194,106,.12);color:var(--ouro)}
+.dd:hover .menu,.dd:focus-within .menu{display:block}
+.btn{display:inline-block;font-family:Cinzel;font-weight:800;letter-spacing:.05em;padding:10px 20px;border-radius:5px;border:1px solid #d4ab55;background:radial-gradient(ellipse 120% 100% at 50% 0%,#e2b459,#a06d22 30%,#5a3a10 66%,#1e1306);color:#fff7dc;text-shadow:0 1px 3px #000;box-shadow:0 0 14px rgba(232,194,106,.3);cursor:pointer;transition:.2s}
+.btn:hover{filter:drop-shadow(0 0 12px rgba(232,194,106,.6));text-decoration:none;transform:translateY(-1px)}
+.btn-zap{border-color:#3be37f;background:radial-gradient(ellipse 120% 100% at 50% 0%,#5df59b,#25d366 40%,#128c4a 80%);color:#fff}
+.head{text-align:center;padding:34px 0 12px}
+.head h1{font-size:1.9rem;text-shadow:0 0 22px rgba(232,194,106,.35)}
+.head p{color:#aab2c5;max-width:760px;margin:10px auto 0}
+.crumb{font-family:Cinzel;font-size:.8rem;color:#8a93a8;margin-bottom:6px}
+.abas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.abas a{font-family:Cinzel;font-weight:600;font-size:.95rem;padding:11px 18px;border-radius:8px;border:1px solid var(--borda);background:linear-gradient(180deg,#121829,#0b0f1a);color:#cfd3de}
+.abas a.on{border-color:var(--ouro);color:var(--ouro);background:linear-gradient(180deg,rgba(232,194,106,.18),rgba(232,194,106,.05));text-decoration:none}
+.calc{display:none;border:1px solid var(--borda);border-radius:12px;background:linear-gradient(180deg,rgba(16,22,38,.75),rgba(10,13,22,.88));padding:22px 24px;margin-bottom:22px}
+.calc.on{display:block}
+.calc h2{font-size:1.4rem;margin-bottom:4px}
+.calc .sub{color:#8a93a8;font-size:.9rem;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1.25fr;gap:22px;align-items:start}
+.campos{display:grid;gap:12px}
+.campo label{display:block;font-family:Cinzel;font-size:.78rem;color:var(--ouro);margin-bottom:4px;letter-spacing:.05em}
+.campo select,.campo input{width:100%;background:#0b0f1a;border:1px solid #3a3320;color:#fff;padding:10px 12px;font-size:1rem;border-radius:6px;outline:none;font-family:Lato}
+.campo select:focus,.campo input:focus{border-color:var(--ouro)}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dyes{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.dyes div{text-align:center}
+.dyes span{display:block;font-family:Cinzel;font-size:.72rem;color:#cfd3de}
+.dyes input{text-align:center;padding:8px 4px}
+.res{border:1px solid #4a3a18;border-radius:10px;background:rgba(0,0,0,.28);padding:14px 16px}
+.res table{width:100%;border-collapse:collapse;font-size:.95rem}
+.res td{padding:7px 8px;border-bottom:1px solid rgba(58,44,18,.6)}
+.res td:first-child{color:#cfd3de}
+.res td:last-child{text-align:right;font-weight:700;color:#fff}
+.res .gr td{color:var(--ouro);font-family:Cinzel;font-size:.8rem;border-bottom:1px solid var(--ouro2);padding-top:12px}
+.big{font-family:Cinzel;font-size:1.7rem;color:var(--ouro);text-align:center;margin:6px 0}
+.nota{border-left:3px solid var(--ouro2);background:rgba(232,194,106,.06);padding:10px 14px;border-radius:0 6px 6px 0;margin-top:14px;color:#d6c9a6;font-size:.88rem}
+.attr{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:10px}
+.attr div{border:1px solid #3a3320;border-radius:6px;text-align:center;padding:6px 2px;background:#0b0f1a}
+.attr b{display:block;font-family:Cinzel;font-size:.7rem;color:var(--ouro)}
+.attr i{font-style:normal;font-size:1.15rem;font-weight:700;color:#fff}
+.attr small{display:block;font-size:.72rem}
+.up{color:#7ee08a}.dn{color:#ff7b7b}
+.promo{background:radial-gradient(ellipse at 50% 0%,rgba(232,194,106,.16),transparent 70%),linear-gradient(180deg,rgba(26,20,8,.9),rgba(8,8,10,.92));border:1px solid var(--ouro2);border-radius:12px;padding:20px 24px;text-align:center;margin:10px 0 40px}
+.promo h3{color:var(--ouro);font-size:1.2rem;margin-bottom:6px}.promo p{color:#cdbb8a;margin-bottom:12px}
+.promo .acoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{border-top:1px solid var(--borda);padding:26px 0;text-align:center;color:#6f778a;font-size:.83rem;background:rgba(0,0,0,.4)}
+.zap{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.5);z-index:30}
+.zap svg{width:30px;height:30px;fill:#fff}
+@media(max-width:820px){.grid{grid-template-columns:1fr}nav.topo ul{display:none}.dyes,.attr{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<nav class="topo"><div class="wrap">
+  <a href="index.html" class="logo">Dona<small>WIKI</small></a>
+  <ul>
+    <li><a href="wiki.html">Guia</a></li>
+    <li><a href="wiki-skills.html">Skills</a></li>
+    <li><a href="wiki-augmentos.html">Augmentos</a></li>
+    <li class="dd"><a href="wiki-ferramentas.html">Ferramentas</a><div class="menu"><div>
+      <a href="wiki-ferramentas.html#stats">Calculadora de Stats</a>
+      <a href="wiki-ferramentas.html#shots">Calculadora de Shots</a>
+      <a href="wiki-ferramentas.html#exp">Calculadora de Experiência</a>
+    </div></div></li>
+  </ul>
+  <a class="btn" style="padding:8px 16px;margin-left:auto" href="index.html#precos">Teste grátis</a>
+</div></nav>
+
+<div class="wrap">
+<header class="head">
+  <div class="crumb"><a href="wiki.html">DonaWiki</a> › Ferramentas</div>
+  <h1>Calculadoras do Interlude</h1>
+  <p>Escolha a calculadora. Tudo calculado na hora, com os dados do jogo.</p>
+</header>
+
+<div class="abas" id="abas">
+  <a href="#stats" data-t="stats">Calculadora de Stats</a>
+  <a href="#shots" data-t="shots">Calculadora de Shots</a>
+  <a href="#exp" data-t="exp">Calculadora de Experiência</a>
+</div>
+
+<!-- STATS -->
+<section class="calc" id="c-stats">
+  <h2>Calculadora de Stats</h2>
+  <div class="sub">Escolha a classe, o nível e as dyes (tatuagens). Veja HP, MP, CP, ataque, defesa e velocidades.</div>
+  <div class="grid">
+    <div class="campos">
+      <div class="campo"><label>Classe</label><select id="sClasse"></select></div>
+      <div class="campo"><label>Nível (1 a 80)</label><input id="sNivel" type="number" min="1" max="80" value="76"></div>
+      <div class="campo"><label>Dyes (somar ou tirar de cada atributo)</label>
+        <div class="dyes">
+          <div><span>STR</span><input type="number" min="-15" max="15" value="0" data-d="STR"></div>
+          <div><span>DEX</span><input type="number" min="-15" max="15" value="0" data-d="DEX"></div>
+          <div><span>CON</span><input type="number" min="-15" max="15" value="0" data-d="CON"></div>
+          <div><span>INT</span><input type="number" min="-15" max="15" value="0" data-d="INT"></div>
+          <div><span>WIT</span><input type="number" min="-15" max="15" value="0" data-d="WIT"></div>
+          <div><span>MEN</span><input type="number" min="-15" max="15" value="0" data-d="MEN"></div>
+        </div>
+      </div>
+      <div class="nota">Valores do personagem <b>sem equipamento e sem buff</b>. Arma, armadura, jóias e buffs somam em cima disso. No Interlude, cada atributo aceita no máximo <b>+5</b> somando todas as dyes.</div>
+    </div>
+    <div class="res">
+      <div class="attr" id="sAttr"></div>
+      <table id="sRes"></table>
+    </div>
+  </div>
+</section>
+
+<!-- SHOTS -->
+<section class="calc" id="c-shots">
+  <h2>Calculadora de Shots</h2>
+  <div class="sub">Escolha sua arma e quanto tempo vai jogar. Veja quantos shots vai gastar e quanto custa.</div>
+  <div class="grid">
+    <div class="campos">
+      <div class="dois">
+        <div class="campo"><label>Grade</label><select id="hGrade"></select></div>
+        <div class="campo"><label>Tipo de shot</label><select id="hTipo">
+          <option value="ss">Soulshot</option><option value="sps">Spiritshot</option><option value="bsps">Blessed Spiritshot</option></select></div>
+      </div>
+      <div class="campo"><label>Arma</label><select id="hArma"></select></div>
+      <div class="dois">
+        <div class="campo"><label>Golpes / skills por minuto</label><input id="hMin" type="number" min="1" value="40"></div>
+        <div class="campo"><label>Horas jogando</label><input id="hHoras" type="number" min="0.1" step="0.5" value="1"></div>
+      </div>
+      <div class="dois">
+        <div class="campo"><label>Shots por golpe/skill</label><input id="hPor" type="number" min="1" value="1"></div>
+        <div class="campo"><label>Preço de 1 shot (adena)</label><input id="hPreco" type="number" min="0" value="0"></div>
+      </div>
+      <div class="nota">Os golpes por minuto já vêm calculados pela velocidade de ataque da arma (sem buff). Com Haste, Wind Walk e dances, aumente o número. O preço padrão é o da loja do NPC; mude se no seu servidor for outro.</div>
+    </div>
+    <div class="res">
+      <div class="big" id="hTotal">—</div>
+      <table id="hRes"></table>
+    </div>
+  </div>
+</section>
+
+<!-- EXP -->
+<section class="calc" id="c-exp">
+  <h2>Calculadora de Experiência</h2>
+  <div class="sub">Coloque seu nível e a % atual. Veja quanto XP falta para o nível que você quer.</div>
+  <div class="grid">
+    <div class="campos">
+      <div class="dois">
+        <div class="campo"><label>Nível atual</label><input id="eNivel" type="number" min="1" max="79" value="70"></div>
+        <div class="campo"><label>% atual</label><input id="ePct" type="number" min="0" max="99.99" step="0.01" value="0"></div>
+      </div>
+      <div class="campo"><label>Nível desejado</label><input id="eAlvo" type="number" min="2" max="80" value="76"></div>
+      <div class="dois">
+        <div class="campo"><label>XP por mob (opcional)</label><input id="eMob" type="number" min="0" value="0"></div>
+        <div class="campo"><label>XP por hora (opcional)</label><input id="eHora" type="number" min="0" value="0"></div>
+      </div>
+      <div class="nota">O XP que cada mob dá depende do servidor (rate). Olhe no chat do jogo quanto XP você ganhou e coloque aqui pra saber quantos mobs ou horas faltam.</div>
+    </div>
+    <div class="res">
+      <div class="big" id="eTotal">—</div>
+      <table id="eRes"></table>
+    </div>
+  </div>
+</section>
+
+<div class="promo">
+  <h3>Upe e farme sem dor de cabeça</h3>
+  <p>A Interface Dona deixa shots e potions ligados, dá suporte automático e mostra tudo da PT num painel só.</p>
+  <div class="acoes"><a class="btn" href="index.html#funcoes">Ver funções</a><a class="btn btn-zap zap-link" data-msg="Olá! Vim pelas calculadoras da DonaWiki e quero testar a Dona." href="#">Teste grátis</a></div>
+</div>
+</div>
+
+<footer><div class="wrap">
+  <p><a href="wiki.html">DonaWiki</a> — calculadoras do Lineage 2 Interlude · feito pela <a href="index.html">Interface Dona</a>.</p>
+  <p style="margin-top:6px">Fórmulas e dados de jogo do Interlude (base aberta da comunidade). Servidores customizados podem ter valores diferentes. Projeto independente, sem ligação com a NCSoft.</p>
+</div></footer>
+
+<a class="zap zap-link" data-msg="Olá! Vim pela DonaWiki da Interface Dona." href="#" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.1 5.2 16 5.2s10.6 4.6 10.6 10.4S21.9 26 16 26zm5.8-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.4 3.3 2.4 3.6 5.7 5c.8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a>
+
+<script>
+var ZAP='5545998149999';
+document.querySelectorAll('.zap-link').forEach(function(a){a.href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(a.dataset.msg);a.target='_blank';a.rel='noopener'});
+var D=null, $=function(id){return document.getElementById(id)};
+function fmt(n,dec){return Number(n).toLocaleString('pt-BR',{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0})}
+function num(id,def){var v=parseFloat(($(id).value||'').toString().replace(',','.'));return isNaN(v)?def:v}
+/* abas */
+function aba(t){if(['stats','shots','exp'].indexOf(t)<0)t='stats';document.querySelectorAll('.calc').forEach(function(c){c.classList.toggle('on',c.id==='c-'+t)});document.querySelectorAll('#abas a').forEach(function(a){a.classList.toggle('on',a.dataset.t===t)})}
+window.addEventListener('hashchange',function(){aba(location.hash.slice(1))});
+/* STATS */
+var RACAS=['Humano','Elfo','Elfo Negro','Orc','Anao'], RN={Anao:'Anão'}, TIER=['Inicial','1ª','2ª','3ª'];
+function bonus(st,v){var t=D.bonus[st];v=Math.max(0,Math.min(t.length-1,Math.round(v)));return t[v]}
+function calcStats(){
+  var c=D.classes.filter(function(x){return x.id==$('sClasse').value})[0]; if(!c) return;
+  var lv=Math.max(1,Math.min(80,Math.round(num('sNivel',1)))); var lm=(lv+89)/100;
+  var A={}, dy={}; document.querySelectorAll('[data-d]').forEach(function(i){dy[i.dataset.d]=Math.round(parseFloat(i.value)||0)});
+  ['STR','DEX','CON','INT','WIT','MEN'].forEach(function(k){A[k]=c[k]+(dy[k]||0)});
+  $('sAttr').innerHTML=['STR','DEX','CON','INT','WIT','MEN'].map(function(k){var d=dy[k]||0;return '<div><b>'+k+'</b><i>'+A[k]+'</i><small class="'+(d>0?'up':d<0?'dn':'')+'">'+(d?(d>0?'+':'')+d:'base')+'</small></div>'}).join('');
+  var b={};['STR','DEX','CON','INT','WIT','MEN'].forEach(function(k){b[k]=bonus(k,A[k])});
+  var i=Math.min(lv,c.hp.length)-1;
+  var r=[
+    ['g','Vida e mana'],['HP',c.hp[i]*b.CON,0],['MP',c.mp[i]*b.MEN,0],['CP',c.cp[i]*b.CON,0],
+    ['g','Ataque'],['P. Atk. (sem arma)',c.pa*b.STR*lm,0],['M. Atk. (sem arma)',c.ma*b.INT*b.INT*lm*lm,0],['Velocidade de ataque (sem arma)',c.spd*b.DEX,0],['Velocidade de cast',333*b.WIT,0],['Precisão (Accuracy)',Math.sqrt(A.DEX)*6+lv,0],['Crítico',c.crit*b.DEX*10,0],
+    ['g','Defesa e movimento'],['P. Def. (sem armadura)',c.pd*lm,0],['M. Def. (sem jóias)',c.md*b.MEN*lm,0],['Evasão',Math.sqrt(A.DEX)*6+lv,0],['Velocidade de corrida',c.run*b.DEX,0]
+  ];
+  $('sRes').innerHTML=r.map(function(x){return x[0]==='g'?'<tr class="gr"><td colspan="2">'+x[1]+'</td></tr>':'<tr><td>'+x[0]+'</td><td>'+fmt(x[1],x[2])+'</td></tr>'}).join('');
+}
+function initStats(){
+  var s=$('sClasse'), h='';
+  RACAS.forEach(function(r){var cs=D.classes.filter(function(c){return c.raca===r}).sort(function(a,b){return b.tier-a.tier||a.n.localeCompare(b.n)});if(!cs.length)return;h+='<optgroup label="'+(RN[r]||r)+'">'+cs.map(function(c){return '<option value="'+c.id+'">'+c.n+' ('+TIER[c.tier]+(c.tier?' classe':'')+')</option>'}).join('')+'</optgroup>'});
+  s.innerHTML=h; s.value='88';
+  document.querySelectorAll('#c-stats select,#c-stats input').forEach(function(e){e.addEventListener('input',calcStats)});
+  calcStats();
+}
+/* SHOTS */
+var GR=[['NONE','No Grade'],['D','D'],['C','C'],['B','B'],['A','A'],['S','S']];
+var ARMAS=[];
+function precoShot(g,t){
+  var nome={ss:'Soulshot',sps:'Spiritshot',bsps:'Blessed Spiritshot'}[t];
+  var lista=D.shots.filter(function(s){return !/^Recipe|Beginners/.test(s[1])&&((t==='bsps')===/^Blessed/.test(s[1]))&&s[1].indexOf(nome.replace('Blessed ',''))>=0});
+  var x=lista.filter(function(s){return g==='NONE'?/No Grade/.test(s[1]):s[2]===g})[0];
+  return x?x[3]:0;
+}
+function initShots(){
+  var vist={};
+  D.armas.forEach(function(a){var base=a[0].split(' - ')[0].trim();var k=base+'|'+a[1];if(vist[k])return;vist[k]=1;ARMAS.push({n:base,g:a[1],t:a[2],ss:a[3],sps:a[4],spd:a[7]})});
+  $('hGrade').innerHTML=GR.map(function(g){return '<option value="'+g[0]+'">'+g[1]+'</option>'}).join('');
+  $('hGrade').value='A';
+  $('hGrade').addEventListener('change',function(){listaArmas();defaultsShots();calcShots()});
+  $('hArma').addEventListener('change',function(){defaultsShots();calcShots()});
+  $('hTipo').addEventListener('change',function(){defaultsShots();calcShots()});
+  ['hMin','hHoras','hPor','hPreco'].forEach(function(id){$(id).addEventListener('input',calcShots)});
+  listaArmas(); defaultsShots(); calcShots();
+}
+function listaArmas(){
+  var g=$('hGrade').value;
+  $('hArma').innerHTML=ARMAS.filter(function(a){return a.g===g}).sort(function(a,b){return a.n.localeCompare(b.n)}).map(function(a,i){return '<option value="'+ARMAS.indexOf(a)+'">'+a.n+' ('+a.t.toLowerCase().replace('_',' ')+')</option>'}).join('');
+}
+function defaultsShots(){
+  var a=ARMAS[+$('hArma').value]; var t=$('hTipo').value; if(!a) return;
+  $('hPor').value=(t==='ss'?a.ss:a.sps)||1;
+  if(t==='ss'&&a.spd){$('hMin').value=Math.max(1,Math.round(a.spd*0.12))}
+  else if(t!=='ss'){$('hMin').value=12}
+  $('hPreco').value=precoShot($('hGrade').value,t);
+}
+function calcShots(){
+  var por=num('hPor',1), pm=num('hMin',1), hr=num('hHoras',1), pr=num('hPreco',0);
+  var ph=por*pm*60, tot=Math.ceil(ph*hr), custo=tot*pr;
+  var nome={ss:'Soulshots',sps:'Spiritshots',bsps:'Blessed Spiritshots'}[$('hTipo').value];
+  $('hTotal').textContent=fmt(tot)+' '+nome;
+  $('hRes').innerHTML=[['Shots por golpe/skill',fmt(por)],['Golpes/skills por minuto',fmt(pm)],['Shots por hora',fmt(ph)],['Shots em '+fmt(hr,hr%1?1:0)+' hora(s)',fmt(tot)],['Custo total',fmt(custo)+' adena'],['Caixas de 1.000 shots',fmt(Math.ceil(tot/1000))]].map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>'}).join('');
+}
+/* EXP */
+function calcExp(){
+  var lv=Math.max(1,Math.min(79,Math.round(num('eNivel',1)))), pct=Math.max(0,Math.min(99.99,num('ePct',0))), alvo=Math.max(lv+1,Math.min(80,Math.round(num('eAlvo',lv+1))));
+  var E=D.exp; var ini=E[lv-1], prox=E[lv]; var atual=ini+(prox-ini)*pct/100; var fim=E[alvo-1]; var falta=Math.max(0,fim-atual);
+  $('eTotal').textContent=fmt(falta)+' XP';
+  var rows=[['Nível '+lv+' com '+fmt(pct,2)+'%',fmt(Math.round(atual))+' XP'],['Para chegar no nível '+alvo,fmt(fim)+' XP'],['Falta',fmt(Math.round(falta))+' XP'],['Só para o próximo nível ('+(lv+1)+')',fmt(Math.round(prox-atual))+' XP']];
+  var mob=num('eMob',0), hora=num('eHora',0);
+  if(mob>0) rows.push(['Mobs que faltam',fmt(Math.ceil(falta/mob))]);
+  if(hora>0){var h=falta/hora;rows.push(['Tempo que falta',Math.floor(h)+'h '+Math.round((h%1)*60)+'min'])}
+  rows.push(['g','XP de cada nível']);
+  for(var n=lv;n<alvo&&n<80;n++){rows.push(['Nível '+n+' → '+(n+1),fmt(E[n]-E[n-1])+' XP'])}
+  $('eRes').innerHTML=rows.map(function(x){return x[0]==='g'?'<tr class="gr"><td colspan="2">'+x[1]+'</td></tr>':'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>'}).join('');
+}
+function initExp(){['eNivel','ePct','eAlvo','eMob','eHora'].forEach(function(id){$(id).addEventListener('input',calcExp)});calcExp()}
+fetch('ferramentas.json').then(function(r){return r.json()}).then(function(d){D=d;initStats();initShots();initExp();aba(location.hash.slice(1))}).catch(function(){document.querySelector('.head p').textContent='Não consegui carregar os dados das calculadoras.'});
+</script>
+</body>
+</html>

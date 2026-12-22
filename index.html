@@ -3,240 +3,398 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Interface Dona — Interface inteligente para Lineage Interlude</title>
-<meta name="description" content="Interface Dona: Res Kill, Next Target, Assist/MA, Anti-agressão, Suporte mágico, círculo da PT e muito mais.">
+<title>Interface Dona — A interface mais completa do Interlude</title>
+<meta name="description" content="Next Target, Assist/MA, Res Kill, Suporte/BP automático, Monster Kill, Foco Clan, skins e muito mais. Ative no seu PC e jogue.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://l2dona.com.br/">
 <meta property="og:site_name" content="Interface Dona">
-<meta property="og:title" content="Interface Dona — Interface inteligente para Lineage Interlude">
-<meta property="og:description" content="Res Kill, Next Target, Assist/MA, Anti-agressão, Suporte mágico, círculo da PT e muito mais.">
-<meta property="og:image" content="https://l2dona.com.br/og2.jpg">
-<meta property="og:image:secure_url" content="https://l2dona.com.br/og2.jpg">
+<meta property="og:title" content="Interface Dona — A interface mais completa do Interlude">
+<meta property="og:description" content="Next Target, Assist/MA, BP automático, Monster Kill, Foco Clan, skins e muito mais.">
+<meta property="og:image" content="https://l2dona.com.br/og3.jpg">
+<meta property="og:image:secure_url" content="https://l2dona.com.br/og3.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://l2dona.com.br/og2.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cinzel+Decorative:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--ouro:#e8c26a;--ouro2:#b8862f;--fundo:#07090f;--card:#0f1422;--borda:#3a2c12;--azul:#4aa3ff;--txt:#d9dbe4}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:linear-gradient(180deg,rgba(7,9,15,.55) 0%,rgba(7,9,15,.82) 45%,rgba(7,9,15,.93) 100%),url(fundo.jpg) center top/cover fixed,var(--fundo);color:var(--txt);font-family:Lato,sans-serif;line-height:1.6}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:Cinzel,serif;color:var(--ouro);letter-spacing:.04em}
-h2{font-size:2rem;text-align:center;margin-bottom:.4rem;text-shadow:0 0 18px rgba(232,194,106,.35)}
-.sub{text-align:center;color:#9aa3b8;margin-bottom:2.2rem}
-.orn{display:block;width:220px;height:2px;margin:.6rem auto 1.4rem;background:linear-gradient(90deg,transparent,var(--ouro),transparent)}
-nav{position:sticky;top:0;z-index:9;background:rgba(7,9,15,.88);backdrop-filter:blur(6px);border-bottom:1px solid var(--borda)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-family:'Cinzel Decorative',serif;font-size:1.5rem;color:var(--ouro)}
-.logo small{font-family:Cinzel;font-size:.7rem;color:#9aa3b8;margin-left:6px}
-nav ul{display:flex;gap:22px;list-style:none;font-family:Cinzel;font-size:.85rem}
-nav ul a:hover{color:var(--ouro)}
-.btn{display:inline-block;font-family:Cinzel;font-weight:800;letter-spacing:.06em;padding:14px 28px;border-radius:6px;border:1px solid var(--ouro);transition:.2s;cursor:pointer}
-.btn-ouro{background:linear-gradient(180deg,#f5d98c,var(--ouro2));color:#1a1206;box-shadow:0 0 22px rgba(232,194,106,.35)}
-.btn-ouro:hover{transform:translateY(-2px);box-shadow:0 0 32px rgba(232,194,106,.6)}
-.btn-vazio{color:var(--ouro);background:rgba(232,194,106,.06)}
-.btn-vazio:hover{background:rgba(232,194,106,.15)}
-.hero{text-align:center;padding:40px 0 30px}
-.hero img{width:100%;max-width:900px;filter:drop-shadow(0 0 40px rgba(74,163,255,.35))}
-.hero p.tag{font-family:Cinzel;font-size:1.3rem;color:#fff;margin:14px 0 24px}
-.hero .acoes{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-section{padding:70px 0}section:nth-of-type(even){background:linear-gradient(180deg,rgba(7,9,15,.85),rgba(12,18,34,.6),rgba(7,9,15,.85))}.card{backdrop-filter:blur(3px)}@media(max-width:900px){body{background-attachment:scroll}}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{background:linear-gradient(180deg,rgba(18,26,44,.88),rgba(15,20,34,.92));border:1px solid var(--borda);border-radius:10px;padding:22px;position:relative}
-.card:before{content:"";position:absolute;inset:4px;border:1px solid rgba(232,194,106,.12);border-radius:7px;pointer-events:none}
-.card .ic{font-size:1.8rem;margin-bottom:6px}
-.card h3{font-size:1.05rem;margin-bottom:6px}
-.card p{font-size:.93rem;color:#aab2c5}
-.print{display:block;margin:0 auto;max-width:100%;border:2px solid var(--ouro2);border-radius:8px;box-shadow:0 0 50px rgba(0,0,0,.8),0 0 30px rgba(232,194,106,.2)}
-.passos{counter-reset:p;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.passo{counter-increment:p;text-align:center}
-.passo:before{content:counter(p);display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin:0 auto 10px;border-radius:50%;border:2px solid var(--ouro);font-family:Cinzel;font-size:1.4rem;color:var(--ouro);background:#120e05}
-.planos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;max-width:1120px;margin:0 auto}
-.plano{text-align:center;padding:32px 24px}
-.plano .preco{font-family:Cinzel;font-size:2rem;color:#fff;margin:10px 0}
-.plano ul{list-style:none;margin:14px 0 22px;color:#aab2c5}
-.plano li{padding:4px 0}
-.plano.destaque{border-color:var(--ouro);box-shadow:0 0 30px rgba(232,194,106,.25)}
-details{background:var(--card);border:1px solid var(--borda);border-radius:8px;padding:16px 20px;margin-bottom:10px;max-width:800px;margin-left:auto;margin-right:auto}
-summary{cursor:pointer;font-family:Cinzel;color:var(--ouro)}
-details p{margin-top:10px;color:#aab2c5}
-footer{border-top:1px solid var(--borda);padding:30px 0;text-align:center;color:#6f778a;font-size:.85rem}
-.zap{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.5);z-index:10}
-.zap svg{width:32px;height:32px;fill:#fff}
-@media(max-width:700px){nav ul{display:none}h2{font-size:1.5rem}}
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:90px 0 60px;overflow:hidden;background:linear-gradient(180deg,rgba(7,9,15,.15) 0%,rgba(7,9,15,.35) 55%,var(--fundo) 100%),url(fundo.jpg) center/cover no-repeat}
-.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.75) 100%);pointer-events:none}
-#brasas{position:absolute;inset:0;z-index:1;pointer-events:none}
-.hero .wrap{position:relative;z-index:2}
-.hero img{width:100%;max-width:820px;filter:drop-shadow(0 0 40px rgba(74,163,255,.45));animation:flut 6s ease-in-out infinite}
-@keyframes flut{50%{transform:translateY(-10px)}}
-.hero p.tag{font-family:Cinzel;font-size:1.5rem;color:#fff;margin:10px 0 26px;text-shadow:0 2px 12px #000}
-.selo{display:inline-block;font-family:Cinzel;font-size:.8rem;letter-spacing:.3em;color:var(--ouro);border:1px solid var(--ouro2);padding:6px 16px;margin-bottom:14px;background:rgba(0,0,0,.5)}
-.btn-ouro{animation:brilho 2.4s ease-in-out infinite}
-@keyframes brilho{50%{box-shadow:0 0 38px rgba(232,194,106,.75)}}
-.seta{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;color:var(--ouro);font-size:1.6rem;animation:flut 2s infinite}
-.faixa{display:flex;justify-content:center;gap:0;flex-wrap:wrap;margin-top:-40px;position:relative;z-index:3}
-.faixa div{background:linear-gradient(180deg,#1a1408,#0c0a05);border:1px solid var(--ouro2);padding:18px 34px;text-align:center;min-width:200px}
-.faixa b{display:block;font-family:Cinzel;font-size:1.6rem;color:var(--ouro)}
-.faixa span{font-size:.8rem;letter-spacing:.15em;color:#9aa3b8;text-transform:uppercase}
-nav{background:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,.4));border-bottom:1px solid rgba(232,194,106,.25)}
-.card{transition:.25s}.card:hover{transform:translateY(-6px);border-color:var(--ouro);box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 20px rgba(232,194,106,.2)}
-.card .ic{width:58px;height:58px;margin-bottom:12px;filter:drop-shadow(0 0 8px rgba(232,194,106,.35))}/* estilo do painel da Dona */
-.btn{border:solid transparent;border-width:14px 20px;border-image:url(btn_escuro.png) 28 40 fill stretch;border-image-slice:28 40;border-radius:0;padding:4px 14px;background:linear-gradient(180deg,#26262c,#0b0b0e);background-clip:padding-box;color:#f1e3b8;box-shadow:none;animation:none}
-.btn-ouro{border-image-source:url(btn_ouro.png);background:linear-gradient(180deg,#6b4512,#3a2306 60%,#24160a);background-clip:padding-box;color:#fff3cf;text-shadow:0 1px 3px #000;filter:drop-shadow(0 0 10px rgba(232,194,106,.35))}
-.btn-ouro:hover,.btn-vazio:hover{transform:translateY(-2px);filter:drop-shadow(0 0 16px rgba(232,194,106,.65))}
-.btn-vazio{background:linear-gradient(180deg,#26262c,#0b0b0e);background-clip:padding-box}
-.painel{position:relative;background:linear-gradient(180deg,rgba(10,8,4,.94),rgba(2,2,2,.96));border:1px solid #c9a14a;outline:1px solid #5a4213;outline-offset:4px;box-shadow:0 0 0 6px rgba(0,0,0,.6),0 0 22px rgba(232,194,106,.18),inset 0 0 25px rgba(232,194,106,.08)}
-.painel:after{content:"";position:absolute;left:50%;top:-7px;width:12px;height:12px;transform:translateX(-50%) rotate(45deg);background:linear-gradient(135deg,#fff1c4,#e8c26a 45%,#8a5d17);border:1px solid #3a2608;box-shadow:0 0 8px rgba(255,210,120,.7);pointer-events:none}
-.card{border-radius:2px}
-.card:before{border-color:rgba(232,194,106,.2);border-radius:0}
-.faixa{gap:22px;margin-top:50px;margin-bottom:10px}
-.faixa div{min-width:190px;padding:24px 26px 18px}
-details{border-radius:2px;margin-bottom:30px!important}.grid{row-gap:34px;padding-top:14px}.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:34px;padding-top:14px}.galeria figure{padding:12px;text-align:center}.galeria img{width:100%;height:340px;object-fit:contain;background:#000;cursor:zoom-in}.galeria figcaption{font-family:Cinzel;color:var(--ouro);margin-top:10px}#zoom{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:20;cursor:zoom-out}#zoom img{max-width:94vw;max-height:94vh;border:2px solid var(--ouro2)}.mock{position:relative;max-width:640px;margin:10px auto 0;filter:drop-shadow(0 0 30px rgba(232,194,106,.25))}.mock>img{width:100%;display:block}.mock .abas{position:absolute;left:6.3%;top:15%;width:14.2%;display:flex;flex-direction:column;gap:6px}.mock .abas span{font-family:Cinzel;font-size:clamp(8px,1.5vw,12px);color:#cdbb8a;padding:6px 4px;border:1px solid #3d2e10;background:linear-gradient(180deg,#1b150a,#080604);text-align:center}.mock .abas span.on{color:#fff3cf;border-color:#c9a14a;box-shadow:0 0 8px rgba(232,194,106,.4)}.mock .conteudo{position:absolute;left:24%;top:15%;width:67%;height:64%;display:flex;flex-direction:column;justify-content:space-between}.mock h4{font-family:Cinzel;color:var(--ouro);font-size:clamp(11px,2vw,17px);border-bottom:1px solid #5a4213;padding-bottom:4px}.mock .lin{display:flex;align-items:center;gap:10px;padding:3px 6px;border:1px solid #2a200c;background:rgba(255,255,255,.02)}.mock .lin img{width:clamp(22px,5vw,40px);height:auto}.mock .lin b{flex:1;font-family:Cinzel;color:#efe2bd;font-size:clamp(9px,1.8vw,15px)}.mock .lin i{font-style:normal;font-family:Cinzel;font-size:clamp(8px,1.4vw,12px);color:#8a8a8a;border:1px solid #444;padding:2px 8px}.mock .lin i.ok{color:#9fe870;border-color:#4f7a2c;box-shadow:0 0 6px rgba(120,220,80,.3)}.mock .abas span{cursor:pointer}.mock .abas span:hover{color:#fff}.mock .lin u{text-decoration:none;width:clamp(18px,3.4vw,28px);height:clamp(18px,3.4vw,28px);display:flex;align-items:center;justify-content:center;border:1px solid #6b5420;background:#0c0904;color:#e8c26a;font-size:clamp(9px,1.6vw,14px)}.mock .lin s{text-decoration:none;font-size:clamp(8px,1.4vw,12px);color:#e8dcc0;border:1px solid #444;background:#111;padding:2px 8px;min-width:22%;text-align:right}.mock .cores em{width:clamp(14px,2.6vw,22px);height:clamp(14px,2.6vw,22px);border-radius:50%;border:2px solid #222;box-shadow:0 0 6px currentColor}.topicos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:34px 22px;padding-top:14px}.topicos h3{font-size:1.1rem;margin-bottom:8px}.mock .conteudo[hidden]{display:none}@media(min-width:1500px){.wrap{max-width:1480px}body{font-size:17px}h2{font-size:2.6rem}.hero img{max-width:1150px}.hero p.tag{font-size:1.9rem}.btn{font-size:1.1rem}.mock{max-width:860px}.grid{grid-template-columns:repeat(4,1fr)}.topicos{grid-template-columns:repeat(4,1fr)}.faixa div{min-width:260px}.faixa b{font-size:2rem}nav .wrap{height:76px}.logo{font-size:1.9rem}nav ul{font-size:1rem;gap:30px}}.btn.btn-zap{background:linear-gradient(180deg,#3be37f,#1fae5a 55%,#128c4a);background-clip:padding-box;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);filter:drop-shadow(0 0 10px rgba(37,211,102,.45))}.btn.btn-zap:hover{filter:drop-shadow(0 0 18px rgba(37,211,102,.75))}.btn,.btn-vazio,.btn-ouro{border:1px solid #d4ab55;border-image:none;border-radius:4px;padding:14px 30px;background-clip:border-box;background:radial-gradient(ellipse 120% 90% at 50% 0%,#4a4a52 0%,#1c1c22 50%,#08080a 100%);box-shadow:inset 0 0 0 2px #0b0804,inset 0 0 0 3px rgba(232,194,106,.45),inset 0 10px 18px rgba(255,255,255,.06),0 0 12px rgba(232,194,106,.25)}.btn-ouro{background:radial-gradient(ellipse 120% 100% at 50% 0%,#e2b459 0%,#a06d22 28%,#5a3a10 62%,#1e1306 100%);color:#fff7dc;text-shadow:0 1px 4px #000}.btn.btn-zap{background:radial-gradient(ellipse 120% 100% at 50% 0%,#5df59b 0%,#25d366 35%,#128c4a 75%,#0a5a2f 100%)}.loja{max-width:900px;margin:20px auto 0;padding:18px}.loja-topo{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid #5a4213;padding-bottom:12px}.loja-topo>b{font-family:Cinzel;color:var(--ouro);font-size:1.3rem}.loja-abas{display:flex;gap:6px}.loja-abas span{font-family:Cinzel;font-size:.85rem;padding:5px 14px;border:1px solid #3d2e10;background:#0d0a05;color:#cdbb8a}.loja-abas span.on{border-color:#c9a14a;color:#fff3cf;box-shadow:0 0 8px rgba(232,194,106,.4)}.busca{margin-left:auto;border:1px solid #444;background:#0b0b0b;color:#777;padding:5px 12px;font-size:.85rem;min-width:180px}.loja-grade{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:16px 0}.slot{border:1px solid #3a2c12;background:radial-gradient(ellipse at 50% 30%,#1d1709,#050403);text-align:center;padding:10px 4px 8px;transition:.2s;cursor:pointer}.slot:hover{border-color:#c9a14a;transform:translateY(-3px)}.slot.sel{border-color:#ffd77a;box-shadow:0 0 14px rgba(232,194,106,.55),inset 0 0 12px rgba(232,194,106,.2)}.slot svg{width:60%;height:auto;filter:drop-shadow(0 0 6px rgba(0,0,0,.9))}.slot span{display:block;font-family:Cinzel;font-size:.72rem;color:#e8dcc0;margin-top:4px}.loja-pe{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #5a4213;padding-top:12px;color:#aab2c5}.loja-pe b{color:var(--ouro);font-family:Cinzel}@media(max-width:700px){.loja-grade{grid-template-columns:repeat(3,1fr)}}.loja-corpo{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:16px;align-items:stretch}.loja-corpo .loja-grade{grid-template-columns:repeat(4,1fr)}.palco{position:relative;margin:16px 0;border:1px solid #c9a14a;background:radial-gradient(ellipse at 50% 85%,rgba(232,194,106,.28),transparent 55%),radial-gradient(ellipse at 50% 30%,#1a1408,#030302);display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:360px;box-shadow:inset 0 0 30px rgba(0,0,0,.9)}.palco img{max-width:100%;max-height:420px;object-fit:contain;position:relative;z-index:1}.palco svg{width:45%;position:relative;z-index:1;filter:drop-shadow(0 0 14px rgba(232,194,106,.35))}.palco-nome{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-family:Cinzel;color:var(--ouro);font-size:1.2rem;text-shadow:0 2px 6px #000;z-index:2}.luz{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 55%,rgba(255,226,150,.95),rgba(255,190,80,.4) 30%,transparent 60%)}.palco.troca .luz{animation:none}.palco.troca img{animation:fade .45s ease-out}@keyframes fade{0%{opacity:.25}100%{opacity:1}}@keyframes flash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}@keyframes entra{0%{transform:scale(.92);filter:brightness(2.5)}100%{transform:scale(1);filter:none}}@media(max-width:700px){.loja-corpo{grid-template-columns:1fr}.loja-corpo .loja-grade{grid-template-columns:repeat(3,1fr)}}.loja-grade{max-height:520px;overflow-y:auto;padding-right:6px}.slot img{width:100%;height:110px;object-fit:cover;object-position:50% 20%;display:block;border-bottom:1px solid #3a2c12}.slot{padding:0 0 6px}.palco img{max-height:520px}.palco{min-height:520px}.loja-grade::-webkit-scrollbar{width:8px}.loja-grade::-webkit-scrollbar-thumb{background:#5a4213}.palco img{width:auto;height:520px;aspect-ratio:270/550;object-fit:cover;object-position:50% 100%;max-height:none}</style>
-<style>nav .nav-wiki{position:relative;color:#1a1006 !important;font-weight:800;padding:7px 14px;border-radius:6px;border:1px solid #f3d27a;background:linear-gradient(180deg,#ffe08a,#e2b459 45%,#a06d22);box-shadow:0 0 14px rgba(232,194,106,.65);text-shadow:none;animation:wikiGlow 2.2s ease-in-out infinite}nav .nav-wiki:hover{color:#000 !important;filter:brightness(1.12);text-decoration:none}nav .nav-wiki em{position:absolute;top:-9px;right:-10px;font-style:normal;font-family:Lato,sans-serif;font-size:.58rem;font-weight:800;letter-spacing:.05em;background:#e02424;color:#fff;padding:1px 5px;border-radius:8px;box-shadow:0 0 8px rgba(224,36,36,.7)}@keyframes wikiGlow{0%,100%{box-shadow:0 0 10px rgba(232,194,106,.45)}50%{box-shadow:0 0 22px rgba(255,214,120,.95)}}</style>
-<style>.btn-custom{border-color:#ff9a6a !important;background:radial-gradient(ellipse 120% 100% at 50% 0%,#ff8a5c,#c0392b 38%,#6e1410 75%,#2a0604) !important;color:#fff4e6 !important;box-shadow:0 0 18px rgba(255,110,70,.55) !important;animation:custGlow 2.4s ease-in-out infinite}@keyframes custGlow{0%,100%{box-shadow:0 0 12px rgba(255,110,70,.45)}50%{box-shadow:0 0 26px rgba(255,140,90,.95)}}</style>
+<meta name="twitter:image" content="https://l2dona.com.br/og3.jpg">
+<meta name="theme-color" content="#0b0614">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"><link rel="apple-touch-icon" href="favicon-180.png">
+<link rel="preload" as="image" href="hero_elfa.png">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0614;--bg2:#120a20;--ouro:#e3bd6d;--ouro2:#b88a3e;--ouro3:#fff0c9;--roxo:#8b5cf6;--roxo2:#5b2fb3;--txt:#e9e4f2;--mut:#a59cb8;--vidro:rgba(255,255,255,.045);--linha:rgba(227,189,109,.28);--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.serif{font-family:Cinzel,serif}
+.ouro{background:linear-gradient(180deg,#fff3cf 0%,#f0cd80 35%,#c9963f 70%,#9b6a26 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-family:Cinzel,serif;font-weight:600;font-size:clamp(1.8rem,3.6vw,2.7rem);line-height:1.15;text-align:center;letter-spacing:.02em}
+.kick{display:block;text-align:center;font-size:.75rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--roxo);margin-bottom:12px}
+.sub{text-align:center;color:var(--mut);max-width:640px;margin:14px auto 46px;font-size:1.05rem}
+section{padding:110px 0;position:relative}
+.vidro{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--linha);border-radius:var(--r);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 20px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)}
+/* botoes pill (igual ao painel) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:1rem;padding:15px 32px;border-radius:999px;border:1px solid rgba(227,189,109,.7);transition:.25s;cursor:pointer;white-space:nowrap}
+.btn-ouro{background:linear-gradient(180deg,#f7dc98 0%,#e0b25e 45%,#b8853a 100%);color:#2a1806;box-shadow:0 10px 30px rgba(227,189,109,.28),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn-ouro:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(227,189,109,.45),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn-roxo{background:linear-gradient(180deg,rgba(139,92,246,.35),rgba(60,25,110,.55));color:#fff;border-color:rgba(227,189,109,.55)}
+.btn-roxo:hover{transform:translateY(-2px);background:linear-gradient(180deg,rgba(139,92,246,.55),rgba(60,25,110,.7))}
+.btn-zap{background:linear-gradient(180deg,#46e489,#1fae5a);border-color:#7ff0b0;color:#06240f}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s}
+nav.cheio{background:rgba(11,6,20,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(227,189,109,.15)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.marca{display:flex;flex-direction:column;line-height:1}
+.marca b{font-family:Cinzel,serif;font-size:1.55rem;font-weight:600;letter-spacing:.06em}
+.marca small{font-size:.55rem;letter-spacing:.55em;color:#d8d0e6;margin-top:3px}
+nav ul{display:flex;gap:26px;list-style:none;font-size:.9rem;color:#cfc7de}
+nav ul a{transition:.2s}nav ul a:hover{color:var(--ouro)}
+nav .wiki{color:var(--ouro)}
+nav .btn{padding:10px 22px;font-size:.9rem}
+@media(max-width:980px){nav ul{display:none}}
+/* hero */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;padding:110px 0 70px;isolation:isolate}
+.hero .camada{position:absolute;inset:-30px;will-change:transform}
+.hero .fundo{background:url(hero_fundo.jpg) center/cover no-repeat;z-index:-4}
+.hero .fundo:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 30% 55%,rgba(139,92,246,.22),transparent 70%),linear-gradient(180deg,rgba(11,6,20,.2) 0%,rgba(11,6,20,0) 60%,var(--bg) 100%)}
+#estrelas{position:absolute;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none}
+.hero .elfa{position:absolute;left:max(0px,calc(50% - 720px));bottom:0;height:min(92vh,880px);z-index:-2;will-change:transform;filter:drop-shadow(0 0 60px rgba(139,92,246,.35));animation:surge 1.6s cubic-bezier(.2,.8,.2,1) both}
+.hero .elfa img{height:100%;width:auto;display:block;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 9%,#000 26%),linear-gradient(0deg,transparent 0,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 9%,#000 26%),linear-gradient(0deg,transparent 0,#000 14%);mask-composite:intersect}
+.orbe{position:absolute;width:15%;aspect-ratio:1;left:78%;top:51%;border-radius:50%;background:radial-gradient(circle,#fff 0%,#e3d0ff 12%,#a875ff 30%,rgba(139,92,246,.35) 55%,transparent 72%);filter:blur(2px);mix-blend-mode:screen;animation:pulsa 3.2s ease-in-out infinite}
+@keyframes pulsa{50%{transform:scale(1.18);opacity:.75}}
+@keyframes surge{from{opacity:0;transform:translateX(-50px)}to{opacity:1;transform:none}}
+.hero .conteudo{position:relative;z-index:2;margin-left:auto;width:min(620px,100%);text-align:center}
+.selo{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#e6dcf7;padding:8px 18px;border-radius:999px;border:1px solid rgba(227,189,109,.35);background:rgba(139,92,246,.14);animation:sobe 1s .2s both}
+.selo i{width:8px;height:8px;border-radius:50%;background:#46e489;box-shadow:0 0 10px #46e489;animation:pisca 1.6s infinite}
+@keyframes pisca{50%{opacity:.3}}
+.titulo{margin:22px 0 6px;position:relative}
+.titulo .dona{font-family:Cinzel,serif;font-weight:600;font-size:clamp(4.2rem,12vw,9.5rem);line-height:.9;letter-spacing:.04em;display:inline-block;position:relative;background:linear-gradient(180deg,#fff6d9 0%,#f2d28a 30%,#cf9d47 62%,#8f5f20 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px rgba(227,189,109,.25));animation:sobe 1.1s .35s both}
+.titulo .dona:after{content:"DONA";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.95) 50%,transparent 65%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilho 4.5s 1.6s ease-in-out infinite}
+@keyframes brilho{0%{background-position:150% 0}35%,100%{background-position:-60% 0}}
+.titulo .inter{display:block;font-weight:300;font-size:clamp(.9rem,2.2vw,1.35rem);letter-spacing:.85em;margin-right:-.85em;color:#efe9f7;animation:sobe 1.1s .55s both}
+@keyframes sobe{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.frase{font-size:clamp(1.1rem,2.3vw,1.45rem);color:#fff;margin:26px 0 8px;font-weight:500;min-height:1.6em}
+.frase span{border-right:2px solid var(--ouro);padding-right:4px;animation:cursor .8s steps(1) infinite}
+@keyframes cursor{50%{border-color:transparent}}
+.hero .mini{color:var(--mut);margin-bottom:30px;animation:sobe 1s .9s both}
+.acoes{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:sobe 1s 1s both}
+.confia{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:30px;font-size:.82rem;color:#cbc2db;animation:sobe 1s 1.15s both}
+.confia span{display:flex;align-items:center;gap:7px}
+.confia svg{width:16px;height:16px;stroke:var(--ouro);fill:none;stroke-width:2}
+/* demo ao vivo no hero */
+.live{position:absolute;right:max(22px,calc(50% - 700px));bottom:100px;z-index:3;width:250px;padding:16px 16px 12px;animation:sobe 1s 1.4s both}
+.live h4{display:flex;align-items:center;justify-content:space-between;font-family:Cinzel,serif;font-size:.95rem;color:var(--ouro);margin-bottom:10px}
+.live h4 em{font-style:normal;font-family:Inter;font-size:.62rem;letter-spacing:.2em;color:#ff6b6b;display:flex;align-items:center;gap:5px}
+.live h4 em:before{content:"";width:6px;height:6px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 8px #ff4d4d;animation:pisca 1s infinite}
+.tg{display:flex;align-items:center;justify-content:space-between;padding:8px 2px;border-top:1px solid rgba(255,255,255,.06);font-size:.88rem;color:#ddd5ea}
+.tg b{width:38px;height:21px;border-radius:999px;background:rgba(255,255,255,.12);position:relative;transition:.35s;flex:none}
+.tg b:after{content:"";position:absolute;left:3px;top:3px;width:15px;height:15px;border-radius:50%;background:#cfc7de;transition:.35s}
+.tg.on b{background:linear-gradient(180deg,#f2d28a,#b8853a)}
+.tg.on b:after{left:20px;background:#fff}
+.alvo{margin-top:8px;font-size:.78rem;color:var(--mut);text-align:center;min-height:1.3em}
+.alvo strong{color:#ff8a8a}
+.kill{position:absolute;left:50%;top:44%;z-index:4;width:min(400px,74vw);filter:drop-shadow(0 0 30px rgba(190,120,255,.35));transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none}
+.kill.on{animation:kill 1.9s cubic-bezier(.2,.9,.2,1)}
+@keyframes kill{0%{opacity:0;transform:translate(-50%,-50%) scale(.5);filter:brightness(3)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.08);filter:brightness(1.6)}22%{transform:translate(-50%,-50%) scale(1);filter:none}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-58%) scale(1)}}
+.flash{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle at 50% 44%,rgba(255,226,160,.45),transparent 55%);opacity:0}
+.flash.on{animation:fl .7s ease-out}
+@keyframes fl{20%{opacity:1}100%{opacity:0}}
+.desce{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;width:26px;height:42px;border:2px solid rgba(227,189,109,.5);border-radius:14px}
+.desce:after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--ouro);animation:rola 1.6s infinite}
+@keyframes rola{70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+@media(min-width:1101px){.hero .conteudo{margin-right:250px}.kill{left:auto;right:max(40px,calc(50% - 680px));top:36%;width:min(380px,28vw);transform:translate(0,-50%) scale(.6)}
+@keyframes killD{0%{opacity:0;transform:translate(0,-50%) scale(.5);filter:brightness(3)}12%{opacity:1;transform:translate(0,-50%) scale(1.08);filter:brightness(1.6)}22%{transform:translate(0,-50%) scale(1);filter:none}80%{opacity:1}100%{opacity:0;transform:translate(0,-60%) scale(1)}}
+.kill.on{animation-name:killD}.flash{background:radial-gradient(circle at 76% 36%,rgba(255,226,160,.4),transparent 40%)}}@media(max-width:1100px){.live{display:none}}
+@media(max-width:860px){.hero{align-items:flex-end;padding-bottom:60px}.hero .elfa{left:50%;transform:translateX(-50%);height:70vh;opacity:.55}.hero .conteudo{margin:0 auto}.desce{display:none}}
+/* numeros */
+.numeros{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-40px;position:relative;z-index:5}
+.numeros div{padding:24px 18px;text-align:center}
+.numeros b{display:block;font-family:Cinzel,serif;font-size:2.1rem;font-weight:600}
+.numeros span{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+@media(max-width:760px){.numeros{grid-template-columns:1fr 1fr}}
+/* revelar ao rolar */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.vis{opacity:1;transform:none}
+/* antes x depois */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.vs .lado{padding:34px 30px}
+.vs h3{font-family:Cinzel,serif;font-size:1.3rem;font-weight:600;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.vs li{list-style:none;padding:10px 0 10px 32px;position:relative;border-top:1px solid rgba(255,255,255,.06);color:#d6cfe3}
+.vs li:before{position:absolute;left:0;top:10px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700}
+.vs .sem{opacity:.85;border-color:rgba(255,255,255,.1)}
+.vs .sem h3{color:#bdb3cc}
+.vs .sem li:before{content:"✕";background:rgba(255,90,90,.15);color:#ff8a8a}
+.vs .com{border-color:rgba(227,189,109,.6);box-shadow:0 20px 60px rgba(139,92,246,.18),0 0 0 1px rgba(227,189,109,.15) inset}
+.vs .com li:before{content:"✓";background:linear-gradient(180deg,#f2d28a,#b8853a);color:#2a1806}
+@media(max-width:760px){.vs{grid-template-columns:1fr}}
+/* cards de recursos */
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{padding:28px 24px;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:rgba(227,189,109,.7);box-shadow:0 24px 60px rgba(139,92,246,.22)}
+.card .ic{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;background:linear-gradient(180deg,rgba(139,92,246,.35),rgba(91,47,179,.15));border:1px solid rgba(227,189,109,.35);font-size:1.5rem}
+.card .ic img{width:32px;height:32px}
+.card h3{font-family:Cinzel,serif;font-weight:600;font-size:1.1rem;color:#fff;margin-bottom:8px}
+.card p{font-size:.93rem;color:var(--mut)}
+@media(max-width:1000px){.grade{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grade{grid-template-columns:1fr}}
+/* painel */
+.painelSec{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center}
+.painelSec .foto{position:relative}
+.painelSec .foto:before{content:"";position:absolute;inset:8% 4%;background:radial-gradient(circle,rgba(139,92,246,.45),transparent 70%);filter:blur(40px);z-index:-1}
+.painelSec .foto img{border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.6);cursor:zoom-in;transition:.4s}
+.painelSec .foto img:hover{transform:scale(1.02) rotate(-.4deg)}
+.painelSec h2,.painelSec .kick{text-align:left}
+.lista{margin-top:24px;display:grid;gap:12px}
+.lista>div{display:flex;gap:14px;align-items:flex-start;padding:14px 16px}
+.lista b{display:block;color:#fff;font-weight:600}
+.lista p{font-size:.9rem;color:var(--mut)}
+.lista i{font-style:normal;flex:none;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(227,189,109,.14);color:var(--ouro);font-weight:700}
+@media(max-width:900px){.painelSec{grid-template-columns:1fr}.painelSec h2,.painelSec .kick{text-align:center}}
+/* foco clan */
+.fbn{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:center;padding:36px}
+.fc{border-radius:14px;background:rgba(10,6,18,.75);border:1px solid rgba(227,189,109,.35);padding:12px 14px 14px;font-size:.85rem}
+.fc .t{display:flex;justify-content:space-between;color:var(--ouro);font-weight:600;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,.08)}
+.fc .r{display:flex;justify-content:space-between;padding:6px 10px;margin:4px 0;border-radius:8px;background:rgba(255,255,255,.04)}
+.fc .r.s{background:linear-gradient(90deg,rgba(227,189,109,.3),rgba(227,189,109,.08));color:#ffe2a6;font-weight:600}
+.fc .nt{margin-top:10px;text-align:center;padding:6px;border-radius:999px;background:rgba(70,228,137,.14);color:#7ff0b0;font-weight:600;font-size:.8rem}
+.fbn h3{font-family:Cinzel,serif;font-size:1.7rem;font-weight:600;margin-bottom:6px}
+.fbn .sb{color:var(--mut);margin-bottom:20px}
+.fbn ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 22px}
+.fbn li{font-size:.9rem;color:#cfc7de}.fbn li b{display:block;color:#fff;font-weight:600}
+@media(max-width:860px){.fbn{grid-template-columns:1fr}.fbn ul{grid-template-columns:1fr 1fr}}
+/* kill banners */
+.bnShow{position:relative;max-width:780px;margin:0 auto;min-height:320px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bnShow:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(139,92,246,.35),transparent 60%)}
+.bnShow img{position:relative;max-width:86%;max-height:250px;object-fit:contain;filter:drop-shadow(0 10px 30px rgba(0,0,0,.7));animation:bnIn .55s ease-out}
+@keyframes bnIn{0%{opacity:0;transform:scale(.75);filter:brightness(2.6)}60%{opacity:1}100%{transform:scale(1)}}
+.bnStreak{position:absolute;top:16px;left:18px;font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#2a1806;background:linear-gradient(180deg,#f2d28a,#b8853a);padding:6px 14px;border-radius:999px;z-index:2}
+.bnGrade{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-top:20px}
+.bnGrade figure{text-align:center;padding:14px 8px 10px;cursor:pointer;transition:.25s;border-radius:14px}
+.bnGrade figure.on,.bnGrade figure:hover{border-color:rgba(227,189,109,.8);transform:translateY(-4px)}
+.bnGrade img{width:100%;height:56px;object-fit:contain}
+.bnGrade figcaption{font-size:.75rem;color:#d9d0e8;margin-top:6px}
+.showPar{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+.showPar figure{margin:0;overflow:hidden;border-radius:18px}
+.showPar img{display:block;width:100%;cursor:zoom-in;transition:.4s}
+.showPar img:hover{transform:scale(1.03)}
+.showPar figcaption{padding:12px 16px;font-size:.88rem;color:#d9d0e8}
+@media(max-width:860px){.bnGrade{grid-template-columns:repeat(4,1fr)}.showPar{grid-template-columns:1fr}}
+.hpBox{display:grid;grid-template-columns:1fr 1.3fr;gap:30px;align-items:center;margin-top:60px;padding:34px}
+.hpAlert{width:100%;max-width:360px;aspect-ratio:256/64;margin:0 auto;background:url(hp_aviso.png) center/100% 100% no-repeat;display:flex;flex-direction:column;justify-content:center;padding-left:19%;padding-right:6%;animation:hpShake 2.4s ease-in-out infinite}
+@keyframes hpShake{0%,92%,100%{transform:translateX(0)}94%{transform:translateX(-2px)}96%{transform:translateX(2px)}}
+.hpAlert b{font:800 clamp(12px,2.2vw,16px)/1.1 Tahoma,Arial,sans-serif;color:#ff4646;animation:hpBlink .8s steps(1) infinite}
+@keyframes hpBlink{50%{color:#fff}}
+.hpAlert i{font-style:normal;font:11px/1.2 Tahoma,Arial,sans-serif;color:#7a1f1f}
+.hpBox h3{font-family:Cinzel,serif;font-size:1.45rem;font-weight:600;margin-bottom:8px}
+.hpBox p{color:var(--mut)}
+@media(max-width:760px){.hpBox{grid-template-columns:1fr;text-align:center}}
+/* skins */
+.loja{padding:22px}
+.loja-topo{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.loja-topo>b{font-family:Cinzel,serif;font-size:1.25rem;font-weight:600}
+.abas{display:flex;gap:6px}
+.abas span{font-size:.82rem;padding:6px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.12);color:#cfc7de}
+.abas span.on{background:linear-gradient(180deg,#f2d28a,#b8853a);color:#2a1806;border-color:transparent;font-weight:600}
+.busca{margin-left:auto;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.25);color:#8a80a0;padding:7px 16px;font-size:.85rem;min-width:200px}
+.loja-corpo{display:grid;grid-template-columns:minmax(240px,1fr) 2fr;gap:18px;padding-top:18px}
+.palco{position:relative;border-radius:16px;overflow:hidden;min-height:520px;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(ellipse at 50% 85%,rgba(227,189,109,.28),transparent 55%),radial-gradient(ellipse at 50% 30%,#2a1546,#0b0614);border:1px solid rgba(227,189,109,.35)}
+.palco img{height:520px;width:auto;aspect-ratio:270/550;object-fit:cover;object-position:50% 100%;animation:fade .45s ease-out}
+@keyframes fade{from{opacity:.2}to{opacity:1}}
+.palco svg{width:45%;margin-bottom:80px}
+.palco-nome{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-family:Cinzel,serif;font-weight:600;color:var(--ouro);text-shadow:0 2px 8px #000}
+.lgrade{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-height:520px;overflow-y:auto;padding-right:6px}
+.lgrade::-webkit-scrollbar{width:6px}.lgrade::-webkit-scrollbar-thumb{background:rgba(227,189,109,.4);border-radius:3px}
+.slot{border-radius:12px;overflow:hidden;cursor:pointer;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);transition:.2s;padding-bottom:6px;text-align:center}
+.slot:hover{border-color:rgba(227,189,109,.6);transform:translateY(-3px)}
+.slot.sel{border-color:var(--ouro);box-shadow:0 0 18px rgba(227,189,109,.4)}
+.slot img{width:100%;height:110px;object-fit:cover;object-position:50% 20%;display:block}
+.slot span{display:block;font-size:.72rem;color:#ddd5ea;margin-top:5px;padding:0 4px}
+.loja-pe{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:16px;margin-top:16px;border-top:1px solid rgba(255,255,255,.08);color:var(--mut)}
+.loja-pe b{color:var(--ouro)}
+.loja-pe .btn{padding:9px 24px;font-size:.9rem}
+@media(max-width:760px){.loja-corpo{grid-template-columns:1fr}.lgrade{grid-template-columns:repeat(3,1fr)}.palco,.palco img{min-height:0;height:380px}}
+/* ao vivo */
+.canais{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:860px;margin:0 auto}
+.canal{display:flex;align-items:center;gap:18px;padding:24px 26px;transition:.3s}
+.canal:hover{transform:translateY(-4px)}
+.canal svg{width:48px;height:48px;flex:none}
+.canal b{display:block;font-size:1.15rem;color:#fff}
+.canal span{color:var(--mut);font-size:.9rem}
+.canal.tw:hover{border-color:#a970ff;box-shadow:0 20px 50px rgba(145,70,255,.3)}
+.canal.yt:hover{border-color:#ff4e45;box-shadow:0 20px 50px rgba(255,0,0,.25)}
+@media(max-width:700px){.canais{grid-template-columns:1fr}}
+/* passos */
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:p}
+.passo{padding:30px 22px;text-align:center;counter-increment:p;position:relative}
+.passo:before{content:counter(p);display:flex;align-items:center;justify-content:center;width:50px;height:50px;margin:0 auto 14px;border-radius:50%;font-family:Cinzel,serif;font-weight:600;font-size:1.3rem;color:#2a1806;background:linear-gradient(180deg,#f7dc98,#b8853a);box-shadow:0 8px 24px rgba(227,189,109,.3)}
+.passo h3{font-family:Cinzel,serif;font-weight:600;margin-bottom:6px}
+.passo p{color:var(--mut);font-size:.92rem}
+@media(max-width:900px){.passos{grid-template-columns:1fr 1fr}}
+/* precos */
+.planos{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;max-width:920px;margin:0 auto;align-items:stretch}
+.plano{padding:40px 34px;text-align:center;position:relative;display:flex;flex-direction:column}
+.plano h3{font-family:Cinzel,serif;font-weight:600;font-size:1.35rem}
+.plano .preco{font-family:Cinzel,serif;font-size:3rem;font-weight:600;margin:14px 0 2px;line-height:1}
+.plano .preco small{font-family:Inter;font-size:1rem;color:var(--mut);font-weight:400}
+.plano .mes{color:var(--ouro);font-weight:600}
+.plano .dia{display:inline-block;margin-top:10px;font-size:.8rem;color:#e6dcf7;background:rgba(139,92,246,.2);border-radius:999px;padding:4px 12px}
+.plano ul{list-style:none;margin:24px 0 28px;text-align:left;flex:1}
+.plano li{padding:9px 0 9px 30px;position:relative;border-top:1px solid rgba(255,255,255,.06);color:#d6cfe3;font-size:.95rem}
+.plano li:before{content:"✓";position:absolute;left:0;top:9px;width:20px;height:20px;border-radius:50%;background:rgba(227,189,109,.18);color:var(--ouro);font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.plano.top{border-color:rgba(227,189,109,.85);box-shadow:0 30px 80px rgba(139,92,246,.3),0 0 0 1px rgba(227,189,109,.25) inset}
+.plano .fita{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#2a1806;background:linear-gradient(180deg,#f7dc98,#b8853a);padding:6px 16px;border-radius:999px;white-space:nowrap}
+.plano .btn{width:100%}
+@media(max-width:760px){.planos{grid-template-columns:1fr}}
+/* duvidas */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+details{padding:0;overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:20px 24px;font-weight:600;color:#fff;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:1.4rem;color:var(--ouro);transition:.3s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{padding:0 24px 20px;color:var(--mut)}
+/* chamada final */
+.final{text-align:center;padding:70px 30px;overflow:hidden;position:relative}
+.final:before{content:"";position:absolute;inset:0;background:url(hero_fundo.jpg) right center/cover;opacity:.45;z-index:-1}
+.final h2{margin-bottom:12px}
+.final p{color:#d6cfe3;margin-bottom:30px}
+footer{padding:46px 0 90px;text-align:center;color:#7d7391;font-size:.85rem;border-top:1px solid rgba(255,255,255,.06)}
+footer a{color:var(--ouro)}
+.zap{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:40;transition:.2s}
+.zap:hover{transform:scale(1.08)}
+.zap svg{width:30px;height:30px;fill:#fff}
+.barra{position:fixed;left:12px;right:86px;bottom:16px;z-index:39;display:none}
+.barra .btn{width:100%;padding:14px}
+@media(max-width:700px){.barra.vis{display:block}}
+#zoom{position:fixed;inset:0;background:rgba(5,2,10,.92);display:none;align-items:center;justify-content:center;z-index:60;cursor:zoom-out;backdrop-filter:blur(6px)}
+#zoom img{max-width:94vw;max-height:94vh;border-radius:14px}
+.sep{height:1px;max-width:1180px;margin:0 auto;background:linear-gradient(90deg,transparent,rgba(227,189,109,.35),transparent)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 
-<nav><div class="wrap">
-  <div class="logo">Dona<small>INTERFACE</small></div>
-  <ul><li><a href="#recursos">PvP</a></li><li><a href="#amostras">Painel</a></li><li><a href="#banners">Kill</a></li><li><a href="#skins">Skins</a></li><li><a href="#funcoes">Funções</a></li><li><a href="#como">Como funciona</a></li><li><a href="wiki.html" class="nav-wiki">DonaWiki<em>NOVO</em></a></li><li><a href="roleta.html">Roleta</a></li><li><a href="#precos">Preços</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
-  <a class="btn btn-ouro" style="padding:9px 18px" href="#precos">Comprar</a>
+<nav id="nav"><div class="wrap">
+  <a class="marca" href="#"><b class="ouro">DONA</b><small>INTERFACE</small></a>
+  <ul><li><a href="#recursos">Funções</a></li><li><a href="#painel">Painel</a></li><li><a href="#foco">Foco Clan</a></li><li><a href="#banners">Monster Kill</a></li><li><a href="#skins">Skins</a></li><li><a href="wiki.html" class="wiki">DonaWiki</a></li><li><a href="roleta.html">Roleta</a></li><li><a href="#precos">Preço</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
+  <a class="btn btn-ouro" href="#precos">Quero a Dona</a>
 </div></nav>
 
-<header class="hero"><canvas id="brasas"></canvas><div class="wrap">
-  <div class="selo">LINEAGE INTERLUDE · INTERFACE</div><br>
-  <img src="hero.png" alt="Interface Dona">
-  <p class="tag">Mais controle. Mais poder. Mais vitória.</p>
-  <div class="acoes">
-    <a class="btn btn-custom zap-link" data-msg="Olá! Quero criar minha Interface Dona personalizada (player/clã)." href="#">Crie sua Interface Personalizada</a>
-    <a class="btn btn-vazio" href="#precos">Comprar agora</a>
+<header class="hero" id="topo">
+  <div class="camada fundo" data-p="10"></div>
+  <canvas id="estrelas"></canvas>
+  <div class="elfa" data-p="26"><img src="hero_elfa.png" alt="Dona, a elfa da Interface Dona"><div class="orbe"></div></div>
+  <div class="flash" id="flash"></div>
+  <img class="kill" id="kill" src="se_fudeu.png" alt="">
+  <div class="wrap" style="width:100%">
+    <div class="conteudo">
+      <div class="selo"><i></i>Lineage Interlude · Atualizada</div>
+      <div class="titulo"><span class="dona">DONA</span><span class="inter">INTERFACE</span></div>
+      <p class="frase"><span id="digita"></span></p>
+      <p class="mini">Next Target, Assist, BP automático, Monster Kill, Foco Clan e skins.<br>Tudo num painel só, ligando com um clique.</p>
+      <div class="acoes">
+        <a class="btn btn-ouro" href="#precos">Quero a Dona agora</a>
+        <a class="btn btn-roxo" href="#recursos">Ver o que ela faz</a>
+      </div>
+      <div class="confia">
+        <span><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Atualiza sozinha</span>
+        <span><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Licença no seu PC</span>
+        <span><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Suporte no Discord</span>
+      </div>
+    </div>
   </div>
-</div><div class="seta">&#8964;</div></header>
-<div class="wrap faixa">
-  <div class="painel"><b>8+</b><span>Botões inéditos</span></div>
-  <div class="painel"><b>6</b><span>Cores do círculo</span></div>
-  <div class="painel"><b>Auto</b><span>Atualizações</span></div>
+  <div class="live vidro" aria-hidden="true">
+    <h4>Painel Dona <em>AO VIVO</em></h4>
+    <div class="tg" data-k="0">Next Target<b></b></div>
+    <div class="tg" data-k="1">Assist / MA<b></b></div>
+    <div class="tg" data-k="2">Suporte / BP<b></b></div>
+    <div class="tg" data-k="3">Monster Kill<b></b></div>
+    <div class="alvo" id="alvo">aguardando...</div>
+  </div>
+  <a class="desce" href="#numeros" aria-label="Descer"></a>
+</header>
+
+<div class="wrap" id="numeros">
+  <div class="numeros">
+    <div class="vidro rv"><b class="ouro">8+</b><span>Botões de PvP</span></div>
+    <div class="vidro rv"><b class="ouro">150+</b><span>Skins na lojinha</span></div>
+    <div class="vidro rv"><b class="ouro">7</b><span>Banners de kill</span></div>
+    <div class="vidro rv"><b class="ouro">Auto</b><span>Atualizações</span></div>
+  </div>
 </div>
 
+<section id="porque"><div class="wrap">
+  <span class="kick rv">A diferença no meio da guerra</span>
+  <h2 class="rv">Enquanto os outros clicam,<br><span class="ouro">você já matou</span></h2>
+  <p class="sub rv">No PvP, quem perde tempo procurando alvo, curando na mão ou perdendo o foco, morre primeiro. A Dona faz isso por você.</p>
+  <div class="vs">
+    <div class="lado vidro sem rv"><h3>Interface comum</h3><ul>
+      <li>Procura o próximo alvo no meio da multidão</li>
+      <li>Perde o alvo ao usar dagger ou skill</li>
+      <li>Não vê quem da party está morrendo</li>
+      <li>Heal, cleanse e ress tudo na mão</li>
+      <li>Precisa baixar de novo a cada versão</li></ul></div>
+    <div class="lado vidro com rv"><h3 class="ouro">Interface Dona</h3><ul>
+      <li>Next Target pega o player mais perto, ignora mortos e aliados</li>
+      <li>Old Target segura o alvo, Assist/MA segue seu líder</li>
+      <li>Aviso de HP baixo da party na sua tela, com um clique</li>
+      <li>Suporte/BP automático com a prioridade que você escolher</li>
+      <li>Abriu o launcher, já está na última versão</li></ul></div>
+  </div>
+</div></section>
+
+<div class="sep"></div>
+
 <section id="recursos"><div class="wrap">
-  <h2>Botões inéditos de PvP</h2><span class="orn"></span>
-  <p class="sub">Ficam acima das potions. Um clique liga, outro desliga, na hora da luta.</p>
-  <div class="grid">
-    <div class="card painel"><div class="ic"><img src="ic_reskill.svg" alt="" style="width:52px;height:52px"></div><h3>Res Kill</h3><p>Seleciona sozinho o player que acabou de ressuscitar.</p></div>
-    <div class="card painel"><div class="ic"><img src="ic_next.svg" alt="" style="width:52px;height:52px"></div><h3>Next Target</h3><p>Escolhe o player mais perto quando você está sem alvo.</p></div>
-    <div class="card painel"><div class="ic"><img src="ic_assist.svg" alt="" style="width:52px;height:52px"></div><h3>Assist / MA</h3><p>Pega o mesmo alvo do player escolhido como MA.</p></div>
-    <div class="card painel"><div class="ic"><img src="ic_anti.svg" alt="" style="width:52px;height:52px"></div><h3>Anti-agressão</h3><p>Ignora a agressão e mantém o foco onde você quer.</p></div>
-    <div class="card painel"><div class="ic"><img src="ic_suporte.svg" alt="" style="width:52px;height:52px"></div><h3>Suporte mágico / BP</h3><p>Ativa heal, cleanse, ress e mais, com prioridade configurável.</p></div>
-    <div class="card painel"><div class="ic"><img src="ic_old.svg" alt="" style="width:52px;height:52px"></div><h3>Old Target</h3><p>Não perde o alvo ao usar dagger ou outra skill.</p></div>
-    <div class="card painel"><div class="ic">⭕</div><h3>Círculo da PT</h3><p>Marca sua party no chão em 6 cores: azul, vermelho, verde, amarelo, branco e rosa.</p></div>
-    <div class="card painel"><div class="ic">🧪</div><h3>Auto potion e mais</h3><p>Chat All / Damage / Drop, auto potion, seta no alvo e menus black.</p></div>
+  <span class="kick rv">Botões inéditos</span>
+  <h2 class="rv">Feita para quem <span class="ouro">joga para ganhar</span></h2>
+  <p class="sub rv">Ficam na sua tela, acima das potions. Um clique liga, outro desliga, na hora da luta.</p>
+  <div class="grade">
+    <div class="card vidro rv"><div class="ic"><img src="ic_next.svg" alt=""></div><h3>Next Target</h3><p>Escolhe o player mais perto quando você está sem alvo. Não pega morto nem aliado.</p></div>
+    <div class="card vidro rv"><div class="ic"><img src="ic_reskill.svg" alt=""></div><h3>Res Kill</h3><p>Seleciona na hora o player que acabou de ressuscitar.</p></div>
+    <div class="card vidro rv"><div class="ic"><img src="ic_assist.svg" alt=""></div><h3>Assist / MA</h3><p>Pega o mesmo alvo do player que você escolher como MA.</p></div>
+    <div class="card vidro rv"><div class="ic"><img src="ic_old.svg" alt=""></div><h3>Old Target</h3><p>Não perde o alvo ao usar dagger ou qualquer skill.</p></div>
+    <div class="card vidro rv"><div class="ic"><img src="ic_suporte.svg" alt=""></div><h3>Suporte / BP</h3><p>Heal, cleanse, ress, Balance Life e mais, com prioridade configurável.</p></div>
+    <div class="card vidro rv"><div class="ic"><img src="ic_anti.svg" alt=""></div><h3>Anti-agressão</h3><p>Ignora a agressão e mantém o foco onde você quer.</p></div>
+    <div class="card vidro rv"><div class="ic">⭕</div><h3>Círculo da PT</h3><p>Sua party marcada no chão em 6 cores. Ache seu grupo no meio da guerra.</p></div>
+    <div class="card vidro rv"><div class="ic">✨</div><h3>Título animado</h3><p>Seu título de clã trocando sozinho entre as frases que você escolher.</p></div>
   </div>
 </div></section>
 
-<section><div class="wrap">
-  <h2>Veja em ação</h2><span class="orn"></span>
-  <img class="print" src="print.jpg" alt="Interface Dona dentro do jogo">
-</div></section>
-
-<section id="amostras"><div class="wrap">
-  <h2>Amostras do painel</h2><span class="orn"></span>
-  <p class="sub">Tudo num painel só, no estilo da Dona. Liga e desliga cada função com um clique.</p>
-  <div class="mock">
-    <img src="amostra_painel.png" alt="Painel Dona">
-    <div class="abas"><span data-a="pvp" class="on">PvP</span><span data-a="sup">Suporte/BP</span><span data-a="cle">Cleanse</span><span data-a="cir">Círculo PT</span><span data-a="ski">Skins</span><span data-a="pot">Potion</span></div>
-    <div class="conteudo" id="aba-pvp">
-      <h4>Botões inéditos de PvP</h4>
-      <div class="lin"><img src="ic_reskill.svg" alt=""><b>Res Kill</b><i class="ok">ON</i></div>
-      <div class="lin"><img src="ic_next.svg" alt=""><b>Next Target</b><i class="ok">ON</i></div>
-      <div class="lin"><img src="ic_assist.svg" alt=""><b>Assist / MA</b><i class="ok">ON</i></div>
-      <div class="lin"><img src="ic_anti.svg" alt=""><b>Anti-agressão</b><i>OFF</i></div>
-      <div class="lin"><img src="ic_suporte.svg" alt=""><b>Suporte mágico / BP</b><i class="ok">ON</i></div>
-      <div class="lin"><img src="ic_old.svg" alt=""><b>Old Target</b><i class="ok">ON</i></div>
-    </div>
-    <div class="conteudo" id="aba-sup" hidden>
-      <h4>Suporte mágico / BP</h4>
-      <div class="lin"><u>✔</u><b>Heal automático na PT</b><s>HP 60%</s></div>
-      <div class="lin"><u>✔</u><b>Ress automático</b><s>Membros</s></div>
-      <div class="lin"><u>✔</u><b>Balance Life</b><s>HP 40%</s></div>
-      <div class="lin"><u>✔</u><b>Purification Field</b><s>3 membros</s></div>
-      <div class="lin"><u>✔</u><b>Overlord: Honor of Pa'agrio</b><s>CP 60%</s></div>
-      <div class="lin"><u></u><b>Warlord: corta-cast</b><s>600</s></div>
-    </div>
-    <div class="conteudo" id="aba-cle" hidden>
-      <h4>Cleanse / prioridade da PT</h4>
-      <div class="lin"><u>1</u><b>Membro 1</b><s>Healer</s></div>
-      <div class="lin"><u>2</u><b>Membro 2</b><s>Overlord</s></div>
-      <div class="lin"><u>3</u><b>Membro 3</b><s>Archer</s></div>
-      <div class="lin"><u>4</u><b>Membro 4</b><s>Mago</s></div>
-      <div class="lin"><u>✔</u><b>Cleanse antes do heal crítico</b><s>ON</s></div>
-      <div class="lin"><u>✔</u><b>Ignorar doenças Hot Spring</b><s>ON</s></div>
-    </div>
-    <div class="conteudo" id="aba-cir" hidden>
-      <h4>Círculo da PT no chão</h4>
-      <div class="lin"><u>✔</u><b>Mostrar círculo na party</b><s>ON</s></div>
-      <div class="lin"><u></u><b>Esconder em mim</b><s>OFF</s></div>
-      <div class="lin cores"><b>Cor</b><em style="background:#3b8cff"></em><em style="background:#ff3b3b"></em><em style="background:#3bd16f"></em><em style="background:#ffd43b"></em><em style="background:#fff"></em><em style="background:#ff7ad9"></em></div>
-      <div class="lin"><u>✔</u><b>Toda a PT na mesma cor</b><s>ON</s></div>
-      <div class="lin"><u>✔</u><b>Alcance</b><s>2500</s></div>
-    </div>
-    <div class="conteudo" id="aba-ski" hidden>
-      <h4>Lojinha da Dona — Skins</h4>
-      <div class="lin"><u>👘</u><b>Trajes completos</b><s>/skin</s></div>
-      <div class="lin"><u>⚔</u><b>Skins de arma</b><s>/skin</s></div>
-      <div class="lin"><u>💇</u><b>Mantém seu cabelo</b><s>ON</s></div>
-      <div class="lin"><u>👁</u><b>Só você vê</b><s>visual</s></div>
-      <div class="lin"><u>⬇</u><b>Baixadas pelo launcher</b><s>auto</s></div>
-    </div>
-    <div class="conteudo" id="aba-pot" hidden>
-      <h4>Auto potion e utilidades</h4>
-      <div class="lin"><u>✔</u><b>Auto CP / HP / MP</b><s>%</s></div>
-      <div class="lin"><u>✔</u><b>Chat All / Damage / Drop</b><s>ON</s></div>
-      <div class="lin"><u>✔</u><b>Seta no alvo</b><s>ON</s></div>
-      <div class="lin"><u>✔</u><b>Menus Black</b><s>ON</s></div>
-      <div class="lin"><u>✔</u><b>Configurações salvas sozinhas</b><s>auto</s></div>
+<section id="painel" style="padding-top:40px"><div class="wrap painelSec">
+  <div class="foto rv"><img src="painel_novo.png" alt="Painel da Interface Dona dentro do jogo" class="zoomavel"></div>
+  <div>
+    <span class="kick rv">O painel novo</span>
+    <h2 class="rv">Tudo num lugar só,<br><span class="ouro">bonito e simples</span></h2>
+    <div class="lista">
+      <div class="vidro rv"><i>1</i><div><b>Um clique liga, outro desliga</b><p>Next Target, Suporte/BP, Overlord, Warlord, Monster Kill e Título.</p></div></div>
+      <div class="vidro rv"><i>2</i><div><b>Configurações salvas sozinhas</b><p>Fechou o jogo? Abriu de novo, está tudo como você deixou.</p></div></div>
+      <div class="vidro rv"><i>3</i><div><b>Painel transparente</b><p>Deixe o painel sólido ou transparente, do seu jeito.</p></div></div>
     </div>
   </div>
 </div></section>
-<section id="fococlan" style="padding:40px 0"><div class="wrap">
-  <style>
-    .fbn{display:flex;gap:26px;align-items:center;max-width:1100px;margin:0 auto;padding:22px 26px;background:linear-gradient(90deg,rgba(11,10,8,.95),rgba(20,16,10,.9));border:1px solid #6b5426;border-radius:6px;box-shadow:0 0 30px rgba(217,164,65,.18)}
-    .fbn .fc{flex:0 0 230px;background:#0b0a08;border:1px solid #6b5426;border-radius:4px;padding:8px 11px 11px;font:12px Tahoma,Arial,sans-serif;color:#e8dcc0}
-    .fbn .fc .t{display:flex;justify-content:space-between;color:#f0c870;border-bottom:1px solid #3a2f1a;padding-bottom:5px;margin-bottom:7px}
-    .fbn .fc .r{display:flex;justify-content:space-between;border:1px solid #5a4a28;padding:3px 8px;margin:3px 0}
-    .fbn .fc .r.s{border-color:#d9a441;background:rgba(106,74,16,.45);color:#ffb347;font-weight:bold}
-    .fbn .fc .nt{border:1px solid #3c8a3c;background:rgba(30,110,30,.3);color:#8ce68c;text-align:center;padding:4px;margin-top:8px}
-    .fbn .fc .bt{display:flex;gap:6px;margin-top:5px}.fbn .fc .bt span{flex:1;text-align:center;border:1px solid #6b5426;background:rgba(58,48,32,.4);padding:4px}
-    .fbn .ax{width:18px;height:18px;image-rendering:pixelated;vertical-align:middle}
-    .fbn .tx{flex:1}
-    .fbn h2{margin:0 0 4px;text-align:left;font-size:1.7rem}
-    .fbn .sb{color:#b9a77f;margin:0 0 14px}
-    .fbn ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 18px}
-    .fbn li{color:#d8cfbd;font-size:.92rem;line-height:1.35}.fbn li b{display:block;color:#f0c870;font-size:.95rem}
-    @media(max-width:820px){.fbn{flex-direction:column}.fbn ul{grid-template-columns:1fr 1fr}.fbn h2{text-align:center}}
-  </style>
-  <div class="fbn">
+
+<section id="foco" style="padding-top:40px"><div class="wrap">
+  <div class="fbn vidro rv">
     <div class="fc">
-      <div class="t"><span><img class="ax" src="ic_foco.png" alt=""> Foco Clan</span><span>✕</span></div>
+      <div class="t"><span>🪓 Foco Clan</span><span>✕</span></div>
       <div class="r s"><span>Clan 01</span><span>7</span></div>
       <div class="r"><span>Clan 02</span><span>5</span></div>
       <div class="r"><span>Clan 03</span><span>4</span></div>
       <div class="r"><span>Clan 04</span><span>3</span></div>
-      <div class="r"><span>Clan 05</span><span>2</span></div>
       <div class="nt">Next Target: LIGADO</div>
-      <div class="bt"><span>Atualizar</span><span>Limpar foco</span></div>
     </div>
-    <div class="tx">
-      <h2>Novo: Painel Foco Clan</h2>
+    <div>
+      <span class="kick" style="text-align:left">Novo</span>
+      <h3 class="ouro">Painel Foco Clan</h3>
       <p class="sb">Em guerra com vários clans? Escolha o inimigo e o Next Target pega só ele.</p>
       <ul>
         <li><b>🎯 Foco em um clan</b>Clicou no clan, o Next Target só pega ele.</li>
-        <li><b>💀 Vivos em tempo real</b>A conta atualiza enquanto vocês matam.</li>
-        <li><b>⏯ Pausa e liga</b>O Next Target com um clique no painel.</li>
+        <li><b>💀 Vivos na hora</b>A conta atualiza enquanto vocês matam.</li>
+        <li><b>⏯ Pausa e liga</b>O Next Target com um clique.</li>
         <li><b>⌨ Alt+O</b>Ou os machados, que piscam em vermelho.</li>
         <li><b>🛡 Nunca pega aliado</b>Ignora clan, aliança, party e CC.</li>
         <li><b>⚡ Leve no jogo</b>Fechado, nada roda. O foco continua.</li>
@@ -244,151 +402,154 @@ details{border-radius:2px;margin-bottom:30px!important}.grid{row-gap:34px;paddin
     </div>
   </div>
 </div></section>
-<section id="banners" style="padding:70px 0"><div class="wrap">
-  <style>
-    .bnShow{position:relative;max-width:760px;margin:0 auto 10px;min-height:300px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #6b5426;border-radius:8px;background:radial-gradient(ellipse at 50% 40%,rgba(232,194,106,.14),transparent 62%),linear-gradient(180deg,#0c0a06,#030302);box-shadow:inset 0 0 40px rgba(0,0,0,.9)}
-    .bnShow img{max-width:90%;max-height:260px;object-fit:contain;filter:drop-shadow(0 6px 26px rgba(0,0,0,.8));animation:bnIn .5s ease-out}
-    @keyframes bnIn{0%{opacity:0;transform:scale(.8);filter:brightness(2.6) drop-shadow(0 0 30px #fff)}60%{opacity:1}100%{transform:scale(1)}}
-    .bnShow .bnStreak{position:absolute;top:14px;left:18px;font-family:Cinzel,serif;font-size:.8rem;letter-spacing:.2em;color:var(--ouro);border:1px solid var(--ouro2);background:rgba(0,0,0,.55);padding:5px 12px;border-radius:3px}
-    .bnGrade{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:22px}
-    .bnGrade figure{position:relative;text-align:center;padding:16px 10px 12px;cursor:pointer;background:linear-gradient(180deg,rgba(18,26,44,.6),rgba(10,10,14,.75));border:1px solid var(--borda);border-radius:8px;transition:.22s}
-    .bnGrade figure:hover,.bnGrade figure.on{border-color:var(--ouro);transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.6),0 0 16px rgba(232,194,106,.25)}
-    .bnGrade img{width:100%;height:78px;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(0,0,0,.7))}
-    .bnGrade .bnN{position:absolute;top:6px;right:8px;font-family:Cinzel,serif;font-size:.72rem;color:#1a1206;background:linear-gradient(180deg,#f5d98c,var(--ouro2));border-radius:3px;padding:2px 7px;font-weight:800}
-    .bnGrade figcaption{font-family:Cinzel,serif;color:var(--ouro);font-size:.9rem;margin-top:6px}
-    .bnComo{max-width:760px;margin:26px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-    .bnComo div{background:var(--card);border:1px solid var(--borda);border-radius:8px;padding:16px 18px;text-align:center}
-    .bnComo b{display:block;font-family:Cinzel,serif;color:var(--ouro);margin-bottom:4px}
-    .bnComo p{font-size:.9rem;color:#aab2c5}
-  </style>
-  <h2>Mata e o jogo faz o show</h2><span class="orn"></span>
-  <p class="sub">A cada abate, um banner estoura no meio da <b>sua</b> tela. Emendou as mortes, ele sobe de nível — de “Se Fudeu” até o Ultrakill.</p>
-  <div class="bnShow"><span class="bnStreak" id="bnStreak">1 abate</span><img id="bnBig" src="se_fudeu.png" alt="Banner de kill"></div>
+
+<section id="banners"><div class="wrap">
+  <span class="kick rv">Monster Kill</span>
+  <h2 class="rv">Matou? <span class="ouro">O jogo faz o show</span></h2>
+  <p class="sub rv">A cada abate, um banner estoura no meio da sua tela. Emendou as mortes, ele sobe de nível, do “Se Fudeu” até o Ultrakill.</p>
+  <div class="bnShow vidro rv"><span class="bnStreak" id="bnStreak">1 abate</span><img id="bnBig" src="se_fudeu.png" alt="Banner de kill"></div>
   <div class="bnGrade" id="bnGrade">
-    <figure data-s="1 abate" class="on"><span class="bnN">1</span><img src="se_fudeu.png" alt="Se Fudeu"><figcaption>Se Fudeu</figcaption></figure>
-    <figure data-s="2 seguidos"><span class="bnN">2</span><img src="mk_double.png" alt="Double Kill"><figcaption>Double Kill</figcaption></figure>
-    <figure data-s="3 seguidos"><span class="bnN">3</span><img src="mk_triple.png" alt="Triple Kill"><figcaption>Triple Kill</figcaption></figure>
-    <figure data-s="4 seguidos"><span class="bnN">4</span><img src="mk_quadra.png" alt="Quadra Kill"><figcaption>Quadra Kill</figcaption></figure>
-    <figure data-s="5 seguidos"><span class="bnN">5</span><img src="mk_penta.png" alt="Pentakill"><figcaption>Pentakill</figcaption></figure>
-    <figure data-s="6 seguidos"><span class="bnN">6</span><img src="mk_master.png" alt="Masterkill"><figcaption>Masterkill</figcaption></figure>
-    <figure data-s="7+ seguidos"><span class="bnN">7+</span><img src="mk_ultra.png" alt="Ultrakill"><figcaption>Ultrakill</figcaption></figure>
+    <figure class="vidro on" data-s="1 abate"><img src="se_fudeu.png" alt=""><figcaption>Se Fudeu</figcaption></figure>
+    <figure class="vidro" data-s="2 seguidos"><img src="mk_double.png" alt=""><figcaption>Double</figcaption></figure>
+    <figure class="vidro" data-s="3 seguidos"><img src="mk_triple.png" alt=""><figcaption>Triple</figcaption></figure>
+    <figure class="vidro" data-s="4 seguidos"><img src="mk_quadra.png" alt=""><figcaption>Quadra</figcaption></figure>
+    <figure class="vidro" data-s="5 seguidos"><img src="mk_penta.png" alt=""><figcaption>Penta</figcaption></figure>
+    <figure class="vidro" data-s="6 seguidos"><img src="mk_master.png" alt=""><figcaption>Master</figcaption></figure>
+    <figure class="vidro" data-s="7+ seguidos"><img src="mk_ultra.png" alt=""><figcaption>Ultrakill</figcaption></figure>
   </div>
-  <div class="bnComo">
-    <div><b>Emende as mortes</b><p>Cada abate em até 15 segundos sobe um nível no banner.</p></div>
-    <div><b>No auge da luta</b><p>O banner estoura grande no meio da sua tela, bem na hora do abate.</p></div>
-    <div><b>Pode desligar</b><p>Não curte? Desliga nas opções da Dona quando quiser.</p></div>
-  </div>
-
-  <style>
-    .showPar{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:920px;margin:36px auto 0}
-    .showPar figure{margin:0;text-align:center}
-    .showPar img{width:100%;border:2px solid var(--ouro2);border-radius:8px;box-shadow:0 0 30px rgba(0,0,0,.7),0 0 18px rgba(232,194,106,.15);cursor:zoom-in;display:block}
-    .showPar figcaption{font-family:Cinzel,serif;color:var(--ouro);margin-top:8px;font-size:.95rem}
-    @media(max-width:700px){.showPar{grid-template-columns:1fr}}
-  </style>
   <div class="showPar">
-    <figure><img src="show_sefudeu.jpg" alt="Se Fudeu dentro do jogo"><figcaption>1 abate — Se Fudeu</figcaption></figure>
-    <figure><img src="show_ultra.jpg" alt="Ultrakill dentro do jogo"><figcaption>Sequência — Ultrakill</figcaption></figure>
+    <figure class="vidro rv"><img src="show_sefudeu.jpg" alt="Se Fudeu dentro do jogo"><figcaption>1 abate: Se Fudeu</figcaption></figure>
+    <figure class="vidro rv"><img src="show_ultra.jpg" alt="Ultrakill dentro do jogo"><figcaption>Sequência: Ultrakill</figcaption></figure>
   </div>
-
-  <style>
-    .hpBox{max-width:760px;margin:40px auto 0;border-top:1px solid #3a2f1a;padding-top:34px}
-    .hpTitulo{text-align:center;font-family:Cinzel,serif;color:var(--ouro);font-size:1.25rem;margin-bottom:4px}
-    .hpTitulo small{display:block;font-family:Lato,sans-serif;color:#9aa3b8;font-size:.9rem;margin-top:4px;letter-spacing:0}
-    .hpDemo{display:flex;justify-content:center;margin:24px 0 10px}
-    .hpAlert{position:relative;width:360px;max-width:92%;aspect-ratio:256/64;background:url(hp_aviso.png) center/100% 100% no-repeat;display:flex;flex-direction:column;justify-content:center;padding-left:19%;padding-right:6%;filter:drop-shadow(0 4px 14px rgba(0,0,0,.6));animation:hpShake 2.4s ease-in-out infinite}
-    @keyframes hpShake{0%,92%,100%{transform:translateX(0)}94%{transform:translateX(-2px)}96%{transform:translateX(2px)}98%{transform:translateX(-1px)}}
-    .hpAlert b{font:800 clamp(12px,2.4vw,16px)/1.1 Tahoma,Arial,sans-serif;color:#ff4646;animation:hpBlink .8s steps(1) infinite;text-shadow:0 1px 1px rgba(0,0,0,.35)}
-    @keyframes hpBlink{50%{color:#fff}}
-    .hpAlert i{font-style:normal;font:clamp(9px,1.7vw,11px)/1.2 Tahoma,Arial,sans-serif;color:#7a1f1f;margin-top:2px}
-    .hpCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
-    .hpCards div{background:var(--card);border:1px solid var(--borda);border-radius:8px;padding:16px 18px;text-align:center}
-    .hpCards b{display:block;font-family:Cinzel,serif;color:var(--ouro);margin-bottom:4px}
-    .hpCards p{font-size:.9rem;color:#aab2c5}
-  </style>
-  <div class="hpBox">
-    <div class="hpTitulo">E ainda: Aviso de HP baixo na party<small>Nunca mais deixe um membro morrer sem ver</small></div>
-    <div class="hpDemo"><div class="hpAlert"><b>HP BAIXO: Healer 18%</b><i>clique para selecionar</i></div></div>
-    <div class="hpCards">
-      <div><b>Avisa na hora</b><p>Caiu abaixo de 30% de HP, o alerta pisca no topo da sua tela.</p></div>
-      <div><b>Clica e já pega</b><p>Um clique no aviso seleciona o membro na mira pra você curar.</p></div>
-      <div><b>Leve e opcional</b><p>Só roda quando o HP muda. Pode desligar nas opções da Dona.</p></div>
-    </div>
+  <div class="hpBox vidro rv">
+    <div class="hpAlert"><b>HP BAIXO: Healer 18%</b><i>clique para selecionar</i></div>
+    <div><h3 class="ouro">E ainda: aviso de HP baixo da party</h3><p>Caiu abaixo de 30%, o alerta pisca no topo da sua tela. Um clique e o membro já está na sua mira para curar. Leve, e pode desligar nas opções.</p></div>
   </div>
 </div></section>
+
 <section id="skins"><div class="wrap">
-  <h2>Lojinha da Dona — Skins</h2><span class="orn"></span>
-  <p class="sub">Mais de 150 visuais entre trajes e armas. Digite /skin, escolha e vista. Seu cabelo continua o mesmo.</p>
-  <div class="loja painel">
-    <div class="loja-topo"><b>Lojinha da Dona</b><div class="loja-abas"><span class="on">Trajes</span><span>Armas</span><span>Favoritos</span></div><div class="busca">🔍 Procurar skin...</div></div>
-    <div class="loja-corpo"><div class="palco" id="palco"><div class="luz"></div><img id="palco-img" alt="" hidden><svg id="palco-svg" viewBox="0 0 40 56"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop id="pgc" offset=".35" stop-color="#d4a017"/><stop offset="1" stop-color="#000"/></linearGradient></defs><circle cx="20" cy="11" r="7" fill="url(#pg)"/><path d="M8 54l2-22c0-8 5-12 10-12s10 4 10 12l2 22z" fill="url(#pg)"/></svg><div class="palco-nome" id="palco-nome">Samurai Ouro</div></div><div class="loja-grade"><div class="slot sel"><img src="provador/tartaruga_vermelha.jpg" alt="" loading="lazy"><span>Tartaruga Vermelha</span></div><div class="slot"><img src="provador/sombra_cervo.jpg" alt="" loading="lazy"><span>Sombra Cervo</span></div><div class="slot"><img src="provador/mercenario_vermelho.jpg" alt="" loading="lazy"><span>Mercenario Vermelho</span></div><div class="slot"><img src="provador/picles.jpg" alt="" loading="lazy"><span>Picles</span></div><div class="slot"><img src="provador/esqueleto.jpg" alt="" loading="lazy"><span>Esqueleto</span></div><div class="slot"><img src="provador/grife_dourada.jpg" alt="" loading="lazy"><span>Grife Dourada</span></div><div class="slot"><img src="provador/agasalho_vermelho.jpg" alt="" loading="lazy"><span>Agasalho Vermelho</span></div><div class="slot"><img src="provador/guarda_rosa.jpg" alt="" loading="lazy"><span>Guarda Rosa</span></div><div class="slot"><img src="provador/jogador_verde.jpg" alt="" loading="lazy"><span>Jogador Verde</span></div><div class="slot"><img src="provador/guerreiro_azul.jpg" alt="" loading="lazy"><span>Guerreiro Azul</span></div><div class="slot"><img src="provador/cao_amarelo.jpg" alt="" loading="lazy"><span>Cao Amarelo</span></div><div class="slot"><img src="provador/cavaleiro_negro.jpg" alt="" loading="lazy"><span>Cavaleiro Negro</span></div><div class="slot"><img src="provador/palhaca.jpg" alt="" loading="lazy"><span>Palhaca</span></div><div class="slot"><img src="provador/moletom_10.jpg" alt="" loading="lazy"><span>Moletom 10</span></div><div class="slot"><img src="provador/mascarado.jpg" alt="" loading="lazy"><span>Mascarado</span></div><div class="slot"><img src="provador/amazona.jpg" alt="" loading="lazy"><span>Amazona</span></div><div class="slot"><img src="provador/tempestade.jpg" alt="" loading="lazy"><span>Tempestade</span></div><div class="slot"><img src="provador/deus_da_guerra.jpg" alt="" loading="lazy"><span>Deus da Guerra</span></div><div class="slot"><img src="provador/camisa_azul_e_branca.jpg" alt="" loading="lazy"><span>Camisa Azul e Branca</span></div><div class="slot"><img src="provador/camisa_brasil.jpg" alt="" loading="lazy"><span>Camisa Brasil</span></div></div>
-    </div><div class="loja-pe"><span>Selecionado: <b>Tartaruga Vermelha</b></span><div><a class="btn btn-ouro" style="padding:8px 22px">Vestir</a> <a class="btn btn-vazio" style="padding:8px 22px">Tirar</a></div></div>
+  <span class="kick rv">Lojinha da Dona</span>
+  <h2 class="rv">Mais de <span class="ouro">150 skins</span> para vestir</h2>
+  <p class="sub rv">Trajes, armas e escudos. Abra o painel, escolha e vista. Seu cabelo continua o mesmo.</p>
+  <div class="loja vidro rv">
+    <div class="loja-topo"><b class="ouro">Lojinha da Dona</b><div class="abas"><span class="on">Trajes</span><span>Armas</span><span>Escudos</span></div><div class="busca">🔍 Procurar skin...</div></div>
+    <div class="loja-corpo"><div class="palco" id="palco"><img id="palco-img" alt="" hidden><svg id="palco-svg" viewBox="0 0 40 56"><circle cx="20" cy="11" r="7" fill="#8b5cf6" opacity=".5"/><path d="M8 54l2-22c0-8 5-12 10-12s10 4 10 12l2 22z" fill="#8b5cf6" opacity=".5"/></svg><div class="palco-nome" id="palco-nome"></div></div><div class="lgrade"><div class="slot sel"><img src="provador/tartaruga_vermelha.jpg" alt="" loading="lazy"><span>Tartaruga Vermelha</span></div><div class="slot"><img src="provador/sombra_cervo.jpg" alt="" loading="lazy"><span>Sombra Cervo</span></div><div class="slot"><img src="provador/mercenario_vermelho.jpg" alt="" loading="lazy"><span>Mercenario Vermelho</span></div><div class="slot"><img src="provador/picles.jpg" alt="" loading="lazy"><span>Picles</span></div><div class="slot"><img src="provador/esqueleto.jpg" alt="" loading="lazy"><span>Esqueleto</span></div><div class="slot"><img src="provador/grife_dourada.jpg" alt="" loading="lazy"><span>Grife Dourada</span></div><div class="slot"><img src="provador/agasalho_vermelho.jpg" alt="" loading="lazy"><span>Agasalho Vermelho</span></div><div class="slot"><img src="provador/guarda_rosa.jpg" alt="" loading="lazy"><span>Guarda Rosa</span></div><div class="slot"><img src="provador/jogador_verde.jpg" alt="" loading="lazy"><span>Jogador Verde</span></div><div class="slot"><img src="provador/guerreiro_azul.jpg" alt="" loading="lazy"><span>Guerreiro Azul</span></div><div class="slot"><img src="provador/cao_amarelo.jpg" alt="" loading="lazy"><span>Cao Amarelo</span></div><div class="slot"><img src="provador/cavaleiro_negro.jpg" alt="" loading="lazy"><span>Cavaleiro Negro</span></div><div class="slot"><img src="provador/palhaca.jpg" alt="" loading="lazy"><span>Palhaca</span></div><div class="slot"><img src="provador/moletom_10.jpg" alt="" loading="lazy"><span>Moletom 10</span></div><div class="slot"><img src="provador/mascarado.jpg" alt="" loading="lazy"><span>Mascarado</span></div><div class="slot"><img src="provador/amazona.jpg" alt="" loading="lazy"><span>Amazona</span></div><div class="slot"><img src="provador/tempestade.jpg" alt="" loading="lazy"><span>Tempestade</span></div><div class="slot"><img src="provador/deus_da_guerra.jpg" alt="" loading="lazy"><span>Deus da Guerra</span></div><div class="slot"><img src="provador/camisa_azul_e_branca.jpg" alt="" loading="lazy"><span>Camisa Azul e Branca</span></div><div class="slot"><img src="provador/camisa_brasil.jpg" alt="" loading="lazy"><span>Camisa Brasil</span></div></div></div>
+    <div class="loja-pe"><span>Selecionado: <b>Tartaruga Vermelha</b></span><div><a class="btn btn-ouro" href="#precos">Vestir</a></div></div>
   </div>
-</div></section><section id="funcoes"><div class="wrap">
-  <h2>Funcionalidades</h2><span class="orn"></span>
-  <div class="topicos">
-    <div class="card painel"><h3>⚔ PvP de verdade</h3><p>Res Kill pega na hora quem acabou de levantar. Next Target puxa o player mais perto. Assist/MA segue o alvo do seu líder. Old Target não perde o alvo na dagger. Anti-agressão mantém seu foco.</p></div>
-    <div class="card painel"><h3>✚ Suporte / BP automático</h3><p>Heal, ress e cleanse sozinhos na party. Balance Life e Purification Field com o HP e a quantidade de membros que você escolher. Suporte de Overlord e corta-cast de Warlord.</p></div>
-    <div class="card painel"><h3>✦ Cleanse com prioridade</h3><p>Você define a ordem: quem recebe o cleanse primeiro. Pode limpar antes do heal crítico e ignorar doenças de Hot Spring.</p></div>
-    <div class="card painel"><h3>◯ Círculo da PT</h3><p>Sua party marcada no chão em 6 cores. Achar o grupo no meio da guerra fica fácil.</p></div>
-    <div class="card painel"><h3>👘 Skins — Lojinha da Dona</h3><p>Trajes e armas com o comando /skin, mantendo o seu cabelo. Só você vê, e o launcher baixa tudo sozinho.</p></div>
-    <div class="card painel"><h3>🧪 Auto potion e utilidades</h3><p>Potion automática de CP, HP e MP. Chat All, Damage e Drop separados, seta no alvo e menus Black.</p></div>
-    <div class="card painel"><h3>⟳ Atualização automática</h3><p>Abriu o launcher, já está na última versão. Nada de baixar de novo.</p></div>
-    <div class="card painel"><h3>🔒 Licença no seu PC</h3><p>Ativada só no seu computador.</p></div>
+</div></section>
+
+<section id="aovivo" style="padding-top:40px"><div class="wrap">
+  <span class="kick rv">Veja funcionando</span>
+  <h2 class="rv">A Dona <span class="ouro">ao vivo</span></h2>
+  <p class="sub rv">Assista a interface em PvP de verdade, nas lives e nos vídeos.</p>
+  <div class="canais">
+    <a class="canal vidro tw rv" href="https://twitch.tv/l2dona" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="#9146ff" d="M4.3 2 3 5.4v13.4h4.6V21h2.6l2.4-2.3h3.7L21 14V2zm15 11.2-2.8 2.8H12l-2.4 2.3V16H5.8V3.6h13.5z"/><path fill="#9146ff" d="M16.6 6.5h-1.7v4.9h1.7zm-4.6 0h-1.7v4.9H12z"/></svg><div><b>twitch.tv/l2dona</b><span>Lives de PvP com a Dona</span></div></a>
+    <a class="canal vidro yt rv" href="https://youtube.com/@l2dona" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="#ff0000" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#fff" d="m9.7 15.1 5.8-3.1-5.8-3.1z"/></svg><div><b>youtube.com/@l2dona</b><span>Vídeos e lives</span></div></a>
   </div>
-</div></section><section id="como"><div class="wrap">
-  <h2>Como funciona</h2><span class="orn"></span>
-  <p class="sub">Licença ativada só no seu computador. Atualizações chegam sozinhas.</p>
+</div></section>
+
+<section id="como"><div class="wrap">
+  <span class="kick rv">Simples assim</span>
+  <h2 class="rv">Em <span class="ouro">4 passos</span> você está jogando</h2>
+  <p class="sub rv">Licença ativada só no seu computador. As novas versões chegam sozinhas.</p>
   <div class="passos">
-    <div class="passo"><h3>Baixe</h3><p>Você recebe a Dona e coloca na pasta do jogo.</p></div>
-    <div class="passo"><h3>Código do PC</h3><p>Abra o launcher, clique em “Código do PC” e nos mande.</p></div>
-    <div class="passo"><h3>Ative</h3><p>Você recebe sua chave, clica em “Ativar chave” e cola.</p></div>
-    <div class="passo"><h3>Jogue</h3><p>Clique em JOGAR. Novas versões são instaladas automaticamente.</p></div>
+    <div class="passo vidro rv"><h3>Baixe</h3><p>Você recebe a Dona e coloca na pasta do jogo.</p></div>
+    <div class="passo vidro rv"><h3>Código do PC</h3><p>Abra o launcher, clique em “Código do PC” e nos mande.</p></div>
+    <div class="passo vidro rv"><h3>Ative</h3><p>Recebe sua chave, clica em “Ativar chave” e cola.</p></div>
+    <div class="passo vidro rv"><h3>Jogue</h3><p>Clique em JOGAR. Pronto, a Dona já está com você.</p></div>
   </div>
 </div></section>
 
 <section id="precos"><div class="wrap">
-  <h2>Escolha o seu</h2><span class="orn"></span>
+  <span class="kick rv">Preço</span>
+  <h2 class="rv">Menos que uma <span class="ouro">poção por dia</span></h2>
+  <p class="sub rv">Ative uma vez e tenha todas as funções e atualizações enquanto a mensalidade estiver em dia.</p>
   <div class="planos">
-    <div class="card painel plano destaque"><h3>Licença completa</h3><div class="preco">R$ 149,90<span style="font-size:1rem;color:#9aa3b8"> ativação</span></div><div style="font-family:Cinzel;color:var(--ouro)">+ R$ 20/mês</div>
-      <ul><li>Licença ativada no seu PC</li><li>Atualizações automáticas</li><li>Suporte pelo Discord</li></ul>
-      <a class="btn btn-ouro zap-link" data-msg="Olá! Quero comprar a Interface Dona." href="#">Comprar pelo WhatsApp</a></div>
-    <div class="card painel plano"><h3>Customizada</h3><div class="preco" style="font-size:1.6rem">Player ou clã</div><div style="font-family:Cinzel;color:var(--ouro)">Feita do seu jeito</div>
-      <ul><li>Interface personalizada para você ou seu clã</li><li>Cores, nome e funções sob medida</li><li>Valor combinado com você</li></ul>
-      <a class="btn btn-vazio zap-link" data-msg="Olá! Quero uma Interface Dona customizada para player/clã." href="#">Entre em contato</a></div>
+    <div class="plano vidro top rv"><span class="fita">Mais escolhida</span><h3>Licença completa</h3>
+      <div class="preco ouro">R$ 149,90</div><div style="color:var(--mut)">ativação</div>
+      <div class="mes">+ R$ 20 por mês</div><div><span class="dia">menos de R$ 0,70 por dia</span></div>
+      <ul><li>Todas as funções e botões de PvP</li><li>Painel Foco Clan e Monster Kill</li><li>Lojinha com mais de 150 skins</li><li>Atualizações automáticas incluídas</li><li>Suporte pelo Discord</li></ul>
+      <a class="btn btn-ouro zap-link" data-msg="Olá! Quero comprar a Interface Dona." href="#">Quero a minha agora</a></div>
+    <div class="plano vidro rv"><h3>Personalizada</h3>
+      <div class="preco" style="font-size:1.9rem;margin-top:22px">Player ou clã</div><div class="mes" style="margin-top:8px">Feita do seu jeito</div>
+      <ul><li>Interface com a cara do seu clã</li><li>Cores, nome e funções sob medida</li><li>Valor combinado com você</li></ul>
+      <a class="btn btn-roxo zap-link" data-msg="Olá! Quero uma Interface Dona personalizada para player/clã." href="#">Falar sobre a minha</a></div>
   </div>
 </div></section>
 
-<section id="duvidas"><div class="wrap">
-  <h2>Dúvidas</h2><span class="orn"></span>
-  <details class="painel"><summary>Funciona em qual versão do jogo?</summary><p>Lineage Interlude. Fale com a gente para confirmar se funciona no seu servidor.</p></details>
-  <details class="painel"><summary>Posso usar em mais de um computador?</summary><p>Cada licença é ativada em um computador. Para outro PC, fale com a gente.</p></details>
-  <details class="painel"><summary>Quanto custa?</summary><p>R$ 149,90 na ativação e R$ 20 por mês. As atualizações estão incluídas na mensalidade.</p></details>
-  <details class="painel"><summary>Como recebo suporte?</summary><p>Pelo WhatsApp ou pelo nosso <a href="https://discord.com/users/1417312073863663617" target="_blank" style="color:var(--ouro)">Discord</a>.</p></details>
+<section id="duvidas" style="padding-top:40px"><div class="wrap">
+  <span class="kick rv">Dúvidas</span>
+  <h2 class="rv" style="margin-bottom:40px">Perguntas <span class="ouro">frequentes</span></h2>
+  <div class="faq">
+    <details class="vidro rv"><summary>Funciona em qual versão do jogo?</summary><p>Lineage Interlude. Fale com a gente para confirmar se funciona no seu servidor.</p></details>
+    <details class="vidro rv"><summary>Posso usar em mais de um computador?</summary><p>Cada licença é ativada em um computador. Para outro PC, fale com a gente.</p></details>
+    <details class="vidro rv"><summary>Quanto custa?</summary><p>R$ 149,90 na ativação e R$ 20 por mês. As atualizações estão incluídas na mensalidade.</p></details>
+    <details class="vidro rv"><summary>Preciso baixar de novo quando sair versão nova?</summary><p>Não. O launcher atualiza sozinho quando você abre.</p></details>
+    <details class="vidro rv"><summary>Como recebo suporte?</summary><p>Pelo WhatsApp ou pelo nosso <a href="https://discord.com/users/1417312073863663617" target="_blank" rel="noopener" style="color:var(--ouro)">Discord</a>.</p></details>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+  <div class="final vidro rv">
+    <h2>Sua próxima guerra<br>começa com a <span class="ouro">Dona</span></h2>
+    <p>Ative hoje e entre no PvP com vantagem.</p>
+    <div class="acoes"><a class="btn btn-ouro zap-link" data-msg="Olá! Quero comprar a Interface Dona." href="#">Quero a Dona agora</a><a class="btn btn-roxo" href="https://discord.com/users/1417312073863663617" target="_blank" rel="noopener">Falar no Discord</a></div>
+  </div>
 </div></section>
 
 <footer><div class="wrap">
-  <p><a class="zap-link" data-msg="Olá! Vim pelo site da Interface Dona." href="#" style="color:var(--ouro)">WhatsApp (45) 99814-9999</a> · <a href="https://discord.com/users/1417312073863663617" target="_blank" style="color:var(--ouro)">Discord</a></p>
-  <p style="margin-top:8px">Interface Dona © 2026. Projeto independente, sem ligação com a NCSoft. Lineage é marca de seus respectivos donos.</p>
+  <p><a class="zap-link" data-msg="Olá! Vim pelo site da Interface Dona." href="#">WhatsApp</a> · <a href="https://discord.com/users/1417312073863663617" target="_blank" rel="noopener">Discord</a> · <a href="https://twitch.tv/l2dona" target="_blank" rel="noopener">Twitch</a> · <a href="https://youtube.com/@l2dona" target="_blank" rel="noopener">YouTube</a> · <a href="wiki.html">DonaWiki</a></p>
+  <p style="margin-top:10px">Interface Dona © 2026. Projeto independente, sem ligação com a NCSoft. Lineage é marca de seus respectivos donos.</p>
 </div></footer>
 
+<div class="barra" id="barra"><a class="btn btn-ouro" href="#precos">Quero a Dona · R$ 149,90</a></div>
 <a class="zap zap-link" data-msg="Olá! Vim pelo site da Interface Dona." href="#" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.1 5.2 16 5.2s10.6 4.6 10.6 10.4S21.9 26 16 26zm5.8-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.4 3.3 2.4 3.6 5.7 5c.8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<div id="zoom" onclick="this.style.display='none'"><img alt=""></div>
 
-<div id="zoom" onclick="this.style.display='none'"><img alt=""></div><script>document.querySelectorAll('.slot').forEach(function(s){s.onclick=function(){document.querySelectorAll('.slot').forEach(function(o){o.classList.remove('sel')});s.classList.add('sel');vestir(s)}});function arq(n){return 'provador/'+n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_')+'.jpg'}function vestir(s){var n=s.querySelector('span').textContent,p=document.getElementById('palco'),im=document.getElementById('palco-img'),sv=document.getElementById('palco-svg');document.querySelector('.loja-pe b').textContent=n;document.getElementById('palco-nome').textContent=n;var c=s.querySelector('stop:nth-child(2)');if(c)document.getElementById('pgc').setAttribute('stop-color',c.getAttribute('stop-color'));var t=new Image();t.onload=function(){im.src=t.src;im.hidden=false;sv.style.display='none'};t.onerror=function(){im.hidden=true;sv.style.display=''};t.src=arq(n);p.classList.remove('troca');void p.offsetWidth;p.classList.add('troca')}vestir(document.querySelector('.slot.sel'));document.querySelectorAll('.mock .abas span').forEach(function(s){s.onclick=function(){document.querySelectorAll('.mock .abas span').forEach(function(o){o.classList.remove('on')});s.classList.add('on');document.querySelectorAll('.mock .conteudo').forEach(function(c){c.hidden=c.id!=='aba-'+s.dataset.a})}});document.querySelectorAll('.galeria img,.print,.showPar img').forEach(function(i){i.onclick=function(){var z=document.getElementById('zoom');z.firstChild.src=i.src;z.style.display='flex'}});
+<script>
+(function(){
 var ZAP='5545998149999';
-function link(m){return 'https://wa.me/'+ZAP+'?text='+encodeURIComponent(m)}
-document.querySelectorAll('.zap-link').forEach(function(a){a.href=link(a.dataset.msg);a.target='_blank';a.rel='noopener'});
-var t=document.getElementById('zap-teste');if(t){t.href=link('Olá! Quero o teste grátis de 1 dia da Interface Dona.');t.target='_blank';}
-(function(){var c=document.getElementById('brasas'),x=c.getContext('2d'),p=[];function rs(){c.width=c.offsetWidth;c.height=c.offsetHeight}rs();addEventListener('resize',rs);
-for(var i=0;i<70;i++)p.push({x:Math.random(),y:Math.random(),r:Math.random()*2+.6,v:Math.random()*.0016+.0006,d:Math.random()*.001-.0005,a:Math.random()});
-(function f(){x.clearRect(0,0,c.width,c.height);p.forEach(function(q){q.y-=q.v;q.x+=q.d;if(q.y<-.02){q.y=1.02;q.x=Math.random()}var al=.35+.45*Math.sin((q.a+=.03));x.beginPath();x.arc(q.x*c.width,q.y*c.height,q.r,0,7);x.fillStyle='rgba(255,190,90,'+al+')';x.shadowBlur=8;x.shadowColor='#ffb347';x.fill()});requestAnimationFrame(f)})()})();</script>
-<script>(function(){var g=document.getElementById('bnGrade');if(!g)return;var figs=[].slice.call(g.querySelectorAll('figure')),big=document.getElementById('bnBig'),st=document.getElementById('bnStreak'),i=0,timer;
-function sel(n){i=n;figs.forEach(function(f){f.classList.remove('on')});var f=figs[i];f.classList.add('on');var im=f.querySelector('img');big.src='';void big.offsetWidth;big.src=im.src;st.textContent=f.dataset.s}
+document.querySelectorAll('.zap-link').forEach(function(a){a.href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(a.dataset.msg);a.target='_blank';a.rel='noopener'});
+var nav=document.getElementById('nav'),barra=document.getElementById('barra');
+function rol(){var y=scrollY;nav.classList.toggle('cheio',y>40);barra.classList.toggle('vis',y>innerHeight*.8)}
+addEventListener('scroll',rol,{passive:true});rol();
+// revelar ao rolar
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%4)*.08+'s';io.observe(el)});
+// parallax
+var cam=[].slice.call(document.querySelectorAll('[data-p]')),mx=0,my=0,cx=0,cy=0,reduz=matchMedia('(prefers-reduced-motion:reduce)').matches;
+addEventListener('mousemove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+(function pa(){cx+=(mx-cx)*.06;cy+=(my-cy)*.06;var s=scrollY;cam.forEach(function(c){var p=+c.dataset.p;c.style.transform='translate3d('+(-cx*p)+'px,'+(-cy*p+s*p/90)+'px,0)'});if(!reduz)requestAnimationFrame(pa)})();
+// particulas roxas e douradas
+var cv=document.getElementById('estrelas'),x=cv.getContext('2d'),P=[];
+function rs(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight}rs();addEventListener('resize',rs);
+for(var i=0;i<90;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,v:Math.random()*.0012+.0003,d:(Math.random()-.5)*.0006,a:Math.random()*6,o:Math.random()<.45});
+(function f(){x.clearRect(0,0,cv.width,cv.height);P.forEach(function(q){q.y-=q.v;q.x+=q.d;if(q.y<-.02){q.y=1.02;q.x=Math.random()}var al=.3+.5*Math.abs(Math.sin(q.a+=.02));x.beginPath();x.arc(q.x*cv.width,q.y*cv.height,q.r,0,7);x.fillStyle=q.o?'rgba(240,205,128,'+al+')':'rgba(168,117,255,'+al+')';x.shadowBlur=10;x.shadowColor=q.o?'#f0cd80':'#a875ff';x.fill()});if(!reduz)requestAnimationFrame(f)})();
+// frase digitando
+var frases=['Você joga. A Dona cuida do resto.','Next Target que não pega morto.','Seu BP curando sozinho.','Matou? O jogo faz o show.'],fi=0,ci=0,apaga=false,dg=document.getElementById('digita');
+(function tp(){var t=frases[fi];if(!apaga){ci++;dg.textContent=t.slice(0,ci);if(ci===t.length){apaga=true;return setTimeout(tp,2200)}}else{ci--;dg.textContent=t.slice(0,ci);if(ci===0){apaga=false;fi=(fi+1)%frases.length}}setTimeout(tp,apaga?28:55)})();
+// demo ao vivo: liga os botoes e solta o banner de kill
+var tgs=[].slice.call(document.querySelectorAll('.tg')),alvo=document.getElementById('alvo'),kill=document.getElementById('kill'),flash=document.getElementById('flash');
+var nomes=['DarkLord','xXSlayerXx','Healerzinha','Tankao','ArcherBR','MagoNegro'],kills=['se_fudeu.png','mk_double.png','mk_triple.png','mk_quadra.png'],kn=0;
+function liga(n){if(n<tgs.length){tgs[n].classList.add('on');return setTimeout(function(){liga(n+1)},650)}ciclo()}
+function ciclo(){var nm=nomes[Math.floor(Math.random()*nomes.length)];alvo.innerHTML='Next Target: <strong>'+nm+'</strong>';
+ setTimeout(function(){alvo.innerHTML='<strong>'+nm+'</strong> morreu';kill.src=kills[kn%kills.length];kn++;kill.classList.remove('on');flash.classList.remove('on');void kill.offsetWidth;kill.classList.add('on');flash.classList.add('on')},1500);
+ setTimeout(ciclo,kn%kills.length===0?6500:3600)}
+setTimeout(function(){liga(0)},2200);
+// banners de kill
+var g=document.getElementById('bnGrade'),figs=[].slice.call(g.querySelectorAll('figure')),big=document.getElementById('bnBig'),st=document.getElementById('bnStreak'),bi=0,tm;
+function sel(n){bi=n;figs.forEach(function(f){f.classList.remove('on')});figs[n].classList.add('on');big.src='';void big.offsetWidth;big.src=figs[n].querySelector('img').src;st.textContent=figs[n].dataset.s}
+function reset(){clearInterval(tm);tm=setInterval(function(){sel((bi+1)%figs.length)},2200)}
 figs.forEach(function(f,n){f.onclick=function(){sel(n);reset()}});
-function passo(){sel((i+1)%figs.length)}
-function reset(){clearInterval(timer);timer=setInterval(passo,2200)}
-var sec=document.getElementById('banners'),ligado=false;
-function liga(){if(ligado)return;var r=sec.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){ligado=true;reset()}}
-addEventListener('scroll',liga);liga();})();</script>
+new IntersectionObserver(function(es){if(es[0].isIntersecting)reset();else clearInterval(tm)}).observe(document.getElementById('banners'));
+// skins
+function arq(n){return 'provador/'+n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_')+'.jpg'}
+function vestir(s){var n=s.querySelector('span').textContent,im=document.getElementById('palco-img'),sv=document.getElementById('palco-svg');document.querySelector('.loja-pe b').textContent=n;document.getElementById('palco-nome').textContent=n;var t=new Image();t.onload=function(){im.src=t.src;im.hidden=false;sv.style.display='none';im.style.animation='none';void im.offsetWidth;im.style.animation=''};t.onerror=function(){im.hidden=true;sv.style.display=''};t.src=arq(n)}
+document.querySelectorAll('.slot').forEach(function(s){s.onclick=function(){document.querySelectorAll('.slot').forEach(function(o){o.classList.remove('sel')});s.classList.add('sel');vestir(s)}});
+vestir(document.querySelector('.slot.sel'));
+// zoom
+document.querySelectorAll('.zoomavel,.showPar img').forEach(function(i){i.onclick=function(){var z=document.getElementById('zoom');z.firstChild.src=i.src;z.style.display='flex'}});
+})();
+</script>
 </body>
 </html>

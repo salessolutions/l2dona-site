@@ -1,0 +1,77 @@
+/* DonaWiki - tema clean (roxo + dourado), carregado por ultimo em todas as paginas da wiki */
+:root{--ouro:#e3bd6d;--ouro2:#b88a3e;--fundo:#0b0614;--borda:rgba(227,189,109,.22);--card:rgba(255,255,255,.04);--txt:#e9e4f2;--roxo:#8b5cf6}
+body{background:radial-gradient(ellipse 80% 50% at 85% 0%,rgba(139,92,246,.22),transparent 60%),radial-gradient(ellipse 60% 40% at 0% 30%,rgba(91,47,179,.18),transparent 60%),linear-gradient(180deg,#0b0614,#0e0819 50%,#0b0614) fixed;color:var(--txt);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:Cinzel,serif;font-weight:600}
+h1{background:linear-gradient(180deg,#fff0c9,#e3bd6d 55%,#b88a3e);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important}
+/* topo */
+nav.topo{background:rgba(11,6,20,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(227,189,109,.15)}
+nav.topo .wrap{height:66px}
+.logo{font-family:Cinzel,serif;font-weight:600;font-size:1.45rem;letter-spacing:.06em;background:linear-gradient(180deg,#fff0c9,#e3bd6d 55%,#b88a3e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{-webkit-text-fill-color:#d8d0e6;font-family:Inter,sans-serif;font-size:.55rem;letter-spacing:.45em}
+nav.topo ul{font-family:Inter,sans-serif;font-size:.86rem;gap:20px}
+nav.topo ul a{color:#cfc7de}nav.topo ul a:hover{color:var(--ouro)}
+.dd .menu div{background:rgba(20,12,34,.96);border:1px solid var(--borda);border-radius:14px;backdrop-filter:blur(12px)}
+.dd .menu a{font-family:Inter,sans-serif!important;color:#e9e4f2!important;border-radius:9px}
+.dd .menu a:hover{background:rgba(139,92,246,.18)!important;color:var(--ouro)!important}
+/* botoes em pilula */
+.btn{font-family:Inter,sans-serif;font-weight:700;letter-spacing:.01em;border:0;border-radius:999px;background:linear-gradient(180deg,#f7dc98 0%,#e0b25e 45%,#b8853a 100%);color:#2a1806;text-shadow:none;box-shadow:0 8px 24px rgba(227,189,109,.25),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn:hover{filter:brightness(1.07)}
+.btn-zap{background:linear-gradient(180deg,#5df59b,#25d366 55%,#128c4a);color:#04210f}
+/* cabecalho, busca */
+.crumb{font-family:Inter,sans-serif;color:#a59cb8}
+.head .sub,.head p{color:#a59cb8;font-family:Inter,sans-serif}
+.busca{border:1px solid var(--borda);border-radius:999px;background:rgba(255,255,255,.05);backdrop-filter:blur(10px)}
+.busca:focus-within{border-color:var(--ouro);box-shadow:0 0 0 4px rgba(227,189,109,.12)}
+input,select,textarea{font-family:Inter,sans-serif}
+/* caixas de vidro */
+.ad,.promo,aside,section.sec,.box,table.lst,.mapa{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025))!important;border:1px solid var(--borda)!important;border-radius:18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 20px 50px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06)}
+table.lst{border-radius:14px;overflow:hidden;border-collapse:separate;border-spacing:0}
+.ad{background:linear-gradient(90deg,rgba(139,92,246,.2),rgba(227,189,109,.08))!important}
+.ad span,.promo p{color:#d6cde6}
+.promo{background:radial-gradient(ellipse at 50% 0%,rgba(139,92,246,.28),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02))!important}
+section.sec>h2{border-bottom:1px solid var(--borda)}
+section.sec h3{color:#f0d79a}
+section.sec p,section.sec ul,section.sec ol{color:#cfc7de}
+section.sec b{color:#fff0c9}
+aside{border-radius:18px}
+aside h4{font-family:Inter,sans-serif;color:#a59cb8}
+aside a{font-family:Inter,sans-serif;border-radius:9px}
+aside a:hover{background:rgba(139,92,246,.15)}
+aside a.on{background:rgba(227,189,109,.12)}
+/* abas, filtros, tabelas */
+.tabs a{font-family:Inter,sans-serif;border-radius:999px;border:1px solid var(--borda);background:rgba(255,255,255,.04);color:#cfc7de}
+.tabs a.on{background:linear-gradient(180deg,#f7dc98,#c9964a);color:#2a1806;border-color:transparent;box-shadow:none}
+.tabs{gap:8px;margin-bottom:10px}
+.filt{background:rgba(255,255,255,.03);border:1px solid var(--borda);border-radius:14px}
+.filt b{font-family:Inter,sans-serif;color:#a59cb8}
+.filt a{border-radius:999px;color:#cfc7de}
+.filt a.on{background:rgba(139,92,246,.22);border-color:rgba(139,92,246,.6);color:#fff}
+table.lst th,.tab th{font-family:Inter,sans-serif;font-weight:600;letter-spacing:.04em;background:rgba(139,92,246,.14);color:var(--ouro);border-bottom:1px solid var(--borda)}
+table.lst td{border-bottom:1px solid rgba(255,255,255,.06)}
+table.lst tr.lk:hover td{background:rgba(139,92,246,.1)}
+.tab th,.tab td{border-color:rgba(255,255,255,.08)}
+.tab{border-radius:12px;overflow:hidden}
+.kv div{border-bottom:1px solid rgba(255,255,255,.06)}
+.kv span,.nm small,.box h3{color:#a59cb8}
+.box h3{font-family:Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;font-size:.75rem}
+.ic{border-color:rgba(227,189,109,.3);border-radius:8px;background:#140c22}
+.pag a{border-radius:999px;border-color:var(--borda)}
+.pag a.on{background:rgba(227,189,109,.15)}
+.nota,.dlg{border-left-color:var(--roxo);background:rgba(139,92,246,.08);color:#d6cde6}
+.tag{font-family:Inter,sans-serif;font-weight:700;border-radius:999px;background:linear-gradient(180deg,#f7dc98,#c9964a)}
+.chips a{border-radius:999px;border-color:var(--borda);background:rgba(255,255,255,.04)}
+.steps li{border-bottom:1px solid rgba(255,255,255,.06)}
+.steps li::before{background:linear-gradient(180deg,#f7dc98,#b8853a)}
+details summary{font-family:Inter,sans-serif;font-weight:600}
+/* rodape */
+footer{border-top:1px solid rgba(227,189,109,.15);background:rgba(0,0,0,.25);color:#8a80a0}
+::selection{background:rgba(139,92,246,.45)}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#0b0614}::-webkit-scrollbar-thumb{background:#3a2560;border-radius:10px}
+/* paineis especificos (skills, augmentos, calculadoras, itens) */
+.lista,.det,.classes,.calc,.como div,.res{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025))!important;border:1px solid var(--borda)!important;border-radius:18px!important;backdrop-filter:blur(10px)}
+.det th{background:#1a1030!important}
+.det .desc{background:rgba(139,92,246,.08)!important}
+.racas button,.abas button,.abas a,.chips button{font-family:Inter,sans-serif!important;border-radius:999px!important;border:1px solid var(--borda)!important;background:rgba(255,255,255,.04)!important;color:#cfc7de!important}
+.racas button.on,.abas button.on,.abas a.on,.chips button.on{background:linear-gradient(180deg,#f7dc98,#c9964a)!important;color:#2a1806!important;border-color:transparent!important}
+.campo select,.campo input,.attr div,.sets .pc a{background:#140c22!important;border-color:rgba(227,189,109,.25)!important;border-radius:10px!important}
+.busca{background:rgba(255,255,255,.05)!important}

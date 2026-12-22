@@ -10,7 +10,7 @@
 <meta property="og:title" content="Roleta de Drop do Clã — Interface Dona">
 <meta property="og:description" content="Sorteie o drop do boss entre a party de forma justa.">
 <meta property="og:image" content="https://l2dona.com.br/og2.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cinzel+Decorative:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cinzel+Decorative:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="wiki-base.css">
 <style>
 .rol{display:grid;grid-template-columns:330px 1fr 330px;gap:18px;align-items:start;margin-top:16px}
@@ -54,7 +54,24 @@
 @media(max-width:1100px){.rol{grid-template-columns:1fr}.centro{order:-1}}
 </style>
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"><link rel="apple-touch-icon" href="favicon-180.png">
-</head>
+<link rel="stylesheet" href="wiki-clean.css">
+<style>
+.pn{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid rgba(227,189,109,.22);border-radius:18px;backdrop-filter:blur(10px);box-shadow:0 20px 50px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06)}
+.add input,.pn textarea{background:#140c22;border:1px solid rgba(227,189,109,.25);border-radius:12px;font-family:Inter,sans-serif}
+.add input:focus,.pn textarea:focus{border-color:#e3bd6d;box-shadow:0 0 0 3px rgba(227,189,109,.12)}
+.add button{background:linear-gradient(180deg,#f7dc98,#e0b25e 45%,#b8853a);border:0;color:#2a1806;border-radius:12px}
+.mini{border-radius:999px;background:rgba(139,92,246,.18);color:#e9e4f2;border:1px solid rgba(139,92,246,.5)}
+.lista li{border-bottom:1px solid rgba(255,255,255,.06)}
+.lista li.sel{background:rgba(139,92,246,.18);border-radius:10px}
+.cnt{font-family:Inter,sans-serif;color:#a59cb8}
+.wheelbox canvas{box-shadow:0 0 0 6px #1a0f2c,0 0 0 9px #c9964a,0 0 60px rgba(139,92,246,.45),0 0 30px rgba(227,189,109,.25)}
+.ponteiro{border-top-color:#f0cf85}
+.miolo{background:radial-gradient(circle at 40% 35%,#fff0c9,#e0b25e 50%,#8a5a1a);border-color:#1a0f2c;font-family:Cinzel,serif;font-weight:600}
+#win{background:rgba(11,6,20,.78);backdrop-filter:blur(6px)}
+#win .card{border:1px solid rgba(227,189,109,.5);border-radius:22px;background:radial-gradient(ellipse at 50% 0%,rgba(139,92,246,.35),transparent 70%),linear-gradient(180deg,#1c1030,#0e0819);box-shadow:0 0 80px rgba(139,92,246,.45)}
+#win .t{font-family:Inter,sans-serif;color:#a59cb8}
+#win .nome{font-family:Cinzel,serif;font-weight:600;background:linear-gradient(180deg,#fff0c9,#e3bd6d 55%,#b88a3e);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+</style></head>
 <body>
 <nav class="topo"><div class="wrap">
   <a href="index.html" class="logo">Dona<small>ROLETA</small></a>
@@ -116,7 +133,7 @@ var ZAP='5545998149999';
 document.querySelectorAll('.zap-link').forEach(function(a){a.href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(a.dataset.msg);a.target='_blank';a.rel='noopener'});
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var CORES=['#8a1f1f','#b8862f','#1f3f73','#2f6b3a','#5a2f73','#a0521d','#1d6b6b','#73203f','#3d4a8a','#6b5a1d','#2a2a2a','#8a3a8a'];
+var CORES=['#5b2fb3','#b8853a','#3a1f6e','#8b5cf6','#2a1748','#c9964a','#6d3fd1','#7a5420','#45237f','#a97ff0','#24133d','#9a6c2c'];
 var S={itens:[],part:[],hist:[],sel:0,remover:true};
 try{var sv=JSON.parse(localStorage.getItem('dona_roleta')||'null');if(sv)S=Object.assign(S,sv)}catch(e){}
 function salva(){try{localStorage.setItem('dona_roleta',JSON.stringify(S))}catch(e){}}
@@ -124,7 +141,7 @@ function ativos(){return S.part.filter(function(p){return !p.fora})}
 var rot=0, girando=false, cv=$('cv'), cx=cv.getContext('2d');
 function desenhaRoda(){
   var a=ativos(), n=a.length, R=490; cx.clearRect(0,0,1000,1000); cx.save(); cx.translate(500,500); cx.rotate(rot);
-  if(!n){cx.beginPath();cx.arc(0,0,R,0,Math.PI*2);cx.fillStyle='#1a1712';cx.fill();cx.fillStyle='#8a93a8';cx.font='600 40px Cinzel';cx.textAlign='center';cx.fillText('Adicione participantes',0,-120);cx.restore();return}
+  if(!n){cx.beginPath();cx.arc(0,0,R,0,Math.PI*2);cx.fillStyle='#160d26';cx.fill();cx.fillStyle='#8a93a8';cx.font='600 40px Inter';cx.textAlign='center';cx.fillText('Adicione participantes',0,-120);cx.restore();return}
   var ang=Math.PI*2/n;
   for(var i=0;i<n;i++){
     cx.beginPath();cx.moveTo(0,0);cx.arc(0,0,R,i*ang,(i+1)*ang);cx.closePath();cx.fillStyle=CORES[i%CORES.length];if(n>1&&i===n-1&&n%CORES.length===1)cx.fillStyle=CORES[5];cx.fill();

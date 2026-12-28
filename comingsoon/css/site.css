@@ -342,5 +342,3 @@ body:has(.cine.toca) .flu{opacity:0;visibility:hidden}
 .fim .refl{background:linear-gradient(0deg,#d8ae5e 10%,transparent 72%);-webkit-background-clip:text;background-clip:text;-webkit-mask:none;mask:none;will-change:transform}
 .brilho::after{animation-timing-function:steps(46)}
 .capa h1{font-size:clamp(2.5rem,6.3vw,5.2rem);width:max-content;max-width:none}
-
-.stm .tag{display:inline-block;width:max-content;font-size:.95rem;padding:8px 18px}@media(min-width:901px){.stm::before{background:linear-gradient(180deg,var(--bg),transparent 16%,transparent 84%,var(--bg)),linear-gradient(90deg,transparent 30%,rgba(11,6,20,.75) 55%)!important}.stm .s1{grid-column:2}}

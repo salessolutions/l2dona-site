@@ -1,4 +1,4 @@
-// Trailer, música, kits e mapa dos castelos.
+// Trailer, música, kits, mapa dos castelos, Hall dos Heróis e streamers.
 {
 const C = CONFIG, { esc, avisar } = SITE, { al, brilho, calmo, OURO, LILAS } = window.FX, $ = i => document.getElementById(i), seg = matchMedia("(max-width:760px)").matches;
 const real = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 0 });
@@ -42,9 +42,10 @@ const item = (nome, v, j) => {
   const q = Array.isArray(v) ? v[0] + " " : "", d = Array.isArray(v) ? v[1] : v;
   return `<li class="${v ? "" : "nao"}"><b style="background-position:${j * 100 / (K.itens.length - 1)}% 0" aria-hidden="true"></b><span>${esc(q + nome)}${v ? "" : `<i class="so"> (não incluído)</i>`}</span>${v ? d === 1 ? `<em class="ok"><i class="so">incluído</i></em>` : `<em>${esc(d)}</em>` : ""}</li>`;
 };
-const fim = new Date(K.ate || 0), promo = fim > Date.now() ? `<p class="pz">Promoção até ${fim.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit" })} às ${fim.toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" })}</p>` : "";
-$("kg").innerHTML = K.lista.map((k, i) => `<article class="kit k${i + 1}" data-n="${i + 1}"><canvas aria-hidden="true"></canvas><div class="bau"><i role="img" aria-label="Baú do kit ${esc(k.nome)}"></i></div>${k.selo ? `<span class="selo">${esc(k.selo)}</span>` : ""}<h3 class="ouro">${esc(k.nome)}</h3><p class="fr">${esc(k.frase)}</p><ul>${K.itens.map((t, j) => item(t, k.tem[j], j)).join("")}</ul><div class="pr"><s>${real(k.de)}</s><em>-${Math.round((1 - k.por / k.de) * 100)}%</em><strong><small>R$</small>${k.por.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</strong></div>${promo}<p class="tag" style="margin:14px 0 0">Disponível na abertura</p></article>`).join("");
-$("kn").textContent = "As vendas ainda não abriram. Não compre kits de ninguém antes da inauguração.";
+const fim = new Date(K.ate), promo = fim > Date.now() ? `<p class="pz">Promoção até ${fim.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit" })} às ${fim.toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" })}</p>` : "";
+$("kg").innerHTML = K.lista.map((k, i) => `<article class="kit k${i + 1}" data-n="${i + 1}"><canvas aria-hidden="true"></canvas><div class="bau"><i role="img" aria-label="Baú do kit ${esc(k.nome)}"></i></div>${k.selo ? `<span class="selo">${esc(k.selo)}</span>` : ""}<h3 class="ouro">${esc(k.nome)}</h3><p class="fr">${esc(k.frase)}</p><ul>${K.itens.map((t, j) => item(t, k.tem[j], j)).join("")}</ul><div class="pr"><s>${real(k.de)}</s><em>-${Math.round((1 - k.por / k.de) * 100)}%</em><strong><small>R$</small>${k.por.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}</strong></div>${promo}<button class="btn ${i > 1 ? "o" : ""}">Comprar ${esc(k.nome)}</button></article>`).join("");
+$("kn").textContent = K.exemplo ? "Itens, preços e prazo de exemplo. A compra está desligada nesta prévia." : "A compra está desligada nesta prévia.";
+$("kg").onclick = e => { if (e.target.closest(".btn")) avisar("Em breve. As compras abrem junto com o servidor."); };
 const VERM = brilho("rgba(255,190,140,.95)", "rgba(255,70,50,.3)");
 let mira = -1; const vezes = { t: 0, i: 0 };
 const kits = [...$("kg").children].map((el, i) => {
@@ -97,9 +98,22 @@ function proximaSiege() { const s = C.siege, [h, m] = s.hora.split(":").map(Numb
 const sg = proximaSiege(); let cs = 4;
 $("pinos").innerHTML = C.castelos.map((c, i) => `<button data-i="${i}" style="left:${c[1]}%;top:${c[2]}%;--k:${C.clas[c[3]] || "#cfc5e0"}"><i></i><span>${esc(c[0])}</span></button>`).join("");
 function castelo(i) { cs = i; const c = C.castelos[i], n = C.castelos.filter(x => x[3] === c[3]).length; [...$("pinos").children].forEach((b, k) => b.setAttribute("aria-pressed", k === i));
-  $("mp").innerHTML = `<h3 class="ouro">${esc(c[0])}</h3><div class="dn">${brasao(c[3])}<div><small>Dono</small><b style="color:${C.clas[c[3]] || "#fff"}">${esc(c[3] || "Sem dono")}</b><span>${c[3] ? n + (n > 1 ? " castelos no mapa" : " castelo no mapa") : "Esperando o primeiro clã"}</span></div></div><p class="sg">Próxima siege</p><p class="sd"><b>${sg.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", weekday: "long", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</b><span id="sfal"></span></p>`; falta(); }
+  $("mp").innerHTML = `<h3 class="ouro">${esc(c[0])}</h3><div class="dn">${brasao(c[3])}<div><small>Dono</small><b style="color:${C.clas[c[3]] || "#fff"}">${esc(c[3] || "Sem dono")}</b><span>${c[3] ? n + (n > 1 ? " castelos no mapa" : " castelo no mapa") : "Esperando o primeiro clã"}</span></div></div><p class="sg">Próxima siege</p><p class="sd"><b>${sg.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", weekday: "long", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</b><span id="sfal"></span></p>${C.donosExemplo ? `<p class="nota">Donos de exemplo até a primeira siege.</p>` : ""}`; falta(); }
 function falta() { const s = Math.max(0, (sg - Date.now()) / 1000), e = $("sfal"); if (e) e.textContent = `Faltam ${Math.floor(s / 86400)} dias, ${Math.floor(s / 3600 % 24)} h e ${Math.floor(s / 60 % 60)} min`; }
 $("pinos").onclick = e => { const b = e.target.closest("button"); if (b) castelo(+b.dataset.i); }; castelo(cs); setInterval(falta, 30000);
 
-const pz = () => { const s = (new Date(K.ate || 0) - Date.now()) / 1000; $("kpz").textContent = s > 0 ? `Preço de lançamento até ${new Date(K.ate).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo", day: "numeric", month: "long" })}. Faltam ${Math.floor(s / 86400)} dias.` : "Escolha como você quer começar."; }; pz();
+// ---- Hall dos Heróis
+let hr = 2; const N = C.herois.length;
+$("est").innerHTML = C.herois.map((h, i) => `<button data-i="${i}" aria-label="Ver ${esc(h[1])}"><i class="fx1"></i><img src="img/h-${h[0]}.webp" alt="Estátua de ${esc(h[2])}" loading="lazy"><b class="ped">${esc(h[1])}</b></button>`).join("");
+function heroi(i) { hr = i; const h = C.herois[i]; [...$("est").children].forEach((b, k) => { let d = (k - i + N) % N; if (d > N / 2) d -= N; b.style.setProperty("--d", d); b.style.setProperty("--a", Math.abs(d)); b.classList.toggle("on", !d); }); $("hq").innerHTML = `<h3>${esc(h[1])}</h3><p>${esc(h[2])}, clã ${esc(h[3])}</p><strong class="ouro">${h[4]} vitórias na Olimpíada</strong>`; }
+heroi(hr); $("est").onclick = e => { const b = e.target.closest("button"); if (b) { clearInterval(hrel); heroi(+b.dataset.i); } };
+let hrel, hv = false; ver($("hall"), on => hv = on); if (!calmo) hrel = setInterval(() => { if (hv && !$("hall").matches(":hover")) heroi((hr + 1) % N); }, 6000);
+$("hn").textContent = C.heroisExemplo ? "Heróis de exemplo. Os primeiros de verdade saem no fim da primeira Olimpíada." : "";
+
+// ---- streamers
+const M = C.streamers;
+$("smt").innerHTML = `<h3>Metas da live${M.exemplo ? ` <span class="tag">Exemplo</span>` : ""}</h3>` + M.metas.map(m => `<div class="me"><p><span>${esc(m[0])}</span><b>${esc(m[1])}</b></p><i><u style="--w:${m[2]}%"></u></i></div>`).join("");
+$("scn").innerHTML = M.canais.map(c => `<div class="cn1"><span class="mi" style="background-image:url(img/${c[4]}-p.webp)"></span><div><b>${esc(c[0])}</b><small>${esc(c[2])}</small></div><p><em>Ao vivo</em>${c[3]} no ${esc(c[1])}</p></div>`).join("");
+$("sn").textContent = M.exemplo ? "Canais, público e metas de exemplo." : ""; $("sins").onclick = () => avisar("Em breve. A inscrição de streamers abre junto com o servidor.");
+const pz = () => { const s = (new Date(K.ate) - Date.now()) / 1000; $("kpz").textContent = s > 0 ? `Preço de lançamento até ${new Date(K.ate).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo", day: "numeric", month: "long" })}. Faltam ${Math.floor(s / 86400)} dias.` : "Escolha como você quer começar."; }; pz();
 }

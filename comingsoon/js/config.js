@@ -1,8 +1,10 @@
 // Tudo que muda no site fica aqui. Horários no fuso de Brasília.
 const CONFIG = {
-  discord: { convite: "", widgetId: "", segundos: 20 }, // convite: "https://discord.gg/xxxx". Vazio, o site esconde todos os botões do Discord
+  discord: { convite: "", widgetId: "", segundos: 20 }, // convite: "https://discord.gg/xxxx". Vazio, o botão avisa "em breve"
   abertura: "2027-03-01T19:00:00-03:00", // inauguração: 1º de março de 2027, 19h de Brasília
+  aberturaExemplo: false,                 // mude para false quando a data for a real
   status: "Em teste fechado",
+  downloads: { cliente: "", patch: "", patchLimpo: "" },
   eventos: [
     { nome: "Team vs Team", horas: ["11:00", "14:00", "17:00", "20:00", "23:00"], texto: "Dois times, cinco minutos de luta." },
     { nome: "Capture the Flag", horas: ["00:00", "13:00", "18:00"], texto: "Roube a bandeira e volte vivo." },
@@ -29,16 +31,18 @@ const CONFIG = {
     ["Regras de jogo", [["Buffs", "30 espaços"], ["Contas por PC", "1"], ["Clãs por aliança", "2"], ["Reinício diário", "05:10"]]]
   ],
   enchant: { seguro: 3, maximo: 16, chance: 70 }, // igual ao enchants.xml do servidor
-  castelos: [ // nome, posição no mapa (%); o quarto valor é o clã dono
-    ["Gludio", 53.27, 57.21], ["Dion", 64.55, 68.09], ["Giran", 88.63, 64.86], ["Oren", 78.26, 39.0], ["Aden", 93.03, 35.15],
-    ["Innadril", 93.61, 90.38], ["Goddard", 91.36, 25.41], ["Rune", 58.97, 26.33], ["Schuttgart", 72.94, 8.44]
+  // Mapa vivo: castelo, posição no mapa (%), dono, desde quando. Donos de EXEMPLO até o servidor abrir.
+  donosExemplo: true,
+  castelos: [
+    ["Gludio", 53.27, 57.21, "Corvos"], ["Dion", 64.55, 68.09, "Vigília"], ["Giran", 88.63, 64.86, "Aurora"], ["Oren", 78.26, 39.0, "Legado"], ["Aden", 93.03, 35.15, "Aurora"],
+    ["Innadril", 93.61, 90.38, "Vigília"], ["Goddard", 91.36, 25.41, "Legado"], ["Rune", 58.97, 26.33, "Aurora"], ["Schuttgart", 72.94, 8.44, "Corvos"]
   ],
-  clas: {}, // cor de cada clã no mapa
+  clas: { "Aurora": "#e3bd6d", "Legado": "#ff6a5a", "Vigília": "#6fb4ff", "Corvos": "#a87bff" },
   siege: { dia: 6, hora: "16:00", semanas: 2 }, // 6 = sábado
-  // Kits iniciais. Cada item segue a ordem das figuras em img/kit-itens.webp.
+  // Kits iniciais, definidos por Bruno em 28/12/2026. Cada item segue a ordem das figuras em img/kit-itens.webp.
   // Em "tem": 0 = não vem no kit, 1 = vem (aparece ✓), texto = o que aparece à direita, ["1x", "5d"] = quantidade antes do nome.
   kits: {
-    ate: "", // fim da promoção, ex. "2027-03-31T23:59:00-03:00"; vazio não mostra prazo
+    exemplo: false, ate: "2027-01-11T23:59:00-03:00",
     itens: ["Ticket Armor A Grade", "Ticket Weapon A Grade", "Ticket Jewel A Grade", "Lucky Rune", "Status VIP", "Status Noblesse", "1000x CP Potion"],
     lista: [
       { nome: "Basic", frase: "Para começar bem", tem: ["+6", "+6", "+6", "12h", 0, 0, 0], de: 99.99, por: 49.99 },
@@ -46,6 +50,14 @@ const CONFIG = {
       { nome: "Premium", frase: "Para já chegar brigando", tem: ["+6", "+6", "+6", "12h", ["1x", "15d"], 1, 0], de: 199.99, por: 99.99 },
       { nome: "Elite", frase: "Para quem quer o trono", tem: ["+6", "+6", "+6", "12h", ["2x", "15d"], 1, 1], de: 299.99, por: 119.99, selo: "Mais completo" }
     ]
+  },
+  // Hall dos Heróis de EXEMPLO: estátua, nome, classe, clã, vitórias na Olimpíada
+  heroisExemplo: true,
+  herois: [["muse", "Isolde", "Mystic Muse", "Vigília", 41], ["duelist", "Velkarion", "Duelist", "Aurora", 47], ["screamer", "Nyssara", "Storm Screamer", "Aurora", 52], ["templar", "Mirelle", "Eva's Templar", "Aurora", 38], ["hiero", "Lunareth", "Hierophant", "Vigília", 36]],
+  // Streamers: metas e canais de EXEMPLO. Não dizemos qual é o prêmio.
+  streamers: {
+    exemplo: true, metas: [["Tempo ao vivo", "3 horas", 78], ["Média de público", "10 pessoas", 60], ["L2DONA no título da live", "Sim", 100]],
+    canais: [["Dreymor", "Twitch", "Siege de treino em Giran", 214, "castelo"], ["Kaelthor", "YouTube", "Subindo de Titan do zero", 132, "dragao"], ["Lunareth", "Twitch", "PvP na madrugada", 87, "noite"]]
   },
   // Vitrine grade S, dos modelos originais do Interlude: botão, nome no jogo, atributo, imagem, espessura e limite do giro
   armas: [
@@ -63,8 +75,24 @@ const CONFIG = {
     ["Set leve", "Draconic Leather", "Grade S, para arqueiros e adagas", "a-s-draconic", 0.06, 0.34],
     ["Set de mago", "Major Arcana", "Grade S, para quem conjura", "a-s-arcana", 0.05, 0.34]
   ],
+  // Ranking de exemplo: trocar pelos dados do banco quando o servidor abrir.
+  ranking: [
+    ["Velkarion", "Aurora", 1284, 31, "12d 4h"], ["Nyssara", "Aurora", 1197, 12, "11d 20h"], ["Dreymor", "Legado", 1105, 88, "13d 2h"],
+    ["Isolde", "Vigília", 968, 9, "9d 15h"], ["Kaelthor", "Legado", 921, 142, "10d 7h"], ["Sombrio", "Corvos", 874, 203, "12d 18h"],
+    ["Lunareth", "Vigília", 803, 4, "8d 11h"], ["Thargon", "Corvos", 756, 67, "9d 3h"], ["Mirelle", "Aurora", 702, 17, "7d 22h"], ["Orvak", "Legado", 655, 54, "8d 1h"]
+  ],
+  bonus: [[50, 10], [500, 15], [1000, 20]], // [a partir de, % de bônus] exemplo
   noticias: [
-    ["28 de dezembro de 2026", "L2DONA entra em teste fechado", "Estamos ajustando cliente, eventos e balanceamento antes de abrir as portas. A inauguração é no dia 1º de março de 2027, às 19h."],
+    ["28 de dezembro de 2026", "L2DONA entra em teste fechado", "O servidor já sobe e estamos ajustando cliente, eventos e balanceamento antes de abrir as portas. A inauguração é no dia 1º de março de 2027, às 19h."],
     ["28 de dezembro de 2026", "Vai ser 200x", "Experiência e SP em 200x, adena em 2x e drop em 1x. Você chega rápido ao fim da subida e o resto se decide na luta."]
+  ],
+  regras: [
+    ["Respeito", "Racismo, xenofobia, assédio e ameaça não são tolerados em nenhum chat."],
+    ["Nada de bot ou programa externo", "O auto farm do servidor é o único automático permitido."],
+    ["Bug se avisa", "Achou uma falha? Conte para a equipe. Usar em benefício próprio dá punição."],
+    ["Ninguém da equipe pede sua senha", "Quem pedir está tentando roubar sua conta."],
+    ["Não se passe pela equipe", "Fingir ser GM ou suporte dá banimento."],
+    ["1 conta por PC", "Cada computador joga com uma conta só. Vale para todo mundo."],
+    ["Doação não compra perdão", "Quem doa segue as mesmas regras."]
   ]
 };

@@ -7,6 +7,10 @@ function avisar(t) { const a = $("aviso"); (document.querySelector("dialog[open]
 
 // conteúdo
 $("inf").innerHTML = C.info.map(([t, l]) => `<div><h2 class="ouro">${esc(t)}</h2><dl>${l.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></div>`).join("");
+$("rg").innerHTML = C.regras.map(([t, d]) => `<li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("");
+$("dl").innerHTML = [["Cliente Interlude", "O jogo completo. Baixe se ainda não tem o Lineage 2 Interlude instalado.", C.downloads.cliente], ["Patch L2DONA com interface", "Sistema, texturas e interface do servidor. Extraia dentro da pasta do jogo.", C.downloads.patch], ["Patch L2DONA limpo", "Só o necessário para entrar, com a interface original do Interlude.", C.downloads.patchLimpo]]
+  .map(([t, d, u]) => `<li><div><h3>${t}</h3><p>${d}</p></div>${u ? `<a class="btn o" href="${esc(u)}">Baixar</a>` : `<span class="tag" style="margin:0;justify-self:start">Disponível em breve</span>`}</li>`).join("");
+
 const lutas = C.recursos.filter(r => r[3]); let lt = 0, lrel;
 $("lfundos").innerHTML = lutas.map(r => `<img src="img/${r[3]}.webp" alt="" loading="lazy" style="object-position:${r[4]}">`).join("");
 $("labas").innerHTML = lutas.map((r, i) => `<button data-i="${i}">${esc(r[0])}${r[2] ? `<span class="tag">${esc(r[2])}</span>` : ""}</button>`).join("");
@@ -16,6 +20,11 @@ if (!matchMedia("(prefers-reduced-motion:reduce)").matches) lrel = setInterval((
 const ic = ["M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z", "M20 12a8 8 0 1 1-3-6.200M20 3v4h-4M12 8v4l3 2", "M12 3c3 2 5 2 8 2 0 8-2 13-8 16C6 18 4 13 4 5c3 0 5 0 8-2z", "M4 10h16l-1-5H5zM5 10v10h14V10M10 20v-6h4v6"];
 $("min").innerHTML = C.recursos.filter(r => !r[3]).map((r, i) => `<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ic[i % 4]}"/></svg><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></li>`).join("");
 $("not").innerHTML = C.noticias.map(([d, t, x]) => `<article class="vd"><div><p>${esc(d)}</p><h3>${esc(t)}</h3><p>${esc(x)}</p></div></article>`).join("");
+const metal = ["--a:#ffe9ae;--b:#b07a2c;--c:rgba(240,190,90,.7)", "--a:#f3f1fa;--b:#8f8aa6;--c:rgba(200,195,235,.45)", "--a:#f0b68a;--b:#8a4a26;--c:rgba(220,130,80,.45)"];
+const podio = k => $("podio").innerHTML = [...C.ranking].sort((a, b) => b[k] - a[k]).slice(0, 3).map((r, i) => `<li class="vd" style="${metal[i]}"><div class="med">${i + 1}</div><h3>${esc(r[0])}</h3><p class="mut">${esc(r[1])}</p><strong class="ouro">${num(r[k])} ${k === 2 ? "PvPs" : "PKs"}</strong></li>`).join("");
+podio(2);
+$("pabas").onclick = e => { const b = e.target.closest("button"); if (!b) return; all("#pabas button").forEach(x => x.setAttribute("aria-pressed", x === b)); podio(+b.dataset.k); };
+
 // galeria
 const fotos = [["terraco", "Elfa na sacada ao pôr do sol"], ["dragao", "Elfa com o orbe e o dragão no céu"], ["maga", "Maga de cajado diante do castelo"], ["noite", "Elfa na varanda sobre as cachoeiras"], ["castelo", "Castelo sob a lua cheia"], ["petalas", "Elfa entre pétalas roxas"], ["rainha", "Elfa no terraço do castelo"], ["lago", "Elfa e o castelo do lago"]];
 $("gal").innerHTML = fotos.map(([f, a]) => `<button data-f="${f}" aria-label="Ampliar: ${a}"><img src="img/${f}-p.webp" alt="${a}" loading="lazy"></button>`).join("");
@@ -40,9 +49,42 @@ function tique() {
   $("conta").hidden = f <= 0;
   if (f > 0) { const v = [f / 86400, f / 3600 % 24, f / 60 % 60, f % 60].map(x => String(Math.floor(x)).padStart(2, "0")); if (!$("conta").firstChild) $("conta").innerHTML = ["dias", "horas", "minutos", "segundos"].map(n => `<div><b class="ouro"></b><span>${n}</span></div>`).join(""); $("conta").querySelectorAll("b").forEach((b, k) => { if (b.textContent !== v[k]) { b.textContent = v[k]; b.classList.remove("bate"); void b.offsetWidth; b.classList.add("bate"); } }); }
   $("ate").textContent = f > 0 ? "A guerra começa em" : C.abertura ? "O servidor está aberto" : "Data da abertura em breve";
-  $("st").textContent = f > 0 ? ("Abre em " + new Date(C.abertura).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "long", timeStyle: "short" }).replace(/^1 /, "1º ") + ". ") + C.status + "." : C.status + ".";
+  $("st").textContent = f > 0 ? (C.aberturaExemplo ? "Data de exemplo. " : "Abre em " + new Date(C.abertura).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "long", timeStyle: "short" }).replace(/^1 /, "1º ") + ". ") + C.status + "." : C.status + ".";
 }
 tique(); setInterval(tique, 1000);
+
+// ranking
+const abas = { "Top PvP": 2, "Top PK": 3, "Top online": 4, "Clãs": 0, "Heróis": 0, "Olimpíada": 0, "Castelos": 0 };
+const vazio = { "Heróis": "Ainda não há heróis. O primeiro grupo sai no fim da primeira Olimpíada, que dura duas semanas.", "Olimpíada": "A Olimpíada ainda não começou. As lutas serão das 18:00 às 00:00." };
+const hr = t => { const m = t.match(/(\d+)d (\d+)h/); return m[1] * 24 + +m[2]; };
+function mostrar(a) {
+  $("abas").innerHTML = Object.keys(abas).map(k => `<button aria-pressed="${k === a}">${k}</button>`).join("");
+  const ex = `<p class="nota">Nomes e números de exemplo. O ranking real aparece quando o servidor abrir.</p>`;
+  let h;
+  if (vazio[a]) h = `<p class="lead">${vazio[a]}</p>`;
+  else if (a === "Castelos") h = `<table><thead><tr><th></th><th>Castelo</th><th>Dono</th><th>Siege</th></tr></thead><tbody>${C.castelos.map((c, i) => `<tr><td>${i + 1}</td><td>${esc(c[0])}</td><td>${esc(c[3] || "Sem dono")}</td><td>Sábado, 16:00</td></tr>`).join("")}</tbody></table>` + (C.donosExemplo ? `<p class="nota">Donos de exemplo. O mapa real começa na primeira siege.</p>` : "");
+  else if (a === "Clãs") {
+    const m = {}; C.ranking.forEach(r => { const c = m[r[1]] ||= [0, 0]; c[0]++; c[1] += r[2]; });
+    h = `<table><thead><tr><th></th><th>Clã</th><th class="n">No top 10</th><th class="n">PvPs</th></tr></thead><tbody>${Object.entries(m).sort((x, y) => y[1][1] - x[1][1]).map(([c, v], i) => `<tr><td>${i + 1}</td><td>${esc(c)}</td><td class="n">${v[0]}</td><td class="n">${num(v[1])}</td></tr>`).join("")}</tbody></table>` + ex;
+  } else {
+    const k = abas[a], v = r => k === 4 ? hr(r[4]) : r[k];
+    h = `<table><thead><tr><th></th><th>Nome</th><th>Clã</th><th class="n">${["PvPs", "PKs", "Tempo"][k - 2]}</th></tr></thead><tbody>${[...C.ranking].sort((x, y) => v(y) - v(x)).map((r, i) => `<tr><td>${i + 1}</td><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td class="n">${k === 4 ? esc(r[4]) : num(r[k])}</td></tr>`).join("")}</tbody></table>` + ex;
+  }
+  $("tab").innerHTML = h;
+}
+$("abas").onclick = e => { if (e.target.matches("button")) { mostrar(e.target.textContent); $("abas").querySelector("[aria-pressed=true]").focus(); } };
+mostrar("Top PvP");
+
+// doação
+function calc() {
+  const v = Math.max(0, Math.floor(+$("d-valor").value || 0)), f = [...C.bonus].reverse().find(b => v >= b[0]), b = f ? Math.floor(v * f[1] / 100) : 0;
+  $("d-tot").textContent = num(v + b) + " Dona Coin";
+  $("d-det").textContent = b ? `${num(v)} da doação e ${num(b)} de bônus` : `Doe R$ ${C.bonus[0][0]} ou mais para ganhar bônus`;
+  $("fx").innerHTML = C.bonus.map(x => `<li class="${x === f ? "on" : ""}"><span>A partir de R$ ${num(x[0])}</span><span>+${x[1]}%</span></li>`).join("");
+}
+$("d-valor").oninput = calc; calc();
+$("fdoar").onsubmit = e => { e.preventDefault(); avisar("Em breve. As doações abrem junto com o servidor."); };
+all("[data-demo]").forEach(f => f.onsubmit = e => { e.preventDefault(); avisar(f.dataset.demo); });
 
 // janela do Discord: abre sozinha ao entrar e fecha depois da contagem
 const dlg = $("dlg"), D = C.discord; let rel;
@@ -60,14 +102,13 @@ function abrirDiscord(auto) {
   passo(); rel = setInterval(passo, 1000);
 }
 dlg.onclose = parar;
-const temDc = /^https:\/\/(discord\.gg|discord\.com\/invite)\/./.test(D.convite);
-if (!temDc) all("[data-dc]").forEach(b => { b.hidden = true; b.style.display = "none"; }), document.querySelector(".disc").style.display = "none";
 all("[data-dc]").forEach(b => b.onclick = () => abrirDiscord(false));
 all("[data-x]").forEach(b => b.onclick = () => b.closest("dialog").close());
 all("dialog").forEach(d => d.onclick = e => { if (e.target === d) d.close(); });
 if (/^https:\/\/(discord\.gg|discord\.com)\//.test(D.convite)) { const a = document.createElement("a"); a.className = "btn d"; a.href = D.convite; a.target = "_blank"; a.rel = "noopener"; a.innerHTML = $("ir").innerHTML; $("ir").replaceWith(a); }
+else $("ir").onclick = () => avisar("Em breve. O convite do Discord sai antes da abertura.");
 // com o trailer tocando, espera ele acabar
-if (temDc) setTimeout(function abre() { if (document.querySelector(".cine.toca")) return setTimeout(abre, 1500); if (!document.querySelector("dialog[open]")) abrirDiscord(true); }, matchMedia("(prefers-reduced-motion:reduce)").matches ? 1200 : 6500);
+setTimeout(function abre() { if (document.querySelector(".cine.toca")) return setTimeout(abre, 1500); if (!document.querySelector("dialog[open]")) abrirDiscord(true); }, matchMedia("(prefers-reduced-motion:reduce)").matches ? 1200 : 6500);
 
 // páginas
 const nav = $("nav"), menu = $("menu");

@@ -50,9 +50,9 @@ input:focus{outline:none;border-color:var(--ouro)}
     <div class="preco" id="preco">R$ 149,90</div>
     <div class="sub">Ativação da licença no seu PC · pagamento por Pix</div>
     <form id="form" autocomplete="on">
-      <label for="nome">Nome</label><input id="nome" name="name" required maxlength="80">
+      <label for="nome">Nome completo</label><input id="nome" name="name" required maxlength="80">
       <label for="email">E-mail (o link do download vai para ele)</label><input id="email" name="email" type="email" required maxlength="120">
-      <label for="zap">WhatsApp com DDD</label><input id="zap" name="tel" type="tel" required placeholder="(45) 99999-9999" maxlength="20">
+      <label for="zap">WhatsApp com DDD (fora do Brasil: + código do país)</label><input id="zap" name="tel" type="tel" required placeholder="(45) 99999-9999  ou  +351 912 345 678" maxlength="22">
       <label for="cpf">CPF (pedido pelo banco para gerar o Pix)</label><input id="cpf" inputmode="numeric" required placeholder="000.000.000-00" maxlength="14">
       <button class="btn" id="bGerar" type="submit">Gerar Pix</button>
       <div class="erro" id="e1"></div>
@@ -115,10 +115,14 @@ function cpfOk(c){
 $('form').addEventListener('submit', function(ev){
   ev.preventDefault(); $('e1').textContent = '';
   if (!cpfOk($('cpf').value)) { $('e1').textContent = 'CPF inválido.'; return; }
-  if (so($('zap').value).length < 10) { $('e1').textContent = 'WhatsApp inválido (com DDD).'; return; }
+  if ($('nome').value.trim().split(/\s+/).length < 2) { $('e1').textContent = 'Digite seu nome completo (nome e sobrenome).'; return; }
+  var zv = $('zap').value.trim(), zd = so(zv);
+  var zapFinal = /^\+/.test(zv) ? zd : (/^55\d{10,11}$/.test(zd) ? zd : '55' + zd);
+  if (zd.length < 8) { $('e1').textContent = 'WhatsApp inválido (com DDD).'; return; }
   $('bGerar').disabled = true; $('bGerar').textContent = 'Gerando o Pix…';
-  chama({ acao:'pixcriar', produto:'dona', nome:$('nome').value, email:$('email').value, whatsapp:'55' + so($('zap').value).replace(/^55/,''), cpf:so($('cpf').value) })
+  chama({ acao:'pixcriar', produto:'dona', nome:$('nome').value, email:$('email').value, whatsapp:zapFinal, cpf:so($('cpf').value) })
     .then(function(r){
+      if (r.sugestaoEmail) { $('email').value = r.sugestaoEmail; throw new Error(r.msg + ' Corrigimos para você — confira e clique em Gerar Pix de novo.'); }
       if (r.status !== 'ok') throw new Error(r.msg || 'Não foi possível gerar o Pix.');
       pedido = r.pedido;
       try { localStorage.setItem('donaPedido', pedido); } catch(e){}

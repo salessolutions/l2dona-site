@@ -342,3 +342,4 @@ body:has(.cine.toca) .flu{opacity:0;visibility:hidden}
 .fim .refl{background:linear-gradient(0deg,#d8ae5e 10%,transparent 72%);-webkit-background-clip:text;background-clip:text;-webkit-mask:none;mask:none;will-change:transform}
 .brilho::after{animation-timing-function:steps(46)}
 .capa h1{font-size:clamp(2.5rem,6.3vw,5.2rem);width:max-content;max-width:none}
+@property --gl{syntax:"<color>";inherits:true;initial-value:transparent}#armas{transition:--gl .5s}#aset{filter:drop-shadow(0 0 var(--gr,0px) var(--gl,transparent))}#anv{transition:text-shadow .5s}

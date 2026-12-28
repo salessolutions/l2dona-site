@@ -107,8 +107,8 @@ all("[data-x]").forEach(b => b.onclick = () => b.closest("dialog").close());
 all("dialog").forEach(d => d.onclick = e => { if (e.target === d) d.close(); });
 if (/^https:\/\/(discord\.gg|discord\.com)\//.test(D.convite)) { const a = document.createElement("a"); a.className = "btn d"; a.href = D.convite; a.target = "_blank"; a.rel = "noopener"; a.innerHTML = $("ir").innerHTML; $("ir").replaceWith(a); }
 else $("ir").onclick = () => avisar("Em breve. O convite do Discord sai antes da abertura.");
-// com o trailer tocando, espera ele acabar
-setTimeout(function abre() { if (document.querySelector(".cine.toca")) return setTimeout(abre, 1500); if (!document.querySelector("dialog[open]")) abrirDiscord(true); }, matchMedia("(prefers-reduced-motion:reduce)").matches ? 1200 : 6500);
+// com o trailer tocando, espera ele acabar; com a porta de entrada aberta, conta a partir da entrada
+setTimeout(function abre() { if ($("porta")) return setTimeout(abre, 400); const falta = SITE.entrou + 6500 - performance.now(); if (falta > 0) return setTimeout(abre, falta); if (document.querySelector(".cine.toca")) return setTimeout(abre, 1500); if (!document.querySelector("dialog[open]")) abrirDiscord(true); }, matchMedia("(prefers-reduced-motion:reduce)").matches ? 1200 : 6500);
 
 // páginas
 const nav = $("nav"), menu = $("menu");
@@ -120,6 +120,6 @@ function rota() {
   nav.classList.remove("on"); menu.setAttribute("aria-expanded", false);
   scrollTo({ top: parte ? parte.getBoundingClientRect().top + scrollY : 0, behavior: "instant" });
 }
-addEventListener("hashchange", rota); rota(); window.SITE = { esc, avisar };
+addEventListener("hashchange", rota); rota(); window.SITE = { esc, avisar, entrou: -1e6 };
 all('a[href^="#"]').forEach(a => a.addEventListener("click", () => { if (a.hash === location.hash) rota(); }));
 }

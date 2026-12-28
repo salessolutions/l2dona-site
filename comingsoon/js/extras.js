@@ -7,13 +7,26 @@ const ver = (el, f, m = "0px") => new IntersectionObserver(e => f(e[0].isInterse
 // ---- trailer e música: um nunca toca por cima do outro
 const cena = $("cvid"), filme = $("tvid"), som = $("som"); let musica = null, ligada = false, alvo = 0, fade;
 if (!calmo && !seg) ver(cena, on => { if (on) { if (!cena.src) cena.src = cena.dataset.src; cena.play().catch(() => {}); } else cena.pause(); });
-function volume(v) { alvo = v; clearInterval(fade); if (!musica) return; if (v) musica.play().catch(() => marca(false)); fade = setInterval(() => { const d = alvo - musica.volume; musica.volume = Math.max(0, Math.min(1, musica.volume + Math.sign(d) * Math.min(.012, Math.abs(d)))); if (Math.abs(alvo - musica.volume) < .002) { clearInterval(fade); if (!alvo) musica.pause(); } }, 60); }
+function volume(v) { alvo = v; clearInterval(fade); if (!musica) return; if (v) musica.play().catch(e => { if (e.name === "NotSupportedError") marca(false); }); fade = setInterval(() => { const d = alvo - musica.volume; musica.volume = Math.max(0, Math.min(1, musica.volume + Math.sign(d) * Math.min(.012, Math.abs(d)))); if (Math.abs(alvo - musica.volume) < .002) { clearInterval(fade); if (!alvo) musica.pause(); } }, 60); }
 function marca(on) { ligada = on; som.setAttribute("aria-pressed", on); som.setAttribute("aria-label", on ? "Desligar a música" : "Ligar a música"); }
 function tocar(on) { if (on && !musica) { musica = new Audio("som/elfica.mp3"); musica.loop = true; musica.volume = 0; } marca(on); volume(on ? .22 : 0); }
-marca(false); som.onclick = () => { tocar(!ligada); try { localStorage.setItem("musica", ligada ? "1" : "0"); } catch {} };
-let quer = true; try { quer = localStorage.getItem("musica") !== "0"; } catch {}
-if (quer && !calmo) addEventListener("click", e => { if (!ligada && !e.target.closest("#som,[data-tr],#trailer")) tocar(true); }, { once: true });
-const cine = $("trailer"), ctl = { p: $("tp"), t: $("tt"), m: $("tm"), v: $("tv") }; let tocando = false, some, arrasta = false;
+som.onclick = () => tocar(!(ligada && musica && !musica.paused));
+// o site abre sempre com o som ligado. Se o navegador barrar o som antes do primeiro toque, a porta de entrada libera
+function porta() {
+  const d = document.createElement("dialog"); d.id = "porta"; d.setAttribute("aria-label", "Entrada do L2DONA");
+  d.innerHTML = `<div><b class="ouro">L2DONA</b><p>INTERLUDE 200x</p><button class="btn o" autofocus>Entrar</button></div>`;
+  document.body.append(d); d.showModal();
+  const abre = () => { if (d.classList.contains("sai")) return; tocar(true); SITE.entrou = performance.now(); d.classList.add("sai"); setTimeout(() => { d.close(); d.remove(); }, calmo ? 0 : 900); };
+  d.onclick = abre; d.addEventListener("cancel", e => { e.preventDefault(); abre(); });
+}
+function abreSom() {
+  if (document.hidden) return document.addEventListener("visibilitychange", abreSom, { once: true });
+  tocar(true); musica.play().catch(e => { if (e.name === "NotAllowedError" && !tocando) porta(); });
+  // reserva: se ainda assim estiver barrado (saída pela tecla Esc), o primeiro toque na página liga
+  const toque = e => { if (e.key === "Escape") return; if (ligada && !tocando && musica.paused && !e.target.closest?.("#som,[data-tr],#trailer")) volume(.22); if (!musica.paused) for (const n of ["click", "keydown"]) removeEventListener(n, toque); };
+  for (const n of ["click", "keydown"]) addEventListener(n, toque);
+}
+const cine = $("trailer"), ctl = { p: $("tp"), t: $("tt"), m: $("tm"), v: $("tv") }; let tocando = false, some, arrasta = false; abreSom();
 document.addEventListener("visibilitychange", () => { if (document.hidden && tocando) filme.pause(); if (ligada && !tocando) volume(document.hidden ? 0 : .22); });
 // o trailer toca na própria seção: preenche a tela e nunca corta mais que as beiradas, para legenda e logo caberem
 function encaixa() { const w = cine.clientWidth, h = cine.clientHeight, k = 1920 / 804, l = Math.min(Math.max(w, h * k), w / .84); filme.style.width = Math.ceil(l) + "px"; filme.style.height = Math.ceil(l / k) + "px"; cine.style.setProperty("--fh", Math.ceil(l / k) + "px"); }

@@ -102,7 +102,9 @@ function abrirDiscord(auto) {
   passo(); rel = setInterval(passo, 1000);
 }
 dlg.onclose = parar;
-all("[data-dc]").forEach(b => b.onclick = () => abrirDiscord(false));
+// os botões vão direto ao servidor do Discord, em outra aba; sem convite, abrem a janela
+const convite = /^https:\/\/discord\.gg\/\w+/.test(D.convite);
+all("[data-dc]").forEach(b => b.onclick = () => convite ? window.open(D.convite, "_blank", "noopener") : abrirDiscord(false));
 all("[data-x]").forEach(b => b.onclick = () => b.closest("dialog").close());
 all("dialog").forEach(d => d.onclick = e => { if (e.target === d) d.close(); });
 if (/^https:\/\/(discord\.gg|discord\.com)\//.test(D.convite)) { const a = document.createElement("a"); a.className = "btn d"; a.href = D.convite; a.target = "_blank"; a.rel = "noopener"; a.innerHTML = $("ir").innerHTML; $("ir").replaceWith(a); }

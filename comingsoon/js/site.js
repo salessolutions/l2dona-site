@@ -91,7 +91,7 @@ const dlg = $("dlg"), D = C.discord; let rel;
 const icone = '<svg><use href="#dc"/></svg>';
 $("dw").innerHTML = /^\d+$/.test(D.widgetId)
   ? `<iframe title="Discord do L2DONA" src="https://discord.com/widget?id=${D.widgetId}&theme=dark" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>`
-  : `<header>${icone}L2DONA</header><ul><li># avisos</li><li># procura-clã</li><li># suporte</li><li># vídeos-e-prints</li></ul>`;
+  : `<header>${icone}L2DONA</header><ul><li># anúncios</li><li># recrutamento-de-clãs</li><li># dúvidas</li><li># prints-e-vídeos</li></ul>`;
 function parar() { clearInterval(rel); $("cont").textContent = ""; $("barra").hidden = true; }
 function abrirDiscord(auto) {
   if (dlg.open) return;

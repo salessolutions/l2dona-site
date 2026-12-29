@@ -1,6 +1,6 @@
 // Tudo que muda no site fica aqui. Horários no fuso de Brasília.
 const CONFIG = {
-  discord: { convite: "", widgetId: "", segundos: 20 }, // convite: "https://discord.gg/xxxx". Vazio, o botão avisa "em breve"
+  discord: { convite: "https://discord.gg/GGt5GU2Qke", widgetId: "", segundos: 20 }, // convite permanente. widgetId: 1587299245440897044, só depois de ligar o widget no Discord (Config. do servidor > Engajamento)
   abertura: "2027-03-01T19:00:00-03:00", // inauguração: 1º de março de 2027, 19h de Brasília
   aberturaExemplo: false,                 // mude para false quando a data for a real
   status: "Em teste fechado",

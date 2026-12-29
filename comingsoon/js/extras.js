@@ -7,9 +7,9 @@ const ver = (el, f, m = "0px") => new IntersectionObserver(e => f(e[0].isInterse
 // ---- trailer e música: um nunca toca por cima do outro
 const cena = $("cvid"), filme = $("tvid"), som = $("som"); let musica = null, ligada = false, alvo = 0, fade;
 if (!calmo && !seg) ver(cena, on => { if (on) { if (!cena.src) cena.src = cena.dataset.src; cena.play().catch(() => {}); } else cena.pause(); });
-function volume(v) { alvo = v; clearInterval(fade); if (!musica) return; if (v) musica.play().catch(e => { if (e.name === "NotSupportedError") marca(false); }); const passo = (v && musica.currentTime < 1) ? .0035 : .012; fade = setInterval(() => { const d = alvo - musica.volume; musica.volume = Math.max(0, Math.min(1, musica.volume + Math.sign(d) * Math.min(passo, Math.abs(d)))); if (Math.abs(alvo - musica.volume) < .002) { clearInterval(fade); if (!alvo) musica.pause(); } }, 60); }
+function volume(v) { alvo = v; clearInterval(fade); if (!musica) return; if (v) musica.play().catch(e => { if (e.name === "NotSupportedError") marca(false); }); const passo = (v && musica.currentTime < 1) ? .04 : .012; fade = setInterval(() => { const d = alvo - musica.volume; musica.volume = Math.max(0, Math.min(1, musica.volume + Math.sign(d) * Math.min(passo, Math.abs(d)))); if (Math.abs(alvo - musica.volume) < .002) { clearInterval(fade); if (!alvo) musica.pause(); } }, 60); }
 function marca(on) { ligada = on; som.setAttribute("aria-pressed", on); som.setAttribute("aria-label", on ? "Desligar a música" : "Ligar a música"); }
-function tocar(on) { if (on && !musica) { musica = new Audio("som/elfica.mp3"); musica.loop = true; musica.volume = 0; musica.preload = "auto"; musica.currentTime = 0; } marca(on); volume(on ? .22 : 0); }
+function tocar(on) { if (on && !musica) { musica = new Audio("som/elfica.mp3?v=flauta"); musica.loop = true; musica.volume = 0; musica.preload = "auto"; musica.currentTime = 0; } marca(on); volume(on ? .22 : 0); }
 som.onclick = () => tocar(!(ligada && musica && !musica.paused));
 // o site abre sempre com o som ligado. Se o navegador barrar o som antes do primeiro toque, a porta de entrada libera
 function porta() {

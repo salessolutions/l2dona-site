@@ -9,7 +9,8 @@ const CONFIG = {
   status: "Em teste fechado",
   downloads: [ // nome, texto, tamanho, [serviço, endereço]; sem endereço mostra "Disponível em breve"
     ["Launcher L2DONA", "Um programa só. Ele baixa o jogo, instala tudo e mantém atualizado para você.", "", []],
-    ["Cliente Interlude", "O jogo limpo, sem os arquivos do L2DONA. Com o launcher, você não precisa baixar este arquivo.", "3,1 GB", [["MediaFire", "https://www.mediafire.com/file/ezls5h252kxvdne/L2DONA-Cliente-Interlude.zip/file"]]]
+    ["Cliente Interlude", "O jogo limpo, sem os arquivos do L2DONA. Com o launcher, você não precisa baixar este arquivo.", "3,1 GB", [["MediaFire", "https://www.mediafire.com/file/ezls5h252kxvdne/L2DONA-Cliente-Interlude.zip/file"]]],
+    ["WinRAR", "Programa para extrair os arquivos do jogo, em português. O botão abre o site oficial do WinRAR.", "", [["Site oficial", "https://www.win-rar.com/download.html?&L=9"]]]
   ],
   eventos: [
     { nome: "Team vs Team", horas: ["11:00", "14:00", "17:00", "20:00", "23:00"], texto: "Dois times, cinco minutos de luta." },

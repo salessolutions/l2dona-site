@@ -6,7 +6,7 @@ const CONFIG = {
   discord: { convite: "https://discord.gg/GGt5GU2Qke", widgetId: "", segundos: 20 }, // convite permanente. widgetId: 1587299245440897044, só depois de ligar o widget no Discord (Config. do servidor > Engajamento)
   abertura: "2027-03-01T19:00:00-03:00", // inauguração: 1º de março de 2027, 19h de Brasília
   aberturaExemplo: false,                 // mude para false quando a data for a real
-  status: "Em teste fechado",
+  status: "Servidor aberto para testes: crie a conta, baixe o jogo e entre",
   downloads: [ // nome, texto, tamanho, [serviço, endereço]; sem endereço mostra "Disponível em breve"
     ["Launcher L2DONA", "Um programa só. Ele baixa o jogo, instala tudo e mantém atualizado para você.", "", []],
     ["Cliente Interlude", "O jogo limpo, sem os arquivos do L2DONA. Baixe primeiro.", "3,1 GB", [["MediaFire", "https://www.mediafire.com/file/ezls5h252kxvdne/L2DONA-Cliente-Interlude.zip/file"]]],
@@ -91,6 +91,7 @@ const CONFIG = {
   ],
   bonus: [[50, 10], [500, 15], [1000, 20]], // [a partir de, % de bônus] exemplo
   noticias: [
+    ["30 de dezembro de 2026", "L2DONA está aberto para testes", "Qualquer pessoa já pode criar a conta, baixar o jogo e entrar. A inauguração oficial continua marcada para 1º de março de 2027, às 19h."],
     ["28 de dezembro de 2026", "L2DONA entra em teste fechado", "O servidor já sobe e estamos ajustando cliente, eventos e balanceamento antes de abrir as portas. A inauguração é no dia 1º de março de 2027, às 19h."],
     ["28 de dezembro de 2026", "Vai ser 200x", "Experiência e SP em 200x, adena em 2x e drop em 1x. Você chega rápido ao fim da subida e o resto se decide na luta."]
   ],

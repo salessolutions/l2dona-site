@@ -8,9 +8,9 @@ const CONFIG = {
   aberturaExemplo: false,                 // mude para false quando a data for a real
   status: "Já dá para criar a conta e jogar",
   downloads: [ // nome, texto, tamanho, [serviço, endereço]; sem endereço mostra "Disponível em breve"
-    ["Launcher L2DONA", "Comece por aqui. Ele abre os downloads, instala tudo e mantém atualizado para você.", "1,6 MB", [["Baixar", "https://l2dona.com.br/comingsoon/launcher/L2DONA-Launcher.exe"]]],
-    ["Cliente Interlude", "O jogo limpo, sem os arquivos do L2DONA. O launcher abre este download para você.", "3,1 GB", [["MediaFire", "https://www.mediafire.com/file/ezls5h252kxvdne/L2DONA-Cliente-Interlude.zip/file"]]],
-    ["Patch L2DONA", "Os arquivos do L2DONA. O launcher também abre este download para você. Versão de 30/12/2026.", "3,2 GB", [["MediaFire", "https://www.mediafire.com/file/dtj4ztbwx6jpcrh/L2DONA-Patch-2026-12-30.7z/file"]]],
+    ["Launcher L2DONA", "Comece por aqui. Ele baixa tudo, instala e mantém atualizado para você.", "1,6 MB", [["Baixar", "https://l2dona.com.br/comingsoon/launcher/L2DONA-Launcher.exe"]]],
+    ["Cliente Interlude", "O jogo limpo, sem os arquivos do L2DONA. O launcher já baixa este arquivo: use o botão só para instalar por conta própria.", "3,1 GB", [["MediaFire", "https://www.mediafire.com/file/ezls5h252kxvdne/L2DONA-Cliente-Interlude.zip/file"]]],
+    ["Patch L2DONA", "Os arquivos do L2DONA. O launcher também já baixa este. Versão de 30/12/2026.", "3,2 GB", [["MediaFire", "https://www.mediafire.com/file/dtj4ztbwx6jpcrh/L2DONA-Patch-2026-12-30.7z/file"]]],
     ["WinRAR", "Só para quem prefere instalar sem o launcher. O botão abre o site oficial do WinRAR.", "", [["Site oficial", "https://www.win-rar.com/download.html?&L=9"]]]
   ],
   eventos: [

@@ -67,7 +67,7 @@ const CL = "Human Fighter,0;Warrior,0;Gladiator,0;Warlord,1;Human Knight,2;Palad
 const classe = i => i >= 88 && i <= 118 ? [CLASSES[i - 88][1], i - 88] : CL[i] || ["", 0];
 const rosto = i => { const k = +classe(i)[1]; return `<i class="rosto" style="background-position:${k % 11 * 10}% ${Math.floor(k / 11) * 50}%" aria-hidden="true"></i>`; };
 const tempo = s => { const h = Math.floor((s || 0) / 3600), d = Math.floor(h / 24); const m = Math.floor((s || 0) / 60) % 60; return [d && `${d} ${d > 1 ? "dias" : "dia"}`, h % 24 && `${h % 24} h`, (m || !h) && `${m} min`].filter(Boolean).join(", "); };
-const ST = { teste: "Teste, sem cobrança", criando: "Gerando o Pix", aguardando: "Aguardando pagamento", pago: "Pago", vencido: "Vencido", falhou: "Não foi gerado" };
+const ST = { teste: "Teste, sem cobrança", jogo: "Gerando o Pix", criando: "Gerando", aguardando: "Aguardando pagamento", pago: "Pago", vencido: "Vencido", falhou: "Não foi gerado", contestado: "Contestado", devolvido: "Devolvido" };
 const EN = ["Aguardando o personagem entrar", "Entregando", "Entregue", "Cancelado"];
 const vazio = t => `<p class="lead">${t}</p>`;
 const tabela = (cab, linhas) => `<div class="rolar"><table><thead><tr>${cab.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${linhas.join("")}</tbody></table></div>`;
@@ -86,14 +86,14 @@ const TELAS = {
     return `<h2>Adquirir ${MOEDA}</h2><p class="lead">A doação ajuda a manter o servidor no ar e vira ${MOEDA} no seu saldo. Depois você envia as moedas para o personagem que quiser.</p>
     ${d.modo === "teste" ? `<p class="av">Modo de teste: o pedido é registrado, mas nada é cobrado e nenhuma moeda é creditada.</p>` : ""}
     <form id="f-doar" class="doa"><div class="esco"><fieldset><legend>Quanto você quer doar?</legend><div class="chips">${op.map(x => `<button type="button" data-v="${x}">R$ ${num(x)}</button>`).join("")}</div><label>Outro valor, em reais<input type="number" id="p-v" min="${d.minimo}" max="${d.maximo}" step="1" value="${v}" required></label></fieldset>
-    <fieldset><legend>Forma de pagamento</legend><p class="forma"><b>Pix</b><span>Mercado Pago, cai na hora</span></p></fieldset>
-    <details><summary>Termos da doação</summary><ul><li>A doação é voluntária. O servidor é gratuito, e ninguém precisa doar para jogar.</li><li>${MOEDA} é um item do jogo. Não vale dinheiro e não pode ser trocada por dinheiro.</li><li><b>Não há devolução dos valores doados.</b> Confira a conta e o valor antes de pagar.</li><li>O L2DONA não se responsabiliza por doação feita por engano, por conta emprestada, vendida ou acessada por outra pessoa, nem por moedas perdidas por quebra das regras.</li><li>Moedas já recebidas não voltam a virar dinheiro, mesmo se a conta for punida ou se você parar de jogar.</li><li>As moedas entram no saldo depois que o Mercado Pago confirma o pagamento.</li><li>Quem doa segue as mesmas regras de todos.</li><li>Pagou e a moeda não caiu? Fale com o suporte no Discord.</li><li>Estes termos não tiram direitos garantidos por lei.</li></ul></details>
+    <fieldset><legend>Forma de pagamento</legend>${d.cartao ? `<div class="formas"><label class="forma"><input type="radio" name="forma" value="pix" checked><b>Pix</b><span>Mercado Pago, cai na hora</span></label><label class="forma"><input type="radio" name="forma" value="cartao"><b>Cartão de crédito</b><span>Em até 12x, com juros do Mercado Pago. Até R$ ${num(d.cartao_dia)} por dia</span></label></div><p class="nota">O cartão é digitado na página do Mercado Pago. O L2DONA não vê nem guarda os dados dele. Use só cartão em seu nome.</p>` : `<p class="forma"><b>Pix</b><span>Mercado Pago, cai na hora</span></p>`}</fieldset>
+    <details><summary>Termos da doação</summary><ul><li>A doação é voluntária. O servidor é gratuito, e ninguém precisa doar para jogar.</li><li>${MOEDA} é um item do jogo. Não vale dinheiro e não pode ser trocada por dinheiro.</li><li><b>Não há devolução dos valores doados.</b> Confira a conta e o valor antes de pagar.</li><li>O L2DONA não se responsabiliza por doação feita por engano, por conta emprestada, vendida ou acessada por outra pessoa, nem por moedas perdidas por quebra das regras.</li><li>Moedas já recebidas não voltam a virar dinheiro, mesmo se a conta for punida ou se você parar de jogar.</li><li>As moedas entram no saldo depois que o Mercado Pago confirma o pagamento.</li>${d.cartao ? "<li>Se a compra no cartão for contestada, as moedas saem da conta, e ela fica sem doar e sem transferir até o caso ser resolvido.</li>" : ""}<li>Quem doa segue as mesmas regras de todos.</li><li>Pagou e a moeda não caiu? Fale com o suporte no Discord.</li><li>Estes termos não tiram direitos garantidos por lei.</li></ul></details>
     <p class="av">Doação voluntária e sem devolução. Ao pagar, você confirma que conferiu a conta e o valor.</p>
     <label class="ck"><input type="checkbox" id="p-ok" required><span>Li e aceito os termos. Sei que a doação é voluntária e não tem devolução.</span></label></div>
     <aside class="res"><p class="mut">Você recebe</p><p class="tot ouro" id="p-t"></p><p id="p-m">${MOEDA}</p><p class="mut" id="p-b"></p><ul class="fx">${d.bonus.map(b => `<li data-b="${b[0]}"><span>A partir de R$ ${num(b[0])}</span><span>+${b[1]}%</span></li>`).join("")}</ul><p class="val" id="p-r"></p><button class="btn o">Fazer pedido</button></aside></form>`;
   },
   pedidos() {
-    return `<h2>Doações realizadas</h2>${eu.pedidos.length ? tabela(["Pedido", "Data", "Valor", "Moedas", "Situação"], eu.pedidos.map(p => `<tr><td>${p.id}</td><td>${p.criado}</td><td>${real(p.reais)}</td><td>${num(p.moedas + p.bonus)}</td><td>${p.status === "aguardando" ? `<button class="lk" data-pix="${p.id}">Ver o Pix</button>` : ST[p.status] || ""}</td></tr>`)) : vazio("Nenhuma doação ainda.")}`;
+    return `<h2>Doações realizadas</h2>${eu.pedidos.some(p => p.forma === "cartao" && p.status === "aguardando") ? `<p class="av">Já pagou com cartão? As moedas entram no saldo assim que o Mercado Pago confirmar. Esta página atualiza sozinha.</p>` : ""}${eu.pedidos.length ? tabela(["Pedido", "Data", "Valor", "Moedas", "Situação"], eu.pedidos.map(p => `<tr><td>${p.id}</td><td>${p.criado}</td><td>${real(p.reais)}</td><td>${num(p.moedas + p.bonus)}</td><td>${p.status === "aguardando" ? `<button class="lk" data-pix="${p.id}">${p.forma === "cartao" ? "Aguardando: pagar com cartão" : "Ver o Pix"}</button>` : p.forma === "cartao" && p.status === "vencido" ? "Recusado ou vencido" : ST[p.status] || ""}</td></tr>`)) : vazio("Nenhuma doação ainda.")}`;
   },
   enviar() {
     return `<h2>Transferir ao jogo</h2><p class="lead">As moedas saem do saldo e chegam na mochila do personagem na hora, com ele dentro do jogo. Se ele estiver fora, chegam quando entrar.</p>
@@ -113,9 +113,10 @@ function pinta(arg) {
   $("pn-menu").querySelectorAll("[data-aba]").forEach(b => b.dataset.aba === aba ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   $("pn").innerHTML = TELAS[aba](arg);
   if (aba === "doar" && DOA) {
-    const soma = () => { const v = Math.floor(+$("p-v").value || 0), m = v * eu.doacao.moedas, b = Math.floor(m * bonus(v) / 100), f = eu.doacao.bonus.filter(x => v >= x[0]).pop(); $("p-t").textContent = num(m + b); $("p-b").textContent = b ? `${num(m)} da doação e ${num(b)} de bônus` : ""; $("p-r").textContent = real(v); $("pn").querySelectorAll("[data-b]").forEach(l => l.classList.toggle("on", !!f && +l.dataset.b === f[0])); $("pn").querySelectorAll("[data-v]").forEach(c => c.setAttribute("aria-pressed", +c.dataset.v === v)); };
-    $("p-v").oninput = soma; soma();
-    form("f-doar", "Fazendo o pedido...", async () => { const { id } = await api("pedidos", { reais: Math.floor(+$("p-v").value), termos: $("p-ok").checked }); if (eu.doacao.modo === "teste") { await abrir("pedidos"); avisar(`Pedido ${id} registrado em modo de teste. Nada foi cobrado.`); } else { await abrir("pedidos"); pix(id); } });
+    const forma = () => $("pn").querySelector("[name=forma]:checked")?.value || "pix";
+    const soma = () => { const v = Math.floor(+$("p-v").value || 0), m = v * eu.doacao.moedas, b = Math.floor(m * bonus(v) / 100), f = eu.doacao.bonus.filter(x => v >= x[0]).pop(); $("p-t").textContent = num(m + b); $("p-b").textContent = b ? `${num(m)} da doação e ${num(b)} de bônus` : ""; $("p-r").textContent = real(v); const c = forma() === "cartao"; $("p-v").min = c ? eu.doacao.cartao : eu.doacao.minimo; $("p-v").max = c ? Math.min(eu.doacao.cartao_dia, eu.doacao.maximo) : eu.doacao.maximo; $("pn").querySelectorAll("[data-b]").forEach(l => l.classList.toggle("on", !!f && +l.dataset.b === f[0])); $("pn").querySelectorAll("[data-v]").forEach(c => c.setAttribute("aria-pressed", +c.dataset.v === v)); };
+    $("p-v").oninput = soma; $("pn").querySelectorAll("[name=forma]").forEach(r => r.onchange = soma); soma();
+    form("f-doar", "Fazendo o pedido...", async () => { const { id } = await api("pedidos", { reais: Math.floor(+$("p-v").value), termos: $("p-ok").checked, forma: forma() }); if (eu.doacao.modo === "teste") { await abrir("pedidos"); avisar(`Pedido ${id} registrado em modo de teste. Nada foi cobrado.`); } else { await abrir("pedidos"); pix(id); } });
   }
   if (aba === "enviar") form("f-enviar", "Transferindo...", async () => { await api("enviar", { personagem: +$("t-p").value, moedas: Math.floor(+$("t-n").value) }); await abrir("transferencias"); avisar("Moedas a caminho. Entre no jogo com o personagem para receber."); });
   if (aba === "seguranca") {
@@ -127,8 +128,9 @@ async function abrir(a, arg) {
   eu = await api("eu"); aba = a; topo(); pinta(arg);
   if (doarDepois) { const v = doarDepois; doarDepois = 0; aba = "doar"; pinta(v); }
   if (location.hash !== "#painel") location.hash = "painel";
-  // enquanto há moeda a caminho, atualiza sozinho
-  clearInterval(relogio); if (aba === "transferencias" && eu.envios.some(e => e.status < 2)) relogio = setInterval(async () => { if (document.hidden || location.hash !== "#painel" || aba !== "transferencias") return; try { const n = await api("eu"); if (JSON.stringify(n.envios) !== JSON.stringify(eu.envios)) { eu = n; pinta(); } if (!n.envios.some(e => e.status < 2)) clearInterval(relogio); } catch {} }, 2000);
+  // enquanto há moeda a caminho ou cartão em análise, atualiza sozinho
+  clearInterval(relogio); if (aba === "pedidos" && eu.pedidos.some(p => p.status === "aguardando")) relogio = setInterval(async () => { if (document.hidden || location.hash !== "#painel" || aba !== "pedidos") return; try { const n = await api("eu"), novo = n.pedidos.some(p => p.status === "pago" && eu.pedidos.some(q => q.id === p.id && q.status === "aguardando")); if (JSON.stringify(n.pedidos) !== JSON.stringify(eu.pedidos)) { eu = n; pinta(); if (novo) avisar("Pagamento confirmado. As moedas já estão no seu saldo."); } if (!n.pedidos.some(p => p.status === "aguardando")) clearInterval(relogio); } catch {} }, 5000);
+  if (aba === "transferencias" && eu.envios.some(e => e.status < 2)) relogio = setInterval(async () => { if (document.hidden || location.hash !== "#painel" || aba !== "transferencias") return; try { const n = await api("eu"); if (JSON.stringify(n.envios) !== JSON.stringify(eu.envios)) { eu = n; pinta(); } if (!n.envios.some(e => e.status < 2)) clearInterval(relogio); } catch {} }, 2000);
 }
 function topo() { const b = document.querySelector(".top .entrar"); b.textContent = eu ? "Painel" : "Entrar"; b.href = eu ? "#painel" : "#entrar"; }
 function saiu() { eu = null; marca(false); clearInterval(relogio); topo(); $("pn").innerHTML = ""; }
@@ -136,6 +138,7 @@ function saiu() { eu = null; marca(false); clearInterval(relogio); topo(); $("pn
 // Pix: mostra o código e espera a confirmação do servidor
 async function pix(id) {
   const p = await api("pedidos/" + id); if (p.status !== "aguardando") return abrir("pedidos");
+  if (p.url) { location.href = p.url; return; }
   const d = $("dpix"); $("px-v").textContent = `${real(p.reais)} por ${num(p.moedas + p.bonus)} ${MOEDA}`; $("px-c").value = p.qr; $("px-i").hidden = !p.qr_img; if (p.qr_img) $("px-i").src = "data:image/png;base64," + p.qr_img;
   d.showModal(); const t = setInterval(async () => { if (!d.open) return clearInterval(t); if (document.hidden) return; try { const n = await api("pedidos/" + id); if (n.status !== "aguardando") { clearInterval(t); d.close(); await abrir(n.status === "pago" ? "enviar" : "pedidos"); avisar(n.status === "pago" ? "Pagamento confirmado. As moedas já estão no seu saldo." : "Este Pix venceu. Faça outro pedido."); } } catch {} }, 5000);
 }
@@ -160,6 +163,9 @@ function rota() {
   else if (h === "#painel" && !eu) { if (API && marca()) abrir("inicio").catch(x => { if (x.codigo === 401) saiu(); location.hash = "entrar"; avisar(x.message); }); else location.hash = "entrar"; }
   else if (h === "#entrar" && eu) location.hash = "painel";
 }
-addEventListener("hashchange", rota); rota();
+const volta = /[?&]volta=cartao\b/.test(location.search) && API && marca(); // voltou da página do Mercado Pago
+if (/[?&]volta=cartao\b/.test(location.search)) history.replaceState(null, "", location.pathname + (volta ? "#painel" : "#entrar"));
+addEventListener("hashchange", rota);
+if (volta) abrir("pedidos").then(() => { dispatchEvent(new HashChangeEvent("hashchange")); }).catch(x => { if (x.codigo === 401) saiu(); location.hash = "entrar"; avisar(x.message); }); else rota();
 if (API && marca() && location.hash !== "#painel") api("eu").then(x => { eu = x; topo(); pinta(); }).catch(x => { if (x.codigo === 401) saiu(); });
 }

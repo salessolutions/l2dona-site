@@ -1,7 +1,7 @@
 // Cadastro, login, recuperação de senha e painel do player. Fala com o serviço na VPS (CONFIG.api).
 // Com CONFIG.api vazio, os formulários avisam "Em breve", menos para quem abriu o site com ?painel=teste.
 {
-const $ = id => document.getElementById(id), { esc, avisar } = SITE, API = CONFIG.api || (() => { try { if (/[?&]painel=teste\b/.test(location.search)) localStorage.setItem("l2dona_teste", "1"); return localStorage.getItem("l2dona_teste") ? CONFIG.apiTeste : ""; } catch { return ""; } })() || "", MOEDA = "Donator Coin";
+const $ = id => document.getElementById(id), { esc, avisar } = SITE, TESTE = (() => { try { if (/[?&]painel=teste\b/.test(location.search)) localStorage.setItem("l2dona_teste", "1"); return !!localStorage.getItem("l2dona_teste"); } catch { return false; } })(), API = CONFIG.api || (TESTE ? CONFIG.apiTeste : ""), DOA = CONFIG.doacao || TESTE, MOEDA = "Donator Coin";
 const num = n => Number(n).toLocaleString("pt-BR"), real = n => Number(n).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const marca = v => { try { v === undefined || (v ? localStorage.setItem("l2dona_conta", "1") : localStorage.removeItem("l2dona_conta")); return localStorage.getItem("l2dona_conta"); } catch { return null; } };
 let eu = null, aba = "inicio", relogio, reset = "";
@@ -59,7 +59,7 @@ form("f-recuperar", "Enviando...", async f => { await api("recuperar", { login: 
 form("f-redefinir", "Trocando...", async f => { await api("redefinir", { t: reset, senha: temEspaco(iguais("n-s1", "n-s2")) }); f.reset(); reset = ""; location.hash = "entrar"; avisar("Senha trocada. Ela já vale no site e no jogo."); });
 
 // ---- página Doar: leva ao painel
-if (API) $("fdoar").onsubmit = e => { e.preventDefault(); const v = Math.floor(+$("d-valor").value || 0); if (eu) abrir("doar", v); else { doarDepois = v; location.hash = "entrar"; avisar("Entre na sua conta para doar."); } };
+if (API) $("fdoar").onsubmit = e => { e.preventDefault(); if (!DOA) return avisar("Em breve. A doação ainda não está aberta."); const v = Math.floor(+$("d-valor").value || 0); if (eu) abrir("doar", v); else { doarDepois = v; location.hash = "entrar"; avisar("Entre na sua conta para doar."); } };
 let doarDepois = 0;
 
 // ---- painel
@@ -78,6 +78,7 @@ const TELAS = {
     return `<h2>Seus personagens</h2>${eu.personagens.length ? `<ul class="pers">${eu.personagens.map(p => `<li>${rosto(p.classe)}<div><h3>${esc(p.nome)}</h3><p>${esc(classe(p.classe)[0])}, nível ${p.nivel}${p.cla ? `, clã ${esc(p.cla)}` : ""}</p><dl><div><dt>PvP</dt><dd>${num(p.pvp || 0)}</dd></div><div><dt>PK</dt><dd>${num(p.pk || 0)}</dd></div><div><dt>Tempo de jogo</dt><dd>${tempo(p.tempo)}</dd></div></dl></div><div class="ac">${p.online ? `<span class="tag on">No jogo agora</span>` : `<button class="btn" data-destravar="${p.id}" title="Leva o personagem para Giran">Destravar</button>`}</div></li>`).join("")}</ul><p class="nota">Destravar leva o personagem para Giran. Ele precisa estar fora do jogo, e dá para usar a cada 30 minutos.</p>` : vazio("Você ainda não tem personagem. Baixe o jogo, entre com este mesmo login e senha e crie o primeiro.") + `<p style="margin-top:20px"><a class="btn o" href="#downloads">Baixar o jogo</a></p>`}`;
   },
   doar(v) {
+    if (!DOA) return `<h2>Doar</h2>${vazio(`Em breve. A doação ainda não está aberta, e nada é cobrado no site. Quando abrir, as ${MOEDA} entram no seu saldo aqui no painel.`)}`;
     const d = eu.doacao, op = [50, 100, 200, 500, 1000, 2000].filter(x => x >= d.minimo && x <= d.maximo); v = v >= d.minimo && v <= d.maximo ? v : 100;
     return `<h2>Doar</h2><p class="lead">A doação ajuda a manter o servidor no ar e vira ${MOEDA} no seu saldo. Depois você envia as moedas para o personagem que quiser.</p>
     ${d.modo === "teste" ? `<p class="av">Modo de teste: o pedido é registrado, mas nada é cobrado e nenhuma moeda é creditada.</p>` : ""}
@@ -107,7 +108,7 @@ function pinta(arg) {
   $("pn-srv").textContent = eu.no_ar ? "Servidor no ar" : "Servidor desligado"; $("pn-srv").classList.toggle("on", eu.no_ar);
   $("pn-menu").querySelectorAll("[data-aba]").forEach(b => b.dataset.aba === aba ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   $("pn").innerHTML = TELAS[aba](arg);
-  if (aba === "doar") {
+  if (aba === "doar" && DOA) {
     const soma = () => { const v = Math.floor(+$("p-v").value || 0), m = v * eu.doacao.moedas, b = Math.floor(m * bonus(v) / 100), f = eu.doacao.bonus.filter(x => v >= x[0]).pop(); $("p-t").textContent = num(m + b); $("p-b").textContent = b ? `${num(m)} da doação e ${num(b)} de bônus` : ""; $("p-r").textContent = real(v); $("pn").querySelectorAll("[data-b]").forEach(l => l.classList.toggle("on", !!f && +l.dataset.b === f[0])); $("pn").querySelectorAll("[data-v]").forEach(c => c.setAttribute("aria-pressed", +c.dataset.v === v)); };
     $("p-v").oninput = soma; soma();
     form("f-doar", "Fazendo o pedido...", async () => { const { id } = await api("pedidos", { reais: Math.floor(+$("p-v").value), termos: $("p-ok").checked }); if (eu.doacao.modo === "teste") { await abrir("pedidos"); avisar(`Pedido ${id} registrado em modo de teste. Nada foi cobrado.`); } else { await abrir("pedidos"); pix(id); } });

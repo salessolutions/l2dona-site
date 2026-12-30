@@ -8,8 +8,7 @@ function avisar(t) { const a = $("aviso"); (document.querySelector("dialog[open]
 // conteúdo
 $("inf").innerHTML = C.info.map(([t, l]) => `<div><h2 class="ouro">${esc(t)}</h2><dl>${l.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></div>`).join("");
 $("rg").innerHTML = C.regras.map(([t, d]) => `<li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("");
-$("dl").innerHTML = [["Cliente Interlude", "O jogo completo. Baixe se ainda não tem o Lineage 2 Interlude instalado.", C.downloads.cliente], ["Patch L2DONA com interface", "Sistema, texturas e interface do servidor. Extraia dentro da pasta do jogo.", C.downloads.patch], ["Patch L2DONA limpo", "Só o necessário para entrar, com a interface original do Interlude.", C.downloads.patchLimpo]]
-  .map(([t, d, u]) => `<li><div><h3>${t}</h3><p>${d}</p></div>${u ? `<a class="btn o" href="${esc(u)}">Baixar</a>` : `<span class="tag" style="margin:0;justify-self:start">Disponível em breve</span>`}</li>`).join("");
+$("dl").innerHTML = C.downloads.map(([n, d, g, us]) => `<li><div><h3>${esc(n)}</h3><p>${esc(d)}${g ? ` <b>${esc(g)}, arquivo .zip.</b>` : ""}</p></div>${us.length ? `<div class="bx">${us.map(([s, u], i) => `<a class="btn${i ? "" : " o"}" href="${esc(u)}" target="_blank" rel="noopener" aria-label="Baixar ${esc(n)} pelo ${esc(s)}">${esc(s)}</a>`).join("")}</div>` : `<span class="tag" style="margin:0;justify-self:start">Disponível em breve</span>`}</li>`).join("");
 
 const lutas = C.recursos.filter(r => r[3]); let lt = 0, lrel;
 $("lfundos").innerHTML = lutas.map(r => `<img src="img/${r[3]}.webp" alt="" loading="lazy" style="object-position:${r[4]}">`).join("");

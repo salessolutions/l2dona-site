@@ -96,7 +96,7 @@ const TELAS = {
     return `<h2>Doações realizadas</h2>${eu.pedidos.length ? tabela(["Pedido", "Data", "Valor", "Moedas", "Situação"], eu.pedidos.map(p => `<tr><td>${p.id}</td><td>${p.criado}</td><td>${real(p.reais)}</td><td>${num(p.moedas + p.bonus)}</td><td>${p.status === "aguardando" ? `<button class="lk" data-pix="${p.id}">Ver o Pix</button>` : ST[p.status] || ""}</td></tr>`)) : vazio("Nenhuma doação ainda.")}`;
   },
   enviar() {
-    return `<h2>Transferir ao jogo</h2><p class="lead">As moedas saem do saldo e chegam na mochila do personagem em alguns segundos, com ele dentro do jogo. Se ele estiver fora, chegam quando entrar.</p>
+    return `<h2>Transferir ao jogo</h2><p class="lead">As moedas saem do saldo e chegam na mochila do personagem na hora, com ele dentro do jogo. Se ele estiver fora, chegam quando entrar.</p>
     ${eu.personagens.length ? `<form id="f-enviar"><label>Personagem<select id="t-p">${eu.personagens.map(p => `<option value="${p.id}">${esc(p.nome)}, nível ${p.nivel}</option>`).join("")}</select></label><label>Quantidade<input type="number" id="t-n" min="1" max="${Math.max(1, eu.saldo)}" required><small>Seu saldo: ${num(eu.saldo)} ${MOEDA}</small></label><button class="btn o"${eu.saldo ? "" : " disabled"}>Transferir</button></form>` : vazio("Crie um personagem no jogo para poder transferir moedas.")}`;
   },
   transferencias() {
@@ -128,7 +128,7 @@ async function abrir(a, arg) {
   if (doarDepois) { const v = doarDepois; doarDepois = 0; aba = "doar"; pinta(v); }
   if (location.hash !== "#painel") location.hash = "painel";
   // enquanto há moeda a caminho, atualiza sozinho
-  clearInterval(relogio); if (aba === "transferencias" && eu.envios.some(e => e.status < 2)) relogio = setInterval(async () => { if (document.hidden || location.hash !== "#painel" || aba !== "transferencias") return; try { const n = await api("eu"); if (JSON.stringify(n.envios) !== JSON.stringify(eu.envios)) { eu = n; pinta(); } if (!n.envios.some(e => e.status < 2)) clearInterval(relogio); } catch {} }, 6000);
+  clearInterval(relogio); if (aba === "transferencias" && eu.envios.some(e => e.status < 2)) relogio = setInterval(async () => { if (document.hidden || location.hash !== "#painel" || aba !== "transferencias") return; try { const n = await api("eu"); if (JSON.stringify(n.envios) !== JSON.stringify(eu.envios)) { eu = n; pinta(); } if (!n.envios.some(e => e.status < 2)) clearInterval(relogio); } catch {} }, 2000);
 }
 function topo() { const b = document.querySelector(".top .entrar"); b.textContent = eu ? "Painel" : "Entrar"; b.href = eu ? "#painel" : "#entrar"; }
 function saiu() { eu = null; marca(false); clearInterval(relogio); topo(); $("pn").innerHTML = ""; }

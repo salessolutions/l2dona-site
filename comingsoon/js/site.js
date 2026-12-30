@@ -47,7 +47,7 @@ function tique() {
   const f = C.abertura ? Math.floor((new Date(C.abertura) - Date.now()) / 1000) : 0;
   $("conta").hidden = f <= 0;
   if (f > 0) { const v = [f / 86400, f / 3600 % 24, f / 60 % 60, f % 60].map(x => String(Math.floor(x)).padStart(2, "0")); if (!$("conta").firstChild) $("conta").innerHTML = ["dias", "horas", "minutos", "segundos"].map(n => `<div><b class="ouro"></b><span>${n}</span></div>`).join(""); $("conta").querySelectorAll("b").forEach((b, k) => { if (b.textContent !== v[k]) { b.textContent = v[k]; b.classList.remove("bate"); void b.offsetWidth; b.classList.add("bate"); } }); }
-  $("ate").textContent = f > 0 ? "Aberto para testes. Inauguração oficial em" : C.abertura ? "O servidor está aberto" : "Data da abertura em breve";
+  $("ate").textContent = f > 0 ? "Aberto para testes. Inauguração em" : C.abertura ? "O servidor está aberto" : "Data da abertura em breve";
   $("st").textContent = f > 0 ? (C.aberturaExemplo ? "Data de exemplo. " : "" + new Date(C.abertura).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "long", timeStyle: "short" }).replace(/^1 /, "1º ") + ". ") + C.status + "." : C.status + ".";
 }
 tique(); setInterval(tique, 1000);

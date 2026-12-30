@@ -78,7 +78,7 @@ mostrar("Top PvP");
 // doação
 function calc() {
   const v = Math.max(0, Math.floor(+$("d-valor").value || 0)), f = [...C.bonus].reverse().find(b => v >= b[0]), b = f ? Math.floor(v * f[1] / 100) : 0;
-  $("d-tot").textContent = num(v + b) + " Dona Coin";
+  $("d-tot").textContent = num(v + b) + " Donator Coin";
   $("d-det").textContent = b ? `${num(v)} da doação e ${num(b)} de bônus` : `Doe R$ ${C.bonus[0][0]} ou mais para ganhar bônus`;
   $("fx").innerHTML = C.bonus.map(x => `<li class="${x === f ? "on" : ""}"><span>A partir de R$ ${num(x[0])}</span><span>+${x[1]}%</span></li>`).join("");
 }
@@ -110,7 +110,7 @@ all("dialog").forEach(d => d.onclick = e => { if (e.target === d) d.close(); });
 if (/^https:\/\/(discord\.gg|discord\.com)\//.test(D.convite)) { const a = document.createElement("a"); a.className = "btn d"; a.href = D.convite; a.target = "_blank"; a.rel = "noopener"; a.innerHTML = $("ir").innerHTML; $("ir").replaceWith(a); }
 else $("ir").onclick = () => avisar("Em breve. O convite do Discord sai antes da abertura.");
 // com o trailer tocando, espera ele acabar; com a porta de entrada aberta, conta a partir da entrada
-setTimeout(function abre() { if ($("porta")) return setTimeout(abre, 400); const falta = SITE.entrou + 6500 - performance.now(); if (falta > 0) return setTimeout(abre, falta); if (document.querySelector(".cine.toca")) return setTimeout(abre, 1500); if (!document.querySelector("dialog[open]")) abrirDiscord(true); }, matchMedia("(prefers-reduced-motion:reduce)").matches ? 1200 : 6500);
+setTimeout(function abre() { if ($("porta")) return setTimeout(abre, 400); const falta = SITE.entrou + 6500 - performance.now(); if (falta > 0) return setTimeout(abre, falta); if (document.querySelector(".cine.toca")) return setTimeout(abre, 1500); if (!document.querySelector("dialog[open]") && !/^#(cadastro|entrar|painel|recuperar|redefinir)/.test(location.hash)) abrirDiscord(true); }, matchMedia("(prefers-reduced-motion:reduce)").matches ? 1200 : 6500);
 
 // páginas
 const nav = $("nav"), menu = $("menu");

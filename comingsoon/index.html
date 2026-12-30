@@ -14,6 +14,7 @@
 <meta name="theme-color" content="#0b0614">
 <link rel="stylesheet" href="css/fontes.css?v=fa89d36a">
 <link rel="stylesheet" href="css/site.css?v=eea47749">
+<link rel="stylesheet" href="css/conta.css?v=c6b95e91">
 </head>
 <body>
 <div id="intro" aria-hidden="true"><b>L2DONA</b><i></i></div>
@@ -75,8 +76,8 @@
 
 <div class="p" id="v-doar" hidden>
 <img class="fixo" src="img/retrato.webp" alt="" loading="lazy" decoding="async"><canvas class="fx fixo" data-fx="brasas petalas"></canvas>
-  <section class="capa"><div class="w"><h1>Doar</h1><p class="lead">Sua doação mantém o servidor no ar e vira Dona Coin na sua conta.</p></div></section>
-  <section><div class="w lado"><form id="fdoar"><label>Personagem<input type="text" id="d-nome" autocomplete="off" maxlength="16"></label><label>Valor em reais<input type="number" id="d-valor" min="10" max="5000" step="10" value="500"></label><button class="btn o">Gerar Pix</button><p class="av">Pagamento desligado nesta prévia. Valores e bônus são exemplos.</p></form><div><p class="mut">Você recebe</p><p class="tot ouro" id="d-tot"></p><p class="mut" id="d-det"></p><ul class="fx" id="fx"></ul></div></div></section>
+  <section class="capa"><div class="w"><h1>Doar</h1><p class="lead">Sua doação mantém o servidor no ar e vira Donator Coin na sua conta.</p></div></section>
+  <section><div class="w lado"><form id="fdoar"><label>Valor em reais<input type="number" id="d-valor" min="10" max="5000" step="10" value="500"></label><button class="btn o">Continuar no painel</button><p class="av">Pagamento em teste: nada é cobrado por enquanto. Valores e bônus ainda podem mudar.</p></form><div><p class="mut">Você recebe</p><p class="tot ouro" id="d-tot"></p><p class="mut" id="d-det"></p><ul class="fx" id="fx"></ul></div></div></section>
 </div>
 
 <div class="p" id="v-regras" hidden>
@@ -94,19 +95,31 @@
 <div class="p" id="v-cadastro" hidden>
 <img class="fixo" src="img/petalas.webp" alt="" loading="lazy" decoding="async"><canvas class="fx fixo" data-fx="brasas petalas"></canvas>
   <section class="capa"><div class="w"><h1>Criar conta</h1><p class="lead">Uma conta serve para o jogo e para o site.</p></div></section>
-  <section><div class="w lado"><form data-demo="Em breve. O cadastro abre junto com o servidor."><label>Login<input type="text" id="c-login" required minlength="4" maxlength="14" pattern="[A-Za-z0-9]+" title="Use só letras e números" autocomplete="off"><small>De 4 a 14 letras ou números.</small></label><label>E-mail<input type="email" id="c-mail" required autocomplete="off"></label><label>Senha<input type="password" id="c-s1" disabled placeholder="Desligada na prévia"></label><label>Repita a senha<input type="password" id="c-s2" disabled placeholder="Desligada na prévia"></label><label class="ck"><input type="checkbox" id="c-ok" required><span>Li e aceito as <a href="#regras">regras do servidor</a>.</span></label><button class="btn o">Criar conta</button></form><div><h2>Já tem conta?</h2><p class="lead">Entre no painel para ver personagens, trocar a senha e doar.</p><p style="margin-top:20px"><a class="btn" href="#entrar">Entrar</a></p></div></div></section>
+  <section><div class="w lado"><form id="f-cadastro" data-demo="Em breve. O cadastro abre junto com o servidor."><label>Login<input type="text" id="c-login" required minlength="4" maxlength="14" pattern="[A-Za-z0-9]+" title="Use só letras e números" autocomplete="username" autocapitalize="none" spellcheck="false"><small>De 4 a 14 letras ou números.</small></label><label>E-mail<input type="email" id="c-mail" required autocomplete="email" maxlength="120"><small>Serve para recuperar a senha.</small></label><label>Senha<input type="password" id="c-s1" minlength="8" maxlength="16" autocomplete="new-password" disabled placeholder="Em breve"><small>De 8 a 16, sem espaço e sem acento. É a mesma senha do jogo.</small></label><label>Repita a senha<input type="password" id="c-s2" maxlength="16" autocomplete="new-password" disabled placeholder="Em breve"></label><label class="pega" aria-hidden="true">Site<input type="text" id="c-site" tabindex="-1" autocomplete="off"></label><label class="ck"><input type="checkbox" id="c-ok" required><span>Li e aceito as <a href="#regras">regras do servidor</a>.</span></label><button class="btn o">Criar conta</button></form><div><h2>Já tem conta?</h2><p class="lead">Entre no painel para ver personagens, trocar a senha e doar.</p><p style="margin-top:20px"><a class="btn" href="#entrar">Entrar</a></p></div></div></section>
 </div>
 
 <div class="p" id="v-entrar" hidden>
 <img class="fixo r" src="img/dragao.webp" alt="" loading="lazy" decoding="async"><canvas class="fx fixo" data-fx="brasas petalas"></canvas>
   <section class="capa dir"><div class="w"><h1>Entrar</h1><p class="lead">Painel do jogador.</p></div></section>
-  <section><div class="w lado"><form data-demo="Em breve. O painel abre junto com o servidor."><label>Login<input type="text" id="e-login" required autocomplete="off"></label><label>Senha<input type="password" id="e-s" disabled placeholder="Desligada na prévia"></label><button class="btn o">Entrar</button><p><a class="mais" href="#recuperar">Esqueci minha senha</a></p></form><div><h2>Ainda não joga?</h2><p class="lead">Crie a conta agora e entre no Discord para saber da abertura.</p><p style="margin-top:20px"><a class="btn" href="#cadastro">Criar conta</a></p></div></div></section>
+  <section><div class="w lado"><form id="f-entrar" data-demo="Em breve. O painel abre junto com o servidor."><label>Login<input type="text" id="e-login" required maxlength="14" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label>Senha<input type="password" id="e-s" maxlength="16" autocomplete="current-password" disabled placeholder="Em breve"></label><button class="btn o">Entrar</button><p><a class="mais" href="#recuperar">Esqueci minha senha</a></p></form><div><h2>Ainda não joga?</h2><p class="lead">Crie a conta agora e entre no Discord para saber da abertura.</p><p style="margin-top:20px"><a class="btn" href="#cadastro">Criar conta</a></p></div></div></section>
 </div>
 
 <div class="p" id="v-recuperar" hidden>
 <img class="fixo r" src="img/noite.webp" alt="" loading="lazy" decoding="async"><canvas class="fx fixo" data-fx="brasas petalas"></canvas>
   <section class="capa dir"><div class="w"><h1>Recuperar senha</h1><p class="lead">Enviamos um link para o e-mail da conta.</p></div></section>
-  <section><div class="w"><form data-demo="Em breve. A recuperação de senha abre junto com o servidor."><label>Login<input type="text" id="r-login" required autocomplete="off"></label><label>E-mail da conta<input type="email" id="r-mail" required autocomplete="off"></label><button class="btn o">Enviar link</button></form></div></section>
+  <section><div class="w"><form id="f-recuperar" data-demo="Em breve. A recuperação de senha abre junto com o servidor."><label>Login<input type="text" id="r-login" required autocomplete="off"></label><label>E-mail da conta<input type="email" id="r-mail" required autocomplete="off"></label><button class="btn o">Enviar link</button></form></div></section>
+</div>
+
+<div class="p" id="v-redefinir" hidden>
+<img class="fixo r" src="img/noite.webp" alt="" loading="lazy" decoding="async"><canvas class="fx fixo" data-fx="brasas petalas"></canvas>
+  <section class="capa dir"><div class="w"><h1>Senha nova</h1><p class="lead">Ela passa a valer no site e no jogo.</p></div></section>
+  <section><div class="w"><form id="f-redefinir" data-demo="Em breve."><label>Senha nova<input type="password" id="n-s1" minlength="8" maxlength="16" autocomplete="new-password" required><small>De 8 a 16, sem espaço e sem acento.</small></label><label>Repita a senha nova<input type="password" id="n-s2" maxlength="16" autocomplete="new-password" required></label><button class="btn o">Trocar a senha</button></form></div></section>
+</div>
+
+<div class="p" id="v-painel" hidden>
+<img class="fixo" src="img/salao.webp" alt="" loading="lazy" decoding="async"><canvas class="fx fixo" data-fx="brasas petalas"></canvas>
+  <section class="capa dir"><div class="w"><h1>Painel</h1></div></section>
+  <section><div class="w pgrade"><aside class="plado"><p class="quem" id="pn-nome"></p><p id="pn-srv"></p><div class="sald"><span class="mut">Saldo</span><b class="ouro" id="pn-saldo">0</b><span>Donator Coin</span><button class="btn o" data-aba="doar">Adicionar</button><button class="btn" data-aba="enviar">Enviar ao jogo</button></div><nav id="pn-menu" aria-label="Painel"><button data-aba="inicio">Início</button><button data-aba="doar">Doar</button><button data-aba="pedidos">Doações realizadas</button><button data-aba="enviar">Enviar ao jogo</button><button data-aba="seguranca">Segurança</button><hr><a href="#downloads">Downloads</a><a href="#suporte">Suporte</a><button id="pn-sair">Sair</button></nav></aside><div id="pn" aria-live="polite"></div></div></section>
 </div>
 </main>
 
@@ -115,10 +128,11 @@
 <button class="btn d flu" data-dc aria-label="Abrir o Discord"><svg><use href="#dc"/></svg></button>
 
 <dialog id="dlg" aria-labelledby="dlgt"><div class="dh"><button class="x" data-x aria-label="Fechar">×</button></div><div class="db"><h2 id="dlgt" class="ouro" style="font-size:2rem">Entre no nosso Discord</h2><p class="mut">Os avisos da inauguração saem lá primeiro.</p><div class="dw" id="dw"></div><button class="btn d" id="ir"><svg><use href="#dc"/></svg>Entrar no Discord</button><p class="nota" id="cont" aria-live="off"></p><div class="barra" id="barra"><i></i></div></div></dialog>
+<dialog id="dpix" aria-labelledby="px-t"><button class="x" data-x aria-label="Fechar">×</button><div class="db"><h2 id="px-t" class="ouro" style="font-size:1.8rem">Pague com Pix</h2><p id="px-v"></p><img id="px-i" alt="QR Code do Pix" hidden><textarea id="px-c" readonly aria-label="Código Pix copia e cola"></textarea><button class="btn o" id="px-b">Copiar o código</button><p class="nota">Esta janela avisa sozinha quando o pagamento for confirmado.</p></div></dialog>
 <dialog id="lb" aria-label="Imagem ampliada"><button class="x" data-x aria-label="Fechar">×</button><img alt=""></dialog>
 <p id="aviso" role="status" hidden></p>
-<script src="js/config.js?v=27b894c5"></script>
-<script src="js/site.js?v=01e8d421"></script>
+<script src="js/config.js?v=05e22537"></script>
+<script src="js/site.js?v=a046ac73"></script>
 <script src="js/leve.js?v=c8f87f89"></script>
 <script src="js/efeitos.js?v=f2baed02"></script>
 <script src="js/personagens.js?v=7f1368e9"></script>
@@ -128,5 +142,6 @@
 <script src="js/classes.js?v=8610e72f"></script>
 <script src="js/extras.js?v=1a0284c4"></script>
 <script src="js/armas.js?v=c4881537"></script>
+<script src="js/conta.js?v=e212ad99"></script>
 </body>
 </html>

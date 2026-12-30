@@ -1,5 +1,7 @@
 // Tudo que muda no site fica aqui. Horários no fuso de Brasília.
 const CONFIG = {
+  api: "", // endereço do serviço de contas na VPS. Vazio = cadastro e painel avisam "Em breve"
+  apiTeste: "https://api.l2dona.com.br", // usado só por quem abre o site com ?painel=teste, enquanto o painel não abre ao público
   discord: { convite: "https://discord.gg/GGt5GU2Qke", widgetId: "", segundos: 20 }, // convite permanente. widgetId: 1587299245440897044, só depois de ligar o widget no Discord (Config. do servidor > Engajamento)
   abertura: "2027-03-01T19:00:00-03:00", // inauguração: 1º de março de 2027, 19h de Brasília
   aberturaExemplo: false,                 // mude para false quando a data for a real

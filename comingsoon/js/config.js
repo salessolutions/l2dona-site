@@ -8,11 +8,8 @@ const CONFIG = {
   aberturaExemplo: false,                 // mude para false quando a data for a real
   status: "Em teste fechado",
   downloads: [ // nome, texto, tamanho, [serviço, endereço]; sem endereço mostra "Disponível em breve"
-    ["Cliente Interlude", "O jogo completo e limpo. Baixe se ainda não tem o Lineage 2 Interlude instalado.", "3,1 GB", [["MediaFire", "https://www.mediafire.com/file/ezls5h252kxvdne/L2DONA-Cliente-Interlude.zip/file"]]],
-    ["Patch L2DONA, parte 1", "Modelos e animações do servidor. Versão de teste. Alguns antivírus acusam arquivos da proteção do jogo.", "2,5 GB", []],
-    ["Patch L2DONA, parte 2", "Extraia por cima, na mesma pasta do jogo.", "2,3 GB", []],
-    ["Patch L2DONA, parte 3", "Extraia por cima, na mesma pasta do jogo.", "1,5 GB", []],
-    ["Patch L2DONA limpo", "Só o necessário para entrar, com a interface original do Interlude.", "", []]
+    ["Launcher L2DONA", "Um programa só. Ele baixa o jogo, instala tudo e mantém atualizado para você.", "", []],
+    ["Cliente Interlude", "O jogo limpo, sem os arquivos do L2DONA. Com o launcher, você não precisa baixar este arquivo.", "3,1 GB", [["MediaFire", "https://www.mediafire.com/file/ezls5h252kxvdne/L2DONA-Cliente-Interlude.zip/file"]]]
   ],
   eventos: [
     { nome: "Team vs Team", horas: ["11:00", "14:00", "17:00", "20:00", "23:00"], texto: "Dois times, cinco minutos de luta." },

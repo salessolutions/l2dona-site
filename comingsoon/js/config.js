@@ -9,7 +9,8 @@ const CONFIG = {
   status: "Em teste fechado",
   downloads: [ // nome, texto, tamanho, [serviço, endereço]; sem endereço mostra "Disponível em breve"
     ["Launcher L2DONA", "Um programa só. Ele baixa o jogo, instala tudo e mantém atualizado para você.", "", []],
-    ["Cliente Interlude", "O jogo limpo, sem os arquivos do L2DONA. Com o launcher, você não precisa baixar este arquivo.", "3,1 GB", [["MediaFire", "https://www.mediafire.com/file/ezls5h252kxvdne/L2DONA-Cliente-Interlude.zip/file"]]],
+    ["Cliente Interlude", "O jogo limpo, sem os arquivos do L2DONA. Baixe primeiro.", "3,1 GB", [["MediaFire", "https://www.mediafire.com/file/ezls5h252kxvdne/L2DONA-Cliente-Interlude.zip/file"]]],
+    ["Patch L2DONA", "Os arquivos do L2DONA, para colocar por cima do cliente. Versão de 30/12/2026.", "3,2 GB", [["MediaFire", "https://www.mediafire.com/file/dtj4ztbwx6jpcrh/L2DONA-Patch-2026-12-30.7z/file"]]],
     ["WinRAR", "Programa para extrair os arquivos do jogo, em português. O botão abre o site oficial do WinRAR.", "", [["Site oficial", "https://www.win-rar.com/download.html?&L=9"]]]
   ],
   eventos: [

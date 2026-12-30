@@ -66,7 +66,7 @@ let doarDepois = 0;
 const CL = "Human Fighter,0;Warrior,0;Gladiator,0;Warlord,1;Human Knight,2;Paladin,2;Dark Avenger,3;Rogue,5;Treasure Hunter,5;Hawkeye,4;Human Mystic,6;Human Wizard,6;Sorcerer,6;Necromancer,7;Warlock,8;Cleric,9;Bishop,9;Prophet,10;Elven Fighter,11;Elven Knight,11;Temple Knight,11;Swordsinger,12;Elven Scout,13;Plainswalker,13;Silver Ranger,14;Elven Mystic,15;Elven Wizard,15;Spellsinger,15;Elemental Summoner,16;Elven Oracle,17;Elven Elder,17;Dark Fighter,18;Palus Knight,18;Shillien Knight,18;Bladedancer,19;Assassin,20;Abyss Walker,20;Phantom Ranger,21;Dark Mystic,22;Dark Wizard,22;Spellhowler,22;Phantom Summoner,23;Shillien Oracle,24;Shillien Elder,24;Orc Fighter,25;Orc Raider,25;Destroyer,25;Orc Monk,26;Tyrant,26;Orc Mystic,27;Orc Shaman,27;Overlord,27;Warcryer,28;Dwarven Fighter,30;Scavenger,29;Bounty Hunter,29;Artisan,30;Warsmith,30".split(";").map(x => x.split(","));
 const classe = i => i >= 88 && i <= 118 ? [CLASSES[i - 88][1], i - 88] : CL[i] || ["", 0];
 const rosto = i => { const k = +classe(i)[1]; return `<i class="rosto" style="background-position:${k % 11 * 10}% ${Math.floor(k / 11) * 50}%" aria-hidden="true"></i>`; };
-const tempo = s => { const h = Math.floor((s || 0) / 3600), d = Math.floor(h / 24); return d ? `${d}d ${h % 24}h` : h ? `${h}h` : `${Math.floor((s || 0) / 60)} min`; };
+const tempo = s => { const h = Math.floor((s || 0) / 3600), d = Math.floor(h / 24); const m = Math.floor((s || 0) / 60) % 60; return [d && `${d} ${d > 1 ? "dias" : "dia"}`, h % 24 && `${h % 24} h`, (m || !h) && `${m} min`].filter(Boolean).join(", "); };
 const ST = { teste: "Teste, sem cobrança", criando: "Gerando o Pix", aguardando: "Aguardando pagamento", pago: "Pago", vencido: "Vencido", falhou: "Não foi gerado" };
 const EN = ["Aguardando o personagem entrar", "Entregando", "Entregue", "Cancelado"];
 const vazio = t => `<p class="lead">${t}</p>`;
@@ -75,12 +75,15 @@ const bonus = v => (eu.doacao.bonus.filter(b => v >= b[0]).pop() || [0, 0])[1];
 
 const TELAS = {
   inicio() {
-    return `<h2>Seus personagens</h2>${eu.personagens.length ? `<ul class="pers">${eu.personagens.map(p => `<li>${rosto(p.classe)}<div><h3>${esc(p.nome)}</h3><p>${esc(classe(p.classe)[0])}, nível ${p.nivel}${p.cla ? `, clã ${esc(p.cla)}` : ""}</p><dl><div><dt>PvP</dt><dd>${num(p.pvp || 0)}</dd></div><div><dt>PK</dt><dd>${num(p.pk || 0)}</dd></div><div><dt>Tempo de jogo</dt><dd>${tempo(p.tempo)}</dd></div></dl></div><div class="ac">${p.online ? `<span class="tag on">No jogo agora</span>` : `<button class="btn" data-destravar="${p.id}" title="Leva o personagem para Giran">Destravar</button>`}</div></li>`).join("")}</ul><p class="nota">Destravar leva o personagem para Giran. Ele precisa estar fora do jogo, e dá para usar a cada 30 minutos.</p>` : vazio("Você ainda não tem personagem. Baixe o jogo, entre com este mesmo login e senha e crie o primeiro.") + `<p style="margin-top:20px"><a class="btn o" href="#downloads">Baixar o jogo</a></p>`}`;
+    const ficha = [["Personagens", eu.personagens.length], ["Último login", eu.ultimo_login], ["Último IP no painel", eu.ultimo_ip], ["Criada em", eu.criada]];
+    return `<section class="p-conta" aria-label="Informações da conta"><p class="mut">Informações da conta</p><h2>${esc(eu.login)}</h2><p class="mail">${eu.email ? esc(eu.email) : `Sem e-mail. <button class="lk" data-aba="seguranca">Cadastrar</button>`}</p><dl class="p-ficha">${ficha.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(String(b || (a === "Personagens" ? 0 : "-")))}</dd></div>`).join("")}</dl></section>
+    <div class="p-ini"><section><h3 class="sub3">Personagens</h3>${eu.personagens.length ? `<ul class="pers">${eu.personagens.map(p => `<li>${rosto(p.classe)}<div><h3>${esc(p.nome)}</h3><p>${esc(classe(p.classe)[0])}, nível ${p.nivel}</p><p class="cla">${p.cla ? `Clã ${esc(p.cla)}` : "Sem clã"}</p><dl><div><dt>Tempo online</dt><dd>${tempo(p.tempo)}</dd></div><div><dt>Criado em</dt><dd>${esc(p.criado || "-")}</dd></div><div><dt>PvP</dt><dd>${num(p.pvp || 0)}</dd></div><div><dt>PK</dt><dd>${num(p.pk || 0)}</dd></div></dl></div><div class="ac">${p.online ? `<span class="tag on">No jogo agora</span>` : `<button class="btn" data-destravar="${p.id}" title="Leva o personagem para Giran">Destravar</button>`}</div></li>`).join("")}</ul><p class="nota">Destravar leva o personagem para Giran. Ele precisa estar fora do jogo, e dá para usar a cada 30 minutos.</p>` : `<div class="p-caixa">${vazio("Você ainda não tem personagem. Baixe o jogo, entre com este mesmo login e senha e crie o primeiro.")}<p style="margin-top:20px"><a class="btn o" href="#downloads">Baixar o jogo</a></p></div>`}</section>
+    <section><h3 class="sub3">Últimos acessos ao painel</h3>${eu.acessos.length ? `<ol class="p-aces">${eu.acessos.map(a => `<li><b>${a.quando}</b><span>${esc(a.ip)}</span></li>`).join("")}</ol><p class="nota">Viu um acesso que não é seu? Troque a senha em Segurança.</p>` : `<div class="p-caixa">${vazio("Ainda não houve.")}</div>`}</section></div>`;
   },
   doar(v) {
-    if (!DOA) return `<h2>Doar</h2>${vazio(`Em breve. A doação ainda não está aberta, e nada é cobrado no site. Quando abrir, as ${MOEDA} entram no seu saldo aqui no painel.`)}`;
+    if (!DOA) return `<h2>Adquirir ${MOEDA}</h2>${vazio(`Em breve. A doação ainda não está aberta, e nada é cobrado no site. Quando abrir, as ${MOEDA} entram no seu saldo aqui no painel.`)}`;
     const d = eu.doacao, op = [50, 100, 200, 500, 1000, 2000].filter(x => x >= d.minimo && x <= d.maximo); v = v >= d.minimo && v <= d.maximo ? v : 100;
-    return `<h2>Doar</h2><p class="lead">A doação ajuda a manter o servidor no ar e vira ${MOEDA} no seu saldo. Depois você envia as moedas para o personagem que quiser.</p>
+    return `<h2>Adquirir ${MOEDA}</h2><p class="lead">A doação ajuda a manter o servidor no ar e vira ${MOEDA} no seu saldo. Depois você envia as moedas para o personagem que quiser.</p>
     ${d.modo === "teste" ? `<p class="av">Modo de teste: o pedido é registrado, mas nada é cobrado e nenhuma moeda é creditada.</p>` : ""}
     <form id="f-doar" class="doa"><div class="esco"><fieldset><legend>Quanto você quer doar?</legend><div class="chips">${op.map(x => `<button type="button" data-v="${x}">R$ ${num(x)}</button>`).join("")}</div><label>Outro valor, em reais<input type="number" id="p-v" min="${d.minimo}" max="${d.maximo}" step="1" value="${v}" required></label></fieldset>
     <fieldset><legend>Forma de pagamento</legend><p class="forma"><b>Pix</b><span>Mercado Pago, cai na hora</span></p></fieldset>
@@ -92,17 +95,17 @@ const TELAS = {
     return `<h2>Doações realizadas</h2>${eu.pedidos.length ? tabela(["Pedido", "Data", "Valor", "Moedas", "Situação"], eu.pedidos.map(p => `<tr><td>${p.id}</td><td>${p.criado}</td><td>${real(p.reais)}</td><td>${num(p.moedas + p.bonus)}</td><td>${p.status === "aguardando" ? `<button class="lk" data-pix="${p.id}">Ver o Pix</button>` : ST[p.status] || ""}</td></tr>`)) : vazio("Nenhuma doação ainda.")}`;
   },
   enviar() {
-    return `<h2>Enviar ao jogo</h2><p class="lead">As moedas saem do saldo e chegam na mochila do personagem em alguns segundos, com ele dentro do jogo. Se ele estiver fora, chegam quando entrar.</p>
-    ${eu.personagens.length ? `<form id="f-enviar"><label>Personagem<select id="t-p">${eu.personagens.map(p => `<option value="${p.id}">${esc(p.nome)}, nível ${p.nivel}</option>`).join("")}</select></label><label>Quantidade<input type="number" id="t-n" min="1" max="${Math.max(1, eu.saldo)}" required><small>Seu saldo: ${num(eu.saldo)} ${MOEDA}</small></label><button class="btn o"${eu.saldo ? "" : " disabled"}>Enviar</button></form>` : vazio("Crie um personagem no jogo para poder enviar moedas.")}
-    <h3 class="sub2">Envios</h3>${eu.envios.length ? tabela(["Data", "Personagem", "Moedas", "Situação"], eu.envios.map(e => `<tr><td>${e.criado}</td><td>${esc(e.personagem)}</td><td>${num(e.moedas)}</td><td>${EN[e.status]}${e.status === 0 ? ` <button class="lk" data-cancelar="${e.id}">Cancelar</button>` : ""}</td></tr>`)) : vazio("Nenhum envio ainda.")}`;
+    return `<h2>Transferir ao jogo</h2><p class="lead">As moedas saem do saldo e chegam na mochila do personagem em alguns segundos, com ele dentro do jogo. Se ele estiver fora, chegam quando entrar.</p>
+    ${eu.personagens.length ? `<form id="f-enviar"><label>Personagem<select id="t-p">${eu.personagens.map(p => `<option value="${p.id}">${esc(p.nome)}, nível ${p.nivel}</option>`).join("")}</select></label><label>Quantidade<input type="number" id="t-n" min="1" max="${Math.max(1, eu.saldo)}" required><small>Seu saldo: ${num(eu.saldo)} ${MOEDA}</small></label><button class="btn o"${eu.saldo ? "" : " disabled"}>Transferir</button></form>` : vazio("Crie um personagem no jogo para poder transferir moedas.")}`;
+  },
+  transferencias() {
+    return `<h2>Transferências realizadas</h2>${eu.envios.length ? tabela(["Data", "Personagem", "Moedas", "Situação"], eu.envios.map(e => `<tr><td>${e.criado}</td><td>${esc(e.personagem)}</td><td>${num(e.moedas)}</td><td>${EN[e.status]}${e.status === 0 ? ` <button class="lk" data-cancelar="${e.id}">Cancelar</button>` : ""}</td></tr>`)) : vazio("Nenhuma transferência ainda.")}`;
   },
   seguranca() {
     return `<h2>Segurança</h2><div class="dois"><form id="f-senha"><h3>Trocar a senha</h3><label>Senha atual<input type="password" id="s-a" autocomplete="current-password" maxlength="16" required></label><label>Senha nova<input type="password" id="s-1" autocomplete="new-password" minlength="8" maxlength="16" required><small>De 8 a 16, sem espaço e sem acento. Vale no site e no jogo.</small></label><label>Repita a senha nova<input type="password" id="s-2" autocomplete="new-password" maxlength="16" required></label><button class="btn o">Trocar a senha</button></form>
     <form id="f-email"><h3>E-mail da conta</h3><p class="mut">${eu.email ? `Hoje: ${esc(eu.email)}` : "Esta conta ainda não tem e-mail. Sem ele, não dá para recuperar a senha."}</p><label>E-mail novo<input type="email" id="s-m" autocomplete="email" maxlength="120" required></label><label>Senha da conta<input type="password" id="s-s" autocomplete="current-password" maxlength="16" required></label><button class="btn">Salvar o e-mail</button></form></div>`;
   }
 };
-const NOMES = { inicio: "Início", doar: "Doar", pedidos: "Doações realizadas", enviar: "Enviar ao jogo", seguranca: "Segurança" };
-
 function pinta(arg) {
   $("pn-nome").textContent = eu.login; $("pn-saldo").textContent = num(eu.saldo);
   $("pn-srv").textContent = eu.no_ar ? "Servidor no ar" : "Servidor desligado"; $("pn-srv").classList.toggle("on", eu.no_ar);
@@ -113,7 +116,7 @@ function pinta(arg) {
     $("p-v").oninput = soma; soma();
     form("f-doar", "Fazendo o pedido...", async () => { const { id } = await api("pedidos", { reais: Math.floor(+$("p-v").value), termos: $("p-ok").checked }); if (eu.doacao.modo === "teste") { await abrir("pedidos"); avisar(`Pedido ${id} registrado em modo de teste. Nada foi cobrado.`); } else { await abrir("pedidos"); pix(id); } });
   }
-  if (aba === "enviar") form("f-enviar", "Enviando...", async () => { await api("enviar", { personagem: +$("t-p").value, moedas: Math.floor(+$("t-n").value) }); await abrir("enviar"); avisar("Moedas a caminho. Entre no jogo com o personagem para receber."); });
+  if (aba === "enviar") form("f-enviar", "Transferindo...", async () => { await api("enviar", { personagem: +$("t-p").value, moedas: Math.floor(+$("t-n").value) }); await abrir("transferencias"); avisar("Moedas a caminho. Entre no jogo com o personagem para receber."); });
   if (aba === "seguranca") {
     form("f-senha", "Trocando...", async f => { await api("senha", { atual: $("s-a").value, nova: temEspaco(iguais("s-1", "s-2")) }); f.reset(); avisar("Senha trocada. Ela já vale no site e no jogo."); });
     form("f-email", "Salvando...", async () => { await api("email", { email: $("s-m").value, senha: $("s-s").value }); await abrir("seguranca"); avisar("E-mail salvo."); });
@@ -124,7 +127,7 @@ async function abrir(a, arg) {
   if (doarDepois) { const v = doarDepois; doarDepois = 0; aba = "doar"; pinta(v); }
   if (location.hash !== "#painel") location.hash = "painel";
   // enquanto há moeda a caminho, atualiza sozinho
-  clearInterval(relogio); if (aba === "enviar" && eu.envios.some(e => e.status < 2)) relogio = setInterval(async () => { if (document.hidden || location.hash !== "#painel" || aba !== "enviar" || $("t-n")?.value) return; try { const n = await api("eu"); if (JSON.stringify(n.envios) !== JSON.stringify(eu.envios)) { eu = n; pinta(); } if (!n.envios.some(e => e.status < 2)) clearInterval(relogio); } catch {} }, 6000);
+  clearInterval(relogio); if (aba === "transferencias" && eu.envios.some(e => e.status < 2)) relogio = setInterval(async () => { if (document.hidden || location.hash !== "#painel" || aba !== "transferencias") return; try { const n = await api("eu"); if (JSON.stringify(n.envios) !== JSON.stringify(eu.envios)) { eu = n; pinta(); } if (!n.envios.some(e => e.status < 2)) clearInterval(relogio); } catch {} }, 6000);
 }
 function topo() { const b = document.querySelector(".top .entrar"); b.textContent = eu ? "Painel" : "Entrar"; b.href = eu ? "#painel" : "#entrar"; }
 function saiu() { eu = null; marca(false); clearInterval(relogio); topo(); $("pn").innerHTML = ""; }
@@ -144,7 +147,7 @@ $("v-painel").onclick = async e => {
     else if (d.v) { $("p-v").value = d.v; $("p-v").oninput(); }
     else if (d.pix) await pix(+d.pix);
     else if (d.destravar) { b.disabled = true; await api("destravar", { personagem: +d.destravar }); avisar("Pronto. O personagem está em Giran."); }
-    else if (d.cancelar) { b.disabled = true; await api("cancelar", { envio: +d.cancelar }); await abrir("enviar"); avisar("Envio cancelado. As moedas voltaram para o saldo."); }
+    else if (d.cancelar) { b.disabled = true; await api("cancelar", { envio: +d.cancelar }); await abrir("transferencias"); avisar("Transferência cancelada. As moedas voltaram para o saldo."); }
     else if (b.id === "pn-sair") { await api("sair", {}).catch(() => {}); saiu(); location.hash = "inicio"; }
   } catch (x) { b.disabled = false; if (x.codigo === 401) { saiu(); location.hash = "entrar"; } avisar(x.message); }
 };

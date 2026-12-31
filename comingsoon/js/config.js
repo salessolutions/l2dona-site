@@ -8,9 +8,10 @@ const CONFIG = {
   aberturaExemplo: false,                 // mude para false quando a data for a real
   status: "Já dá para criar a conta e jogar",
   downloads: [ // nome, texto, tamanho, [serviço, endereço]; sem endereço mostra "Disponível em breve"
-    ["Cliente Interlude", "O jogo limpo, sem os arquivos do L2DONA. Quem já tem o Interlude limpo não precisa.", "3,1 GB", [["MediaFire", "https://www.mediafire.com/file/ezls5h252kxvdne/L2DONA-Cliente-Interlude.zip/file"]]],
-    ["Patch L2DONA", "Estamos trocando o arquivo por uma versão nova. O download volta em breve.", "", []],
-    ["WinRAR", "Para extrair os dois arquivos. O botão abre o site oficial do WinRAR.", "", [["Site oficial", "https://www.win-rar.com/download.html?&L=9"]]]
+    ["Launcher L2DONA", "Baixa o cliente e o patch, instala tudo e atualiza sozinho. Alguns antivírus podem bloquear este programa. Já estamos cuidando disso.", "1,6 MB", [["Baixar", "https://l2dona.com.br/comingsoon/launcher/L2DONA-Launcher.exe"]]],
+    ["Cliente Interlude", "O jogo limpo, sem os arquivos do L2DONA. O launcher já baixa este arquivo: use o botão só para instalar por conta própria.", "3,1 GB", [["MediaFire", "https://www.mediafire.com/file/ezls5h252kxvdne/L2DONA-Cliente-Interlude.zip/file"]]],
+    ["Patch L2DONA", "Para quem prefere instalar sem o launcher. Estamos trocando o arquivo por uma versão nova, e o download volta em breve.", "", []],
+    ["WinRAR", "Só para quem instala sem o launcher. O botão abre o site oficial do WinRAR.", "", [["Site oficial", "https://www.win-rar.com/download.html?&L=9"]]]
   ],
   eventos: [
     { nome: "Team vs Team", horas: ["11:00", "14:00", "17:00", "20:00", "23:00"], texto: "Dois times, cinco minutos de luta." },

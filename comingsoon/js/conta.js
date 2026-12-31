@@ -49,10 +49,24 @@ function form(id, texto, envia) {
 const iguais = (a, b) => { if ($(a).value !== $(b).value) throw new Error("As duas senhas estão diferentes."); return $(a).value; };
 const temEspaco = s => { if (!/^[!-~]{8,16}$/.test(s)) throw new Error("A senha precisa de 8 a 16 letras, números ou símbolos, sem espaço e sem acento."); return s; };
 if (API) ["c-s1", "c-s2", "e-s"].forEach(i => { $(i).disabled = false; $(i).placeholder = ""; $(i).required = true; });
+// Bloco de notas de boas-vindas. É montado aqui no navegador: a senha não vai para nenhum outro lugar e some da memória ao sair ou recarregar.
+let carta = null;
+function boasVindas(login, senha) {
+  const site = "https://l2dona.com.br/comingsoon/";
+  return ["BEM-VINDO AO L2DONA!", "Lineage 2 Interlude 200x", "", `Olá, ${login}! Sua conta foi criada. Guarde este arquivo.`, "", `Usuário: ${login}`, `Senha:   ${senha}`, "", "O mesmo usuário e senha valem no site e no jogo.", "",
+    "COMO COMEÇAR", `1. Baixe o jogo: ${site}#downloads`, "2. Abra o jogo e entre com o usuário e a senha acima.", "3. Crie seu personagem e boa sorte!", "",
+    "LINKS", `Site:    ${site}`, `Painel:  ${site}#painel`, `Discord: ${CONFIG.discord.convite}`, "",
+    "SEGURANÇA", "Este arquivo tem a sua senha. Não envie para ninguém.", "A equipe do L2DONA nunca pede a sua senha.", "Se trocar a senha no painel, este arquivo fica desatualizado.", "", "Nos vemos em Aden!", "Equipe L2DONA", ""].join("\r\n");
+}
+function baixaCarta() {
+  const a = document.createElement("a"), u = URL.createObjectURL(new Blob(["\ufeff" + carta.texto], { type: "text/plain;charset=utf-8" }));
+  a.href = u; a.download = `L2DONA - conta ${carta.login}.txt`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 30000);
+}
 form("f-cadastro", "Criando sua conta...", async f => {
   const senha = temEspaco(iguais("c-s1", "c-s2"));
   await api("cadastro", { login: $("c-login").value, email: $("c-mail").value, senha, regras: $("c-ok").checked, site: $("c-site").value, ...await prova() });
-  f.reset(); marca(true); await abrir("inicio"); avisar("Conta criada. Use o mesmo login e senha no jogo.");
+  const login = $("c-login").value.toLowerCase(); carta = { login, texto: boasVindas(login, senha) };
+  f.reset(); marca(true); baixaCarta(); await abrir("inicio"); avisar("Conta criada. Baixamos um bloco de notas com seu usuário e senha.");
 });
 form("f-entrar", "Entrando...", async f => { await api("entrar", { login: $("e-login").value, senha: $("e-s").value }); f.reset(); marca(true); await abrir("inicio"); });
 form("f-recuperar", "Enviando...", async f => { await api("recuperar", { login: $("r-login").value, email: $("r-mail").value, ...await prova() }); f.reset(); avisar("Se o login e o e-mail forem da mesma conta, o link chega em alguns minutos. Olhe também o spam."); });
@@ -76,7 +90,7 @@ const bonus = v => (eu.doacao.bonus.filter(b => v >= b[0]).pop() || [0, 0])[1];
 const TELAS = {
   inicio() {
     const ficha = [["Personagens", eu.personagens.length], ["Último login", eu.ultimo_login], ["Último IP no painel", eu.ultimo_ip], ["Criada em", eu.criada]];
-    return `<section class="p-conta" aria-label="Informações da conta"><p class="mut">Informações da conta</p><h2>${esc(eu.login)}</h2><p class="mail">${eu.email ? esc(eu.email) : `Sem e-mail. <button class="lk" data-aba="seguranca">Cadastrar</button>`}</p><dl class="p-ficha">${ficha.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(String(b || (a === "Personagens" ? 0 : "-")))}</dd></div>`).join("")}</dl></section>
+    return `${carta && carta.login === eu.login ? `<p class="av" style="margin-bottom:18px">Seu bloco de notas com o usuário, a senha e os links foi baixado. Guarde bem e não envie para ninguém. <button class="lk" data-carta="1">Baixar de novo</button></p>` : ""}<section class="p-conta" aria-label="Informações da conta"><p class="mut">Informações da conta</p><h2>${esc(eu.login)}</h2><p class="mail">${eu.email ? esc(eu.email) : `Sem e-mail. <button class="lk" data-aba="seguranca">Cadastrar</button>`}</p><dl class="p-ficha">${ficha.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(String(b || (a === "Personagens" ? 0 : "-")))}</dd></div>`).join("")}</dl></section>
     <div class="p-ini"><section><h3 class="sub3">Personagens</h3>${eu.personagens.length ? `<ul class="pers">${eu.personagens.map(p => `<li>${rosto(p.classe)}<div><h3>${esc(p.nome)}</h3><p>${esc(classe(p.classe)[0])}, nível ${p.nivel}</p><p class="cla">${p.cla ? `Clã ${esc(p.cla)}` : "Sem clã"}</p><dl><div><dt>Tempo online</dt><dd>${tempo(p.tempo)}</dd></div><div><dt>Criado em</dt><dd>${esc(p.criado || "-")}</dd></div><div><dt>PvP</dt><dd>${num(p.pvp || 0)}</dd></div><div><dt>PK</dt><dd>${num(p.pk || 0)}</dd></div></dl></div><div class="ac">${p.online ? `<span class="tag on">No jogo agora</span>` : `<button class="btn" data-destravar="${p.id}" title="Leva o personagem para Giran">Destravar</button>`}</div></li>`).join("")}</ul><p class="nota">Destravar leva o personagem para Giran. Ele precisa estar fora do jogo, e dá para usar a cada 30 minutos.</p>` : `<div class="p-caixa">${vazio("Você ainda não tem personagem. Baixe o jogo, entre com este mesmo login e senha e crie o primeiro.")}<p style="margin-top:20px"><a class="btn o" href="#downloads">Baixar o jogo</a></p></div>`}</section>
     <section><h3 class="sub3">Últimos acessos ao painel</h3>${eu.acessos.length ? `<ol class="p-aces">${eu.acessos.map(a => `<li><b>${a.quando}</b><span>${esc(a.ip)}</span></li>`).join("")}</ol><p class="nota">Viu um acesso que não é seu? Troque a senha em Segurança.</p>` : `<div class="p-caixa">${vazio("Ainda não houve.")}</div>`}</section></div>`;
   },
@@ -120,7 +134,7 @@ function pinta(arg) {
   }
   if (aba === "enviar") form("f-enviar", "Transferindo...", async () => { await api("enviar", { personagem: +$("t-p").value, moedas: Math.floor(+$("t-n").value) }); await abrir("transferencias"); avisar("Moedas a caminho. Entre no jogo com o personagem para receber."); });
   if (aba === "seguranca") {
-    form("f-senha", "Trocando...", async f => { await api("senha", { atual: $("s-a").value, nova: temEspaco(iguais("s-1", "s-2")) }); f.reset(); avisar("Senha trocada. Ela já vale no site e no jogo."); });
+    form("f-senha", "Trocando...", async f => { await api("senha", { atual: $("s-a").value, nova: temEspaco(iguais("s-1", "s-2")) }); carta = null; f.reset(); avisar("Senha trocada. Ela já vale no site e no jogo."); });
     form("f-email", "Salvando...", async () => { await api("email", { email: $("s-m").value, senha: $("s-s").value }); await abrir("seguranca"); avisar("E-mail salvo."); });
   }
 }
@@ -133,7 +147,7 @@ async function abrir(a, arg) {
   if (aba === "transferencias" && eu.envios.some(e => e.status < 2)) relogio = setInterval(async () => { if (document.hidden || location.hash !== "#painel" || aba !== "transferencias") return; try { const n = await api("eu"); if (JSON.stringify(n.envios) !== JSON.stringify(eu.envios)) { eu = n; pinta(); } if (!n.envios.some(e => e.status < 2)) clearInterval(relogio); } catch {} }, 2000);
 }
 function topo() { const b = document.querySelector(".top .entrar"); b.textContent = eu ? "Painel" : "Entrar"; b.href = eu ? "#painel" : "#entrar"; }
-function saiu() { eu = null; marca(false); clearInterval(relogio); topo(); $("pn").innerHTML = ""; }
+function saiu() { eu = carta = null; marca(false); clearInterval(relogio); topo(); $("pn").innerHTML = ""; }
 
 // Pix: mostra o código e espera a confirmação do servidor
 async function pix(id) {
@@ -150,6 +164,7 @@ $("v-painel").onclick = async e => {
     if (d.aba) { await abrir(d.aba); const g = innerWidth < 861 ? $("pn") : document.querySelector(".pgrade"); if (g.getBoundingClientRect().top < 70 || innerWidth < 861) g.scrollIntoView({ block: "start", behavior: "instant" }); }
     else if (d.v) { $("p-v").value = d.v; $("p-v").oninput(); }
     else if (d.pix) await pix(+d.pix);
+    else if (d.carta) baixaCarta();
     else if (d.destravar) { b.disabled = true; await api("destravar", { personagem: +d.destravar }); avisar("Pronto. O personagem está em Giran."); }
     else if (d.cancelar) { b.disabled = true; await api("cancelar", { envio: +d.cancelar }); await abrir("transferencias"); avisar("Transferência cancelada. As moedas voltaram para o saldo."); }
     else if (b.id === "pn-sair") { await api("sair", {}).catch(() => {}); saiu(); location.hash = "inicio"; }

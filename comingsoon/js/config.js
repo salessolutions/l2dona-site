@@ -9,7 +9,7 @@ const CONFIG = {
   status: "Já dá para criar a conta e jogar",
   downloads: [ // nome, texto, tamanho, [serviço, endereço]; sem endereço mostra "Disponível em breve"
     ["Cliente Interlude", "O jogo limpo, sem os arquivos do L2DONA. Quem já tem o Interlude limpo não precisa.", "3,1 GB", [["MediaFire", "https://www.mediafire.com/file/ezls5h252kxvdne/L2DONA-Cliente-Interlude.zip/file"]]],
-    ["Patch L2DONA", "Os arquivos do L2DONA, para extrair por cima do cliente. Versão de 30/12/2026.", "3,2 GB", [["MediaFire", "https://www.mediafire.com/file/dtj4ztbwx6jpcrh/L2DONA-Patch-2026-12-30.7z/file"]]],
+    ["Patch L2DONA", "Estamos trocando o arquivo por uma versão nova. O download volta em breve.", "", []],
     ["WinRAR", "Para extrair os dois arquivos. O botão abre o site oficial do WinRAR.", "", [["Site oficial", "https://www.win-rar.com/download.html?&L=9"]]]
   ],
   eventos: [
